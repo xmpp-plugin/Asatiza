@@ -9,8 +9,14 @@ enum NotificationType {
   /// Someone commented on your post.
   comment,
 
+  /// Someone replied to your comment.
+  reply,
+
   /// People liked your post (grouped: "… and 11 others").
   likes,
+
+  /// A connection shared a new post.
+  newPost,
 
   /// Your teacher profile was approved.
   teacherApproved,

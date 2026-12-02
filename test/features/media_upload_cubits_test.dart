@@ -1,6 +1,6 @@
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/services/image_source_kind.dart';
-import 'package:asatiza/data/mock/mock_profiles.dart';
+import '../fakes/data/mock_profiles.dart';
 import 'package:asatiza/data/models/enums/media_bucket.dart';
 import 'package:asatiza/data/models/picked_document.dart';
 import 'package:asatiza/data/models/teacher_details.dart';

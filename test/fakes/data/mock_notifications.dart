@@ -1,5 +1,5 @@
-import '../models/app_notification.dart';
-import '../models/enums/notification_type.dart';
+import 'package:asatiza/data/models/app_notification.dart';
+import 'package:asatiza/data/models/enums/notification_type.dart';
 import 'mock_profiles.dart';
 
 /// Seed notifications, created relative to [now]. Request notifications point
@@ -29,6 +29,8 @@ List<AppNotification> buildMockNotifications(DateTime now) {
       connectionId: connectionId,
       text: text,
       othersCount: others,
+      // Read ones were seen too.
+      seen: read,
       read: read,
     );
   }

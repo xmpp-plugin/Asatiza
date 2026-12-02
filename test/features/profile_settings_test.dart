@@ -1,6 +1,6 @@
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/logic/profile_completeness_rules.dart';
-import 'package:asatiza/data/mock/mock_profiles.dart';
+import '../fakes/data/mock_profiles.dart';
 import 'package:asatiza/data/models/enums/gender.dart';
 import 'package:asatiza/data/models/enums/learner_age_group.dart';
 import 'package:asatiza/data/models/enums/learner_level.dart';
@@ -11,7 +11,7 @@ import 'package:asatiza/data/models/student_details.dart';
 import '../fakes/mock_chat_repository.dart';
 import '../fakes/mock_connection_repository.dart';
 import '../fakes/mock_feed_repository.dart';
-import 'package:asatiza/data/repositories/mock/mock_notification_repository.dart';
+import '../fakes/mock_notification_repository.dart';
 import '../fakes/mock_profile_repository.dart';
 import '../fakes/mock_safety_repository.dart';
 import '../fakes/mock_auth_repository.dart';
@@ -301,7 +301,18 @@ void main() {
       ).push('/settings');
       await tester.pumpAndSettle();
       expect(find.byType(SettingsScreen), findsOneWidget);
+      // Below the switches (PHASE_011 added "New posts from connections").
+      await tester.scrollUntilVisible(
+        find.text('Asatiza 1.0.0'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Asatiza 1.0.0'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Blocked users'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
 
       await tapText(tester, 'Blocked users');
       expect(find.byType(BlockedUsersScreen), findsOneWidget);

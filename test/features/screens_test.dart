@@ -1,5 +1,5 @@
 import 'package:asatiza/core/errors/failures.dart';
-import 'package:asatiza/data/mock/mock_profiles.dart';
+import '../fakes/data/mock_profiles.dart';
 import 'package:asatiza/data/models/profile.dart';
 import 'package:asatiza/data/repositories/auth_repository.dart';
 import '../fakes/mock_auth_repository.dart';

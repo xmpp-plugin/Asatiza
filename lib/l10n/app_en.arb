@@ -719,6 +719,14 @@
       }
     }
   },
+  "notifReplied": "replied to your comment: “{text}”",
+  "@notifReplied": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "notifLiked": "{others, plural, =0{liked your post} =1{and 1 other liked your post} other{and {others} others liked your post}}",
   "@notifLiked": {
     "placeholders": {
@@ -727,10 +735,26 @@
       }
     }
   },
+  "notifNewPost": "shared a new post: “{text}”",
+  "@notifNewPost": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "notifApprovedPrefix": "Your teacher profile was ",
   "notifApprovedWord": "approved",
-  "notifApprovedSuffix": ". You now appear in search.",
+  "notifApprovedSuffix": ". You now have the Verified badge.",
   "notifNeedsChanges": "Your teacher profile needs a few changes before approval. Check your email for details.",
+  "notifNeedsChangesNote": "Your teacher profile needs a few changes before approval: “{note}”",
+  "@notifNeedsChangesNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
   "notificationsNew": "New",
   "notificationsEarlier": "Earlier",
   "searchChatsLabel": "Search chats",
@@ -924,6 +948,7 @@
   "settingNewMessages": "New messages",
   "settingComments": "Comments on my posts",
   "settingLikes": "Likes",
+  "settingNewPosts": "New posts from connections",
   "noBlockedUsersTitle": "No blocked users",
   "noBlockedUsersMessage": "If you block someone from a profile, post or chat, they’ll appear here.",
   "unblockAction": "Unblock",

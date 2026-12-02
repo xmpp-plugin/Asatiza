@@ -1293,6 +1293,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String notifReplied(String text) {
+    return 'replied to your comment: “$text”';
+  }
+
+  @override
   String notifLiked(int others) {
     String _temp0 = intl.Intl.pluralLogic(
       others,
@@ -1305,17 +1310,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String notifNewPost(String text) {
+    return 'shared a new post: “$text”';
+  }
+
+  @override
   String get notifApprovedPrefix => 'Your teacher profile was ';
 
   @override
   String get notifApprovedWord => 'approved';
 
   @override
-  String get notifApprovedSuffix => '. You now appear in search.';
+  String get notifApprovedSuffix => '. You now have the Verified badge.';
 
   @override
   String get notifNeedsChanges =>
       'Your teacher profile needs a few changes before approval. Check your email for details.';
+
+  @override
+  String notifNeedsChangesNote(String note) {
+    return 'Your teacher profile needs a few changes before approval: “$note”';
+  }
 
   @override
   String get notificationsNew => 'New';
@@ -1704,6 +1719,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLikes => 'Likes';
+
+  @override
+  String get settingNewPosts => 'New posts from connections';
 
   @override
   String get noBlockedUsersTitle => 'No blocked users';

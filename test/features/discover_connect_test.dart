@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/logic/discover_visibility_rules.dart';
 import 'package:asatiza/core/logic/profile_completeness_rules.dart';
-import 'package:asatiza/data/mock/mock_profiles.dart';
+import '../fakes/data/mock_profiles.dart';
 import 'package:asatiza/data/models/enums/connection_status.dart';
 import 'package:asatiza/data/models/enums/experience_filter.dart';
 import 'package:asatiza/data/models/enums/gender.dart';

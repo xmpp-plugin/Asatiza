@@ -2,6 +2,10 @@
 
 ## Verified
 
+VERIFIED 2026-12-02 (`PHASE_011`, scope addition): `NotificationType.newPost` (`new_post`), `NotificationSettings.newPosts` (default true; Settings → "New posts from connections").
+
+VERIFIED 2026-12-02 (`PHASE_011`): `SupabaseNotificationRepository` implements `NotificationRepository` (Realtime on the user's `notifications` rows; channel removed on cancel; newest 100; settings via `notification_settings` upsert). Contract addition: `markAllSeen(userId)` (Alerts tab opened; read state unchanged). Model: `NotificationType.reply`, `AppNotification.commentId` / `seen` / `markSeen()`. `ShellBadgesCubit.alertsOpened()`; the Alerts badge counts unseen notifications. Push (FCM, `device_tokens`, `send-push`) is part B, not built.
+
 VERIFIED 2026-11-27 (`PHASE_010`): `SupabaseFeedRepository`, `SupabaseSafetyRepository`. Contract additions: `FeedRepository.watchPosts(limit)`, `watchPostsBy`, `searchPosts`, `deletePost`, `deleteComment`; `SafetyRepository.reportComment`; `MediaRepository.uploadPostImage`, `MediaBucket.postImages`; `ImageCompressor.compressPhoto` (posts and chat); `Post.imageUrl`, `Post.isUnderReview`; `ValidationReason.dailyCommentLimit`. `SearchCubit` no longer takes `tagLabel` (search runs on the server).
 
 VERIFIED 2026-11-27 (`PHASE_009`, scope addition): `ValidationReason.dailyMessageLimit` / `dailyPhotoLimit` from `ChatRepository.sendMessage`; `ChatCubit.refresh()`; `ChatBubble.ticks` (✓ sent / ✓✓ seen).

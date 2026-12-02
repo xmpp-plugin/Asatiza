@@ -58,23 +58,41 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
   }
 
+  /// Loads missing actors, then shows the LATEST list (a slower, older call
+  /// never overwrites a newer one) merged into the current people.
   Future<void> _onItems(List<AppNotification> list) async {
     _latest = list;
     final actors = list.map((n) => n.actorId).whereType<String>().toSet();
-    final missing = actors.where((id) => !state.people.containsKey(id));
-    var people = state.people;
+    final missing = actors
+        .where((id) => !state.people.containsKey(id) && !_blocked.contains(id))
+        .toSet();
+    var loaded = const <Profile>[];
     if (missing.isNotEmpty) {
-      final loaded = await _profiles.getProfiles(missing);
-      people = <String, Profile>{...people, for (final p in loaded) p.id: p};
+      try {
+        loaded = await _profiles.getProfiles(missing);
+      } on Failure {
+        // Shown without those actors; the next change retries.
+      }
     }
-    people = <String, Profile>{
-      for (final e in people.entries)
+    if (!identical(list, _latest)) {
+      return;
+    }
+    final people = <String, Profile>{
+      for (final e in state.people.entries)
         if (!_blocked.contains(e.key)) e.key: e.value,
+      for (final p in loaded)
+        if (!_blocked.contains(p.id)) p.id: p,
     };
-    _emit(state.copyWith(loading: false, items: list, people: people));
+    _emit(state.copyWith(loading: false, items: _latest, people: people));
   }
 
-  Future<void> markAllRead() => _notifications.markAllRead(viewerId);
+  Future<void> markAllRead() async {
+    try {
+      await _notifications.markAllRead(viewerId);
+    } on Failure {
+      // Offline: the list stays as it is.
+    }
+  }
 
   Future<void> open(AppNotification n) async {
     try {

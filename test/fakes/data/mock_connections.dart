@@ -1,5 +1,5 @@
-import '../models/connection.dart';
-import '../models/enums/connection_status.dart';
+import 'package:asatiza/data/models/connection.dart';
+import 'package:asatiza/data/models/enums/connection_status.dart';
 import 'mock_profiles.dart';
 
 /// Seed connections, created relative to [now]. Accepted pairs match

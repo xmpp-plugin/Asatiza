@@ -1,9 +1,9 @@
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/session/shell_badges_cubit.dart';
-import 'package:asatiza/data/mock/mock_profiles.dart';
+import '../fakes/data/mock_profiles.dart';
 import '../fakes/mock_chat_repository.dart';
 import '../fakes/mock_connection_repository.dart';
-import 'package:asatiza/data/repositories/mock/mock_notification_repository.dart';
+import '../fakes/mock_notification_repository.dart';
 import '../fakes/mock_profile_repository.dart';
 import 'package:asatiza/features/chat/bloc/chat_cubit.dart';
 import 'package:asatiza/features/chat/presentation/chat_screen.dart';
@@ -101,7 +101,7 @@ void main() {
   });
 
   group('cubits', () {
-    test('badges count unread chats and notifications', () async {
+    test('badges count unread chats and unseen notifications', () async {
       final cubit = ShellBadgesCubit(
         chats,
         notifications,
@@ -113,6 +113,23 @@ void main() {
       await notifications.markAllRead(MockIds.ayesha);
       await settle();
       expect(cubit.state.alerts, 0);
+      await cubit.close();
+    });
+
+    test('opening Alerts marks everything seen but keeps it unread', () async {
+      final cubit = ShellBadgesCubit(
+        chats,
+        notifications,
+        viewerId: MockIds.ayesha,
+      );
+      await settle();
+      expect(cubit.state.alerts, 2);
+      await cubit.alertsOpened();
+      await settle();
+      expect(cubit.state.alerts, 0);
+      final list = await notifications.watchNotifications(MockIds.ayesha).first;
+      expect(list.every((n) => n.seen), isTrue);
+      expect(list.where((n) => !n.read), hasLength(2));
       await cubit.close();
     });
 

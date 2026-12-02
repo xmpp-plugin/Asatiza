@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/logic/discover_visibility_rules.dart';
 import 'package:asatiza/features/connections/logic/connect_note_rules.dart';
-import 'package:asatiza/data/mock/mock_connections.dart';
+import 'data/mock_connections.dart';
 import 'package:asatiza/data/models/connection.dart';
 import 'package:asatiza/data/models/enums/connection_status.dart';
 import 'package:asatiza/data/repositories/connection_repository.dart';

@@ -1,16 +1,16 @@
-import '../models/enums/fee_unit.dart';
-import '../models/enums/gender.dart';
-import '../models/enums/learner_age_group.dart';
-import '../models/enums/learner_level.dart';
-import '../models/enums/subject.dart';
-import '../models/enums/teacher_gender_preference.dart';
-import '../models/enums/teaches_audience.dart';
-import '../models/enums/teaching_language.dart';
-import '../models/enums/user_role.dart';
-import '../models/enums/weekday.dart';
-import '../models/profile.dart';
-import '../models/student_details.dart';
-import '../models/teacher_details.dart';
+import 'package:asatiza/data/models/enums/fee_unit.dart';
+import 'package:asatiza/data/models/enums/gender.dart';
+import 'package:asatiza/data/models/enums/learner_age_group.dart';
+import 'package:asatiza/data/models/enums/learner_level.dart';
+import 'package:asatiza/data/models/enums/subject.dart';
+import 'package:asatiza/data/models/enums/teacher_gender_preference.dart';
+import 'package:asatiza/data/models/enums/teaches_audience.dart';
+import 'package:asatiza/data/models/enums/teaching_language.dart';
+import 'package:asatiza/data/models/enums/user_role.dart';
+import 'package:asatiza/data/models/enums/weekday.dart';
+import 'package:asatiza/data/models/profile.dart';
+import 'package:asatiza/data/models/student_details.dart';
+import 'package:asatiza/data/models/teacher_details.dart';
 
 /// Stable mock ids (UUID strings, like Supabase auth ids).
 abstract final class MockIds {

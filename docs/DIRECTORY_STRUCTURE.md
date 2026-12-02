@@ -2,6 +2,8 @@
 
 ## Verified Tree (updated 2026-11-19, `PHASE_001`)
 
+VERIFIED 2026-12-02 (`PHASE_011`): `lib/data/mock/` and `lib/data/repositories/mock/` removed; sample data is in `test/fakes/data/`, the notification mock in `test/fakes/`.
+
 VERIFIED 2026-11-24 (`PHASE_005`): `lib/core/services/` (3 interfaces, 3 implementations, `ImageSourceKind`), `lib/core/logic/certificate_file_rules.dart`, `lib/core/widgets/photo_source_sheet.dart`, `test/core/widgets/`.
 
 VERIFIED 2026-11-23 (`PHASE_004`): `lib/core/config/` (`AppConfig`), `lib/data/repositories/supabase/` (Supabase implementations + mappers), `supabase/migrations/`, `supabase/tests/` (manual SQL checks), `env/supabase.example.json` (key names only, renamed from `dev.example.json` 2026-11-24; real `env/*.json` are git-ignored), `test/core/config/`, `test/data/supabase/`.

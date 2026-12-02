@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/logic/profile_completeness_rules.dart';
-import 'package:asatiza/data/mock/mock_profiles.dart';
+import 'data/mock_profiles.dart';
 import 'package:asatiza/data/models/profile.dart';
 import 'package:asatiza/data/repositories/profile_repository.dart';
 

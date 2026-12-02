@@ -1,5 +1,5 @@
-import '../models/conversation.dart';
-import '../models/message.dart';
+import 'package:asatiza/data/models/conversation.dart';
+import 'package:asatiza/data/models/message.dart';
 import 'mock_posts.dart';
 import 'mock_profiles.dart';
 

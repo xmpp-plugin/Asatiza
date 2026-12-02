@@ -68,8 +68,14 @@ class _NotificationsView extends StatelessWidget {
       NotificationType.comment => TextSpan(
         children: <InlineSpan>[name, rest(l10n.notifCommented(n.text ?? ''))],
       ),
+      NotificationType.reply => TextSpan(
+        children: <InlineSpan>[name, rest(l10n.notifReplied(n.text ?? ''))],
+      ),
       NotificationType.likes => TextSpan(
         children: <InlineSpan>[name, rest(l10n.notifLiked(n.othersCount))],
+      ),
+      NotificationType.newPost => TextSpan(
+        children: <InlineSpan>[name, rest(l10n.notifNewPost(n.text ?? ''))],
       ),
       NotificationType.teacherApproved => TextSpan(
         children: <InlineSpan>[
@@ -79,7 +85,9 @@ class _NotificationsView extends StatelessWidget {
         ],
       ),
       NotificationType.teacherNeedsChanges => TextSpan(
-        text: l10n.notifNeedsChanges,
+        text: (n.text ?? '').trim().isEmpty
+            ? l10n.notifNeedsChanges
+            : l10n.notifNeedsChangesNote(n.text!.trim()),
       ),
     };
   }
@@ -91,7 +99,10 @@ class _NotificationsView extends StatelessWidget {
       return;
     }
     switch (n.type) {
-      case NotificationType.comment || NotificationType.likes:
+      case NotificationType.comment ||
+          NotificationType.reply ||
+          NotificationType.likes ||
+          NotificationType.newPost:
         if (n.postId != null) {
           await context.push(AppRoutes.post(n.postId!));
         }

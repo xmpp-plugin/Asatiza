@@ -2254,11 +2254,23 @@ abstract class AppLocalizations {
   /// **'commented: “{text}”'**
   String notifCommented(String text);
 
+  /// No description provided for @notifReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'replied to your comment: “{text}”'**
+  String notifReplied(String text);
+
   /// No description provided for @notifLiked.
   ///
   /// In en, this message translates to:
   /// **'{others, plural, =0{liked your post} =1{and 1 other liked your post} other{and {others} others liked your post}}'**
   String notifLiked(int others);
+
+  /// No description provided for @notifNewPost.
+  ///
+  /// In en, this message translates to:
+  /// **'shared a new post: “{text}”'**
+  String notifNewPost(String text);
 
   /// No description provided for @notifApprovedPrefix.
   ///
@@ -2275,7 +2287,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifApprovedSuffix.
   ///
   /// In en, this message translates to:
-  /// **'. You now appear in search.'**
+  /// **'. You now have the Verified badge.'**
   String get notifApprovedSuffix;
 
   /// No description provided for @notifNeedsChanges.
@@ -2283,6 +2295,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your teacher profile needs a few changes before approval. Check your email for details.'**
   String get notifNeedsChanges;
+
+  /// No description provided for @notifNeedsChangesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your teacher profile needs a few changes before approval: “{note}”'**
+  String notifNeedsChangesNote(String note);
 
   /// No description provided for @notificationsNew.
   ///
@@ -2937,6 +2955,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Likes'**
   String get settingLikes;
+
+  /// No description provided for @settingNewPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'New posts from connections'**
+  String get settingNewPosts;
 
   /// No description provided for @noBlockedUsersTitle.
   ///

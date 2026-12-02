@@ -7,6 +7,7 @@ class NotificationSettings extends Equatable {
     this.newMessages = true,
     this.comments = true,
     this.likes = false,
+    this.newPosts = true,
   });
 
   final bool connectionRequests;
@@ -16,17 +17,22 @@ class NotificationSettings extends Equatable {
   final bool comments;
   final bool likes;
 
+  /// New posts from my connections.
+  final bool newPosts;
+
   NotificationSettings copyWith({
     bool? connectionRequests,
     bool? newMessages,
     bool? comments,
     bool? likes,
+    bool? newPosts,
   }) {
     return NotificationSettings(
       connectionRequests: connectionRequests ?? this.connectionRequests,
       newMessages: newMessages ?? this.newMessages,
       comments: comments ?? this.comments,
       likes: likes ?? this.likes,
+      newPosts: newPosts ?? this.newPosts,
     );
   }
 
@@ -36,5 +42,6 @@ class NotificationSettings extends Equatable {
     newMessages,
     comments,
     likes,
+    newPosts,
   ];
 }

@@ -1,6 +1,6 @@
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/session/session_cubit.dart';
-import 'package:asatiza/data/mock/mock_profiles.dart';
+import '../fakes/data/mock_profiles.dart';
 import 'package:asatiza/data/models/enums/gender.dart';
 import 'package:asatiza/data/models/enums/post_tag.dart';
 import 'package:asatiza/data/models/enums/report_reason.dart';

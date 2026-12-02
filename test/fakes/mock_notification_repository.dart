@@ -1,12 +1,14 @@
 import 'dart:async';
 
-import '../../../core/errors/failures.dart';
-import '../../mock/mock_notifications.dart';
-import '../../models/app_notification.dart';
-import '../../models/notification_settings.dart';
-import '../notification_repository.dart';
+import 'package:asatiza/core/errors/failures.dart';
+import 'package:asatiza/data/models/app_notification.dart';
+import 'package:asatiza/data/models/notification_settings.dart';
+import 'package:asatiza/data/repositories/notification_repository.dart';
 
-/// In-memory [NotificationRepository] (resets on restart).
+import 'data/mock_notifications.dart';
+
+/// In-memory [NotificationRepository] for tests (moved from `lib/` in
+/// PHASE_011; the app uses `SupabaseNotificationRepository`).
 class MockNotificationRepository implements NotificationRepository {
   MockNotificationRepository({DateTime? now}) {
     for (final n in buildMockNotifications(now ?? DateTime.now())) {
@@ -83,6 +85,20 @@ class MockNotificationRepository implements NotificationRepository {
   ) async {
     _settings[userId] = settings;
     _changes.add(null);
+  }
+
+  @override
+  Future<void> markAllSeen(String userId) async {
+    var changed = false;
+    for (final n in _of(userId)) {
+      if (!n.seen) {
+        _items[n.id] = n.markSeen();
+        changed = true;
+      }
+    }
+    if (changed) {
+      _changes.add(null);
+    }
   }
 
   @override

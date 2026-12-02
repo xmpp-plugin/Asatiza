@@ -1,8 +1,9 @@
 import '../models/app_notification.dart';
 import '../models/notification_settings.dart';
 
-/// Provisional contract for in-app notifications. Throws only `Failure`
-/// types.
+/// In-app notifications. Rows are created by the server (database
+/// triggers); the app reads them, marks them seen / read and changes the
+/// switches. Throws only `Failure` types.
 abstract interface class NotificationRepository {
   /// [userId]'s notifications, newest first. Emits again on every change.
   Stream<List<AppNotification>> watchNotifications(String userId);
@@ -13,6 +14,10 @@ abstract interface class NotificationRepository {
   });
 
   Future<void> markAllRead(String userId);
+
+  /// The Notifications tab was opened: every notification of [userId] is
+  /// seen, so the tab badge clears. Read state is unchanged.
+  Future<void> markAllSeen(String userId);
 
   /// Which notifications [userId] wants (Settings switches).
   Stream<NotificationSettings> watchSettings(String userId);

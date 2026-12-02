@@ -1,6 +1,6 @@
-import '../models/comment.dart';
-import '../models/enums/post_tag.dart';
-import '../models/post.dart';
+import 'package:asatiza/data/models/comment.dart';
+import 'package:asatiza/data/models/enums/post_tag.dart';
+import 'package:asatiza/data/models/post.dart';
 import 'mock_profiles.dart';
 
 /// A seeded post with the users who already liked it.

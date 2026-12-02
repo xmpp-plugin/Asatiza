@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:asatiza/core/errors/failures.dart';
-import 'package:asatiza/data/mock/mock_chats.dart';
+import 'data/mock_chats.dart';
 import 'package:asatiza/data/models/conversation.dart';
 import 'package:asatiza/data/models/message.dart';
 import 'package:asatiza/data/repositories/chat_repository.dart';

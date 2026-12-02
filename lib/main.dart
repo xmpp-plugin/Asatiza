@@ -23,7 +23,6 @@ import 'data/repositories/discover_repository.dart';
 import 'data/repositories/feed_repository.dart';
 import 'data/repositories/media_repository.dart';
 import 'data/repositories/notification_repository.dart';
-import 'data/repositories/mock/mock_notification_repository.dart';
 import 'data/repositories/profile_repository.dart';
 import 'data/repositories/safety_repository.dart';
 import 'data/repositories/supabase/supabase_auth_repository.dart';
@@ -33,22 +32,21 @@ import 'data/repositories/supabase/supabase_connection_repository.dart';
 import 'data/repositories/supabase/supabase_discover_repository.dart';
 import 'data/repositories/supabase/supabase_feed_repository.dart';
 import 'data/repositories/supabase/supabase_media_repository.dart';
+import 'data/repositories/supabase/supabase_notification_repository.dart';
 import 'data/repositories/supabase/supabase_profile_repository.dart';
 import 'data/repositories/supabase/supabase_safety_repository.dart';
 
 /// Composition root: the only place concrete repositories are created.
 ///
-/// Each repository is either real (Supabase) or mock, never both:
-/// - real: accounts ([AuthRepository]), profiles ([ProfileRepository]),
-///   Storage uploads ([MediaRepository]), the Teachers / Students tabs
-///   ([DiscoverRepository]), blocks ([BlockRepository]), connections
-///   ([ConnectionRepository]), chat ([ChatRepository], with Realtime), the
-///   feed ([FeedRepository]) and reports ([SafetyRepository]);
-/// - mock until its phase: notifications (in-memory sample data, reset on
-///   restart).
-/// When a feature becomes real, replace its mock line below and move the
-/// mock class out of `lib/` into `test/fakes/` (PHASE_007 rule: the app
-/// keeps only the implementation it runs).
+/// Every repository is real (Supabase): accounts ([AuthRepository]),
+/// profiles ([ProfileRepository]), Storage uploads ([MediaRepository]), the
+/// Teachers / Students tabs ([DiscoverRepository]), blocks
+/// ([BlockRepository]), connections ([ConnectionRepository]), chat
+/// ([ChatRepository], with Realtime), the feed ([FeedRepository]), reports
+/// ([SafetyRepository]) and in-app notifications
+/// ([NotificationRepository], with Realtime). Mocks and sample data live
+/// only in `test/fakes/` (PHASE_007 rule: the app keeps only the
+/// implementation it runs).
 ///
 /// Supabase settings: `--dart-define-from-file=…` when given, otherwise the
 /// bundled `env/supabase.json` (so a plain `flutter run` works). Without
@@ -81,6 +79,9 @@ Future<void> main() async {
   final BlockRepository blocks = SupabaseBlockRepository(client);
   final ConnectionRepository connections = SupabaseConnectionRepository(client);
   final ChatRepository chats = SupabaseChatRepository(client);
+  final NotificationRepository notifications = SupabaseNotificationRepository(
+    client,
+  );
   final FeedRepository feed = SupabaseFeedRepository(client);
   final SafetyRepository safety = SupabaseSafetyRepository(client);
   final DiscoverRepository discover = SupabaseDiscoverRepository(
@@ -98,9 +99,6 @@ Future<void> main() async {
   const ImageCompressor imageCompressor = FlutterImageCompressImageCompressor();
   const DocumentPickerService documentPicker =
       FilePickerDocumentPickerService();
-
-  // Mock until its phase.
-  final notifications = MockNotificationRepository();
 
   runApp(
     MultiRepositoryProvider(

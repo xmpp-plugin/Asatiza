@@ -2,7 +2,7 @@
 
 Every project-owned file under `lib/` and `test/`. Generated and tool files are not catalogued (`lib/l10n/app_localizations*.dart` come from `flutter gen-l10n`). Assets: `assets/fonts/` (PHASE_001), `assets/icons/` (42 design icons), `assets/illustrations/` (6), `assets/images/` (2 logos) — PHASE_002.
 
-Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows added 2026-11-23 (`PHASE_004`) and 2026-11-24 (`PHASE_005`). Outside `lib/` and `test/`: `supabase/migrations/*.sql`, `supabase/tests/profiles_rls_checks.sql`, `supabase/tests/storage_policies_checks.sql` (`PHASE_005`), `env/supabase.example.json` (`PHASE_004`; template for the git-ignored, bundled `env/supabase.json`). Rows updated 2026-11-26 (`PHASE_006` scope change: percentage removed, profile status). Rows updated 2026-11-26 (`PHASE_007`: blocks, mocks of real features moved to `test/fakes/`). Rows updated 2026-11-26 (`PHASE_008`: connections). Rows updated 2026-11-27 (`PHASE_009`: chat, mocks of chat / connections / profiles moved to `test/fakes/`). Rows updated 2026-11-27 (`PHASE_010`: feed, reports, mocks of feed / reports moved to `test/fakes/`).
+Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows added 2026-11-23 (`PHASE_004`) and 2026-11-24 (`PHASE_005`). Outside `lib/` and `test/`: `supabase/migrations/*.sql`, `supabase/tests/profiles_rls_checks.sql`, `supabase/tests/storage_policies_checks.sql` (`PHASE_005`), `env/supabase.example.json` (`PHASE_004`; template for the git-ignored, bundled `env/supabase.json`). Rows updated 2026-11-26 (`PHASE_006` scope change: percentage removed, profile status). Rows updated 2026-11-26 (`PHASE_007`: blocks, mocks of real features moved to `test/fakes/`). Rows updated 2026-11-26 (`PHASE_008`: connections). Rows updated 2026-11-27 (`PHASE_009`: chat, mocks of chat / connections / profiles moved to `test/fakes/`). Rows updated 2026-11-27 (`PHASE_010`: feed, reports, mocks of feed / reports moved to `test/fakes/`). Rows updated 2026-12-02 (`PHASE_011`: notifications; notification mock and all sample data moved to `test/fakes/`).
 
 | Path | Purpose | Layer | Public types / functions |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/core/services/image_source_kind.dart` | Camera or gallery. | Core service | `ImageSourceKind` |
 | `lib/core/session/session_cubit.dart` | App-wide session. Starts signed out; `restore` signs back in with a kept session (backend mode). Keeps the signed-in user's profile fresh after edits. | Core session | `SessionCubit` |
 | `lib/core/session/session_state.dart` | Who is signed in, and whether they still see profile setup. | Core session | `SessionState` |
-| `lib/core/session/shell_badges_cubit.dart` | Combines unread chat messages and unread notifications for the bottom bar badges. | Core session | `ShellBadgesCubit` |
+| `lib/core/session/shell_badges_cubit.dart` | Combines unread chat messages and unseen notifications for the bottom bar badges; `alertsOpened()` marks all seen. | Core session | `ShellBadgesCubit` |
 | `lib/core/session/shell_badges_state.dart` | Unread counts on the bottom bar. | Core session | `ShellBadgesState` |
 | `lib/core/theme/app_colors.dart` | Color tokens of the Asatiza design system (owner's design canvas, `project/ds/asatiza/tokens.json`), one set per brightness. Read in… | Core theme | `AppColors` |
 | `lib/core/theme/app_radius.dart` | — | Core theme | `AppRadius` |
@@ -66,12 +66,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/core/widgets/tag_chip.dart` | 24 px post tag label: brand tint, or gold tint for achievements and class announcements. | Core widgets | `TagChip` |
 | `lib/core/widgets/teacher_card_skeleton.dart` | Loading placeholder for a teacher / student card (artboard 24). | Core widgets | `TeacherCardSkeleton` |
 | `lib/core/widgets/verified_badge.dart` | Gold circle with a dark check: the "Verified teacher" badge. | Core widgets | `VerifiedBadge` |
-| `lib/data/mock/mock_chats.dart` | — | Mock data | — |
-| `lib/data/mock/mock_connections.dart` | Seed connections, created relative to [now]. Accepted pairs match `mockConnectedIds` (feed order); the student account has 2 requests… | Mock data | `buildMockConnections` |
-| `lib/data/mock/mock_notifications.dart` | Seed notifications, created relative to [now]. Request notifications point at the pending requests in `buildMockConnections`… | Mock data | `buildMockNotifications` |
-| `lib/data/mock/mock_posts.dart` | 14 seed posts, created relative to [now]. `commentCount` is filled from [buildMockComments] by the repository. | Mock data | `MockPostSeed`, `MockImages`, `buildMockPosts`, `buildMockComments` |
-| `lib/data/mock/mock_profiles.dart` | The signed-in user's connections, used for feed order. | Mock data | `MockIds`, `MockAccounts`, `mockConnectedIds`, `buildMockProfiles` |
-| `lib/data/models/app_notification.dart` | One in-app notification (mirrors the planned `notifications` table). | Model / enum | `AppNotification` |
+| `lib/data/models/app_notification.dart` | One in-app notification (a row of the `notifications` table; seen / read). | Model / enum | `AppNotification` |
 | `lib/data/models/comment.dart` | A comment on a post (plan table `post_comments`). | Model / enum | `Comment` |
 | `lib/data/models/connection.dart` | A connection request between two users (mirrors the planned `connections` table, plan section 12). | Model / enum | `Connection` |
 | `lib/data/models/conversation.dart` | A one-to-one chat between two connected users, as seen by one viewer: [lastMessage] and [unreadCount] are filled per viewer by the… | Model / enum | `Conversation` |
@@ -104,7 +99,6 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/data/repositories/discover_repository.dart` | Contract for the Teachers / Students tabs (visible people; reload by re-subscribing). | Repository interface | `DiscoverRepository` |
 | `lib/data/repositories/feed_repository.dart` | — | Repository interface | `FeedRepository` |
 | `lib/data/repositories/media_repository.dart` | Storage uploads, download of the own certificate, removals. | Repository interface | `MediaRepository` |
-| `lib/data/repositories/mock/mock_notification_repository.dart` | In-memory [NotificationRepository] (resets on restart). | Mock data | `MockNotificationRepository` |
 | `lib/data/repositories/notification_repository.dart` | — | Repository interface | `NotificationRepository` |
 | `lib/data/repositories/profile_repository.dart` | — | Repository interface | `ProfileRepository` |
 | `lib/data/repositories/block_repository.dart` | Blocks contract (PHASE_007): block, unblock, blocked ids / users. | Repository interface | `BlockedUser`, `BlockRepository` |
@@ -118,6 +112,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/data/repositories/supabase/supabase_failure_mapper.dart` | Maps Supabase Auth / PostgREST / Storage / network errors to `Failure`s. Pure. | Repository (Supabase) | `SupabaseFailureMapper` |
 | `lib/data/repositories/supabase/supabase_feed_repository.dart` | `FeedRepository` on posts / likes / comments: RLS reads, feed / profile / search functions, writes through functions, public photo URLs. | Repository (Supabase) | `SupabaseFeedRepository` |
 | `lib/data/repositories/supabase/supabase_media_repository.dart` | `MediaRepository` on Supabase Storage (owner folders; authenticated certificate download). | Repository (Supabase) | `SupabaseMediaRepository` |
+| `lib/data/repositories/supabase/supabase_notification_repository.dart` | `NotificationRepository` on `notifications` / `notification_settings`; Realtime on the user's rows; seen / read through database functions. | Supabase repository | `SupabaseNotificationRepository` |
 | `lib/data/repositories/supabase/supabase_safety_repository.dart` | `SafetyRepository` (reports of posts and comments) through `report_content`. | Repository (Supabase) | `SupabaseSafetyRepository` |
 | `lib/data/repositories/supabase/supabase_profile_repository.dart` | `ProfileRepository` on `profiles`, `teacher_details`, `student_details` (RLS). | Repository (Supabase) | `SupabaseProfileRepository` |
 | `lib/features/auth/bloc/login_cubit.dart` | Email + password log-in (no code at log-in, plan section 4). | Feature auth · bloc | `LoginCubit` |
@@ -251,6 +246,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `test/data/supabase/supabase_connection_repository_test.dart` | Tests | Test | `main` |
 | `test/data/supabase/supabase_discover_repository_test.dart` | Tests | Test | `main` |
 | `test/data/supabase/supabase_feed_repository_test.dart` | Tests | Test | `main` |
+| `test/data/supabase/supabase_notification_repository_test.dart` | Tests | Test | `main` |
 | `test/data/supabase/supabase_failure_mapper_test.dart` | Tests | Test | `main` |
 | `test/features/chat_notifications_test.dart` | Tests | Test | `settle`, `main` |
 | `test/features/cubits_test.dart` | Lets stream listeners and async cubit work run. | Test | `settle`, `main` |
@@ -259,6 +255,12 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `test/features/media_upload_cubits_test.dart` | Photo / certificate uploads in setup and Edit profile cubits; certificate viewer cubit. | Test | — |
 | `test/features/profile_settings_test.dart` | Tests | Test | `settle`, `main` |
 | `test/features/screens_test.dart` | Tests | Test | `main` |
+| `test/fakes/data/mock_chats.dart` | — | Test fake | — |
+| `test/fakes/data/mock_connections.dart` | Seed connections, created relative to [now]. Accepted pairs match `mockConnectedIds` (feed order); the student account has 2 requests… | Test fake | `buildMockConnections` |
+| `test/fakes/data/mock_notifications.dart` | Seed notifications, created relative to [now]. Request notifications point at the pending requests in `buildMockConnections`… | Test fake | `buildMockNotifications` |
+| `test/fakes/data/mock_posts.dart` | 14 seed posts, created relative to [now]. `commentCount` is filled from [buildMockComments] by the repository. | Test fake | `MockPostSeed`, `MockImages`, `buildMockPosts`, `buildMockComments` |
+| `test/fakes/data/mock_profiles.dart` | The signed-in user's connections, used for feed order. | Test fake | `MockIds`, `MockAccounts`, `mockConnectedIds`, `buildMockProfiles` |
+| `test/fakes/mock_notification_repository.dart` | In-memory [NotificationRepository] for tests (moved from `lib/` in PHASE_011). | Test fake | `MockNotificationRepository` |
 | `test/fakes/fake_block_repository.dart` | Test-only in-memory [BlockRepository] (block code moved from `MockSafetyRepository`, PHASE_007). | Test fake | `FakeBlockRepository` |
 | `test/fakes/mock_chat_repository.dart` | In-memory [ChatRepository] (resets on restart). Chat is allowed only between accepted connections of [MockConnectionRepository]. Test-only (moved from `lib/` in PHASE_009). | Test fake | `MockChatRepository` |
 | `test/fakes/mock_connection_repository.dart` | In-memory [ConnectionRepository]; since PHASE_008 only the sample connections behind the still-mock chat (moves to `test/fakes/` with the Chat phase). Test-only (moved from `lib/` in PHASE_009). | Test fake | `MockConnectionRepository` |

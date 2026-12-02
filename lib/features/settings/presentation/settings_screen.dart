@@ -164,6 +164,12 @@ class _SettingsView extends StatelessWidget {
                           value: n.likes,
                           onChanged: (v) => cubit.update(n.copyWith(likes: v)),
                         ),
+                        AppSwitchTile(
+                          label: l10n.settingNewPosts,
+                          value: n.newPosts,
+                          onChanged: (v) =>
+                              cubit.update(n.copyWith(newPosts: v)),
+                        ),
                       ]),
                       gap,
                       section(l10n.settingsPrivacySafety, <Widget>[

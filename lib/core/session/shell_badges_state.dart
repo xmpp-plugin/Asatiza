@@ -7,7 +7,7 @@ class ShellBadgesState extends Equatable {
   /// Unread chat messages.
   final int chats;
 
-  /// Unread notifications.
+  /// Notifications not seen yet (the Alerts tab was not opened since).
   final int alerts;
 
   @override

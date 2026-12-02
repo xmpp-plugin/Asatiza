@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -77,12 +79,22 @@ class MainShell extends StatelessWidget {
               selected: current == 2,
               onTap: () => _selectTab(2),
             ),
-            _TabItem(
-              label: l10n.tabAlerts,
-              icon: AppIcon.bell,
-              badge: user == null ? null : (s) => s.alerts,
-              selected: current == 3,
-              onTap: () => _selectTab(3),
+            Builder(
+              builder: (tabContext) => _TabItem(
+                label: l10n.tabAlerts,
+                icon: AppIcon.bell,
+                badge: user == null ? null : (s) => s.alerts,
+                selected: current == 3,
+                onTap: () {
+                  _selectTab(3);
+                  if (user != null) {
+                    // Opening Alerts clears its badge (seen, not read).
+                    unawaited(
+                      tabContext.read<ShellBadgesCubit>().alertsOpened(),
+                    );
+                  }
+                },
+              ),
             ),
           ],
         ),
