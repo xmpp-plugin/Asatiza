@@ -21,6 +21,7 @@ class CommentTile extends StatelessWidget {
     required this.onReply,
     this.onDelete,
     this.onReport,
+    this.indent = false,
     super.key,
   });
 
@@ -35,6 +36,9 @@ class CommentTile extends StatelessWidget {
   /// Shown on other people's comments (PHASE_010).
   final VoidCallback? onReport;
 
+  /// A reply, shown indented under its comment (PHASE_010).
+  final bool indent;
+
   static const RelativeTimeFormatter _time = RelativeTimeFormatter();
 
   @override
@@ -47,10 +51,10 @@ class CommentTile extends StatelessWidget {
     );
     final metaStrong = meta.copyWith(fontWeight: FontWeight.w600);
 
-    return Row(
+    final row = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        AppAvatar(profile: author, size: 36),
+        AppAvatar(profile: author, size: indent ? 28 : 36),
         const SizedBox(width: AppSpacing.gap10),
         Expanded(
           child: Column(
@@ -158,5 +162,11 @@ class CommentTile extends StatelessWidget {
         ),
       ],
     );
+    return indent
+        ? Padding(
+            padding: const EdgeInsetsDirectional.only(start: 46),
+            child: row,
+          )
+        : row;
   }
 }

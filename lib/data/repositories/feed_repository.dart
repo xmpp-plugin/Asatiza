@@ -30,7 +30,8 @@ abstract interface class FeedRepository {
   /// Emits one post for [viewerId]. Errors with `NotFoundFailure`.
   Stream<Post> watchPost({required String postId, required String viewerId});
 
-  /// Emits a post's comments, oldest first, now and after every change.
+  /// Emits a post's comments and replies, oldest first, now and after every
+  /// change (live while subscribed in the Supabase implementation).
   Stream<List<Comment>> watchComments({
     required String postId,
     required String viewerId,
@@ -45,20 +46,23 @@ abstract interface class FeedRepository {
     required String userId,
   });
 
-  /// Adds a comment and returns it. Throws `ValidationFailure` with
-  /// `commentEmpty` or `dailyCommentLimit` (100 in 24 hours), or
-  /// `NotFoundFailure`.
+  /// Adds a comment, or a reply when [parentId] is given (a reply to a reply
+  /// is attached to its top-level comment: one level), and returns it.
+  /// Throws `ValidationFailure` with `commentEmpty` or `dailyCommentLimit`
+  /// (100 in 24 hours), or `NotFoundFailure`.
   Future<Comment> addComment({
     required String postId,
     required String authorId,
     required String body,
+    String? parentId,
   });
 
   /// Deletes [userId]'s own post (with its likes, comments and photo).
   /// Throws `NotFoundFailure` for someone else's post.
   Future<void> deletePost({required String postId, required String userId});
 
-  /// Deletes [userId]'s own comment. Throws `NotFoundFailure` otherwise.
+  /// Deletes [userId]'s own comment (and its replies). Throws
+  /// `NotFoundFailure` otherwise.
   Future<void> deleteComment({
     required String commentId,
     required String userId,

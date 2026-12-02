@@ -10,6 +10,7 @@ class Comment extends Equatable {
     required this.createdAt,
     this.likeCount = 0,
     this.likedByMe = false,
+    this.parentId,
   });
 
   final String id;
@@ -20,6 +21,12 @@ class Comment extends Equatable {
   final int likeCount;
   final bool likedByMe;
 
+  /// The top-level comment this reply belongs to; null for a top-level
+  /// comment (one level of replies, PHASE_010).
+  final String? parentId;
+
+  bool get isReply => parentId != null;
+
   Comment copyWith({int? likeCount, bool? likedByMe}) {
     return Comment(
       id: id,
@@ -29,6 +36,7 @@ class Comment extends Equatable {
       createdAt: createdAt,
       likeCount: likeCount ?? this.likeCount,
       likedByMe: likedByMe ?? this.likedByMe,
+      parentId: parentId,
     );
   }
 
@@ -41,5 +49,6 @@ class Comment extends Equatable {
     createdAt,
     likeCount,
     likedByMe,
+    parentId,
   ];
 }

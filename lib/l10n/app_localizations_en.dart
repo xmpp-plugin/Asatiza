@@ -737,7 +737,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteCommentTitle => 'Delete this comment?';
 
   @override
-  String get deleteCommentMessage => 'This can’t be undone.';
+  String get deleteCommentMessage =>
+      'The comment and its replies will be deleted. This can’t be undone.';
+
+  @override
+  String replyingToLabel(String name) {
+    return 'Replying to $name';
+  }
 
   @override
   String get reportCommentTitle => 'Report this comment';
@@ -749,6 +755,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get postUnderReviewLabel =>
       'Under review — only you can see this post';
+
+  @override
+  String get postLoadFailedTitle => 'Couldn’t load this post';
+
+  @override
+  String get postLoadFailedMessage => 'Check your connection and try again.';
 
   @override
   String get dailyCommentLimitError =>

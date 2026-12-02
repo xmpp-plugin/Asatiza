@@ -1423,8 +1423,14 @@ abstract class AppLocalizations {
   /// No description provided for @deleteCommentMessage.
   ///
   /// In en, this message translates to:
-  /// **'This can’t be undone.'**
+  /// **'The comment and its replies will be deleted. This can’t be undone.'**
   String get deleteCommentMessage;
+
+  /// No description provided for @replyingToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String replyingToLabel(String name);
 
   /// No description provided for @reportCommentTitle.
   ///
@@ -1443,6 +1449,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Under review — only you can see this post'**
   String get postUnderReviewLabel;
+
+  /// No description provided for @postLoadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this post'**
+  String get postLoadFailedTitle;
+
+  /// No description provided for @postLoadFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get postLoadFailedMessage;
 
   /// No description provided for @dailyCommentLimitError.
   ///

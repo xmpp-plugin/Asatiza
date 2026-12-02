@@ -1,4 +1,5 @@
--- PHASE_010 manual checks for the feed (20261202120000_feed.sql).
+-- PHASE_010 manual checks for the feed (20261202120000_feed.sql and
+-- 20261203120000_comment_replies.sql).
 --
 -- Run in the Supabase SQL editor AFTER the migration. Uses the two oldest
 -- ACTIVE profiles ("me" and "other"); a third profile, if any, is used for
@@ -231,6 +232,62 @@ begin
   perform public.delete_post(target);
   select count(*) into n from public.posts where id = target;
   out := out || case when n = 0 then 'PASS' else 'FAIL' end || ' 21 delete own post; ';
+
+  perform set_config('rls.result', out, true);
+end;
+$$;
+
+-- 23-25. Replies (20261203120000_comment_replies.sql).
+reset role;
+delete from public.blocks
+where blocker_id::text in (current_setting('rls.me'), current_setting('rls.other'))
+  and blocked_id::text in (current_setting('rls.me'), current_setting('rls.other'));
+delete from public.post_comments
+where author_id::text in (current_setting('rls.me'), current_setting('rls.other'));
+set local role authenticated;
+
+do $$
+declare
+  me uuid := nullif(current_setting('rls.me'), '')::uuid;
+  other uuid := nullif(current_setting('rls.other'), '')::uuid;
+  target uuid;
+  top public.post_comments;
+  reply public.post_comments;
+  deep public.post_comments;
+  n int;
+  out text := current_setting('rls.result');
+begin
+  if me is null or other is null then
+    return;
+  end if;
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', other, 'role', 'authenticated')::text, true);
+  select id into target from public.posts
+    where author_id = other and not is_hidden order by created_at desc limit 1;
+  if target is null then
+    target := (public.create_post('Reply test post', 'question', null, null)).id;
+  end if;
+  top := public.add_comment(target, 'Top-level comment', null);
+
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', me, 'role', 'authenticated')::text, true);
+  -- 23. A reply is linked to its comment.
+  reply := public.add_comment(target, 'A reply', top.id);
+  out := out || case when reply.parent_id = top.id then 'PASS' else 'FAIL' end
+    || ' 23 reply linked; ';
+  -- 24. A reply to a reply goes to the top-level comment (one level).
+  deep := public.add_comment(target, 'Reply to the reply', reply.id);
+  out := out || case when deep.parent_id = top.id then 'PASS' else 'FAIL' end
+    || ' 24 one level; ';
+
+  -- 25. Deleting the top-level comment deletes its replies.
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', other, 'role', 'authenticated')::text, true);
+  perform public.delete_comment(top.id);
+  select count(*) into n from public.post_comments
+    where id in (reply.id, deep.id);
+  out := out || case when n = 0 then 'PASS' else 'FAIL' end
+    || ' 25 replies deleted with comment; ';
 
   perform set_config('rls.result', out, true);
 end;

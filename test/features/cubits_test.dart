@@ -40,6 +40,9 @@ import '../fakes/fake_block_repository.dart';
 import 'package:asatiza/features/discover/bloc/public_profile_cubit.dart';
 import 'package:asatiza/features/settings/bloc/blocked_users_cubit.dart';
 import '../fakes/mock_connection_repository.dart';
+import 'dart:async';
+import 'package:asatiza/data/repositories/profile_repository.dart';
+import 'package:asatiza/features/feed/bloc/post_detail_state.dart';
 
 /// Lets stream listeners and async cubit work run.
 Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 20));
@@ -360,6 +363,90 @@ void main() {
     },
   );
 
+  test('PostDetailCubit: profile loads finishing out of order keep the '
+      'post, its author and the comments', () async {
+    final controlled = _ControlledProfiles(profiles);
+    final cubit = PostDetailCubit(
+      feed,
+      controlled,
+      postId: 'post-001',
+      viewerId: MockIds.ayesha,
+    );
+    await settle();
+    // Post first (its author), then comments (post author + commenters).
+    expect(controlled.pending.length, 2);
+    // Answer the second (comments) load first, then the first (post).
+    controlled.pending[1].complete();
+    await settle();
+    controlled.pending[0].complete();
+    await settle();
+    expect(cubit.state.status, PostDetailStatus.ready);
+    expect(cubit.state.author?.id, MockIds.ahmed);
+    expect(cubit.state.comments, hasLength(6));
+    for (final c in cubit.state.comments) {
+      expect(cubit.state.people.containsKey(c.authorId), isTrue);
+    }
+    await cubit.close();
+  });
+
+  test(
+    'PostDetailCubit: failed profile load shows an error; retry works',
+    () async {
+      final controlled = _ControlledProfiles(profiles)..fail = true;
+      final cubit = PostDetailCubit(
+        feed,
+        controlled,
+        postId: 'post-001',
+        viewerId: MockIds.ayesha,
+      );
+      await settle();
+      for (final c in controlled.pending) {
+        c.complete();
+      }
+      await settle();
+      expect(cubit.state.status, PostDetailStatus.error);
+      controlled
+        ..fail = false
+        ..pending.clear();
+      await cubit.retry();
+      await settle();
+      for (final c in controlled.pending) {
+        c.complete();
+      }
+      await settle();
+      expect(cubit.state.status, PostDetailStatus.ready);
+      expect(cubit.state.author, isNotNull);
+      await cubit.close();
+    },
+  );
+
+  test('PostDetailCubit: replies sit under their comment (one level); '
+      'deleting the comment removes them', () async {
+    final cubit = PostDetailCubit(
+      feed,
+      profiles,
+      postId: 'post-001',
+      viewerId: MockIds.ayesha,
+    );
+    await settle();
+    final top = cubit.state.threaded.first;
+    expect(await cubit.addComment('Reply one', parentId: top.id), isTrue);
+    await settle();
+    final reply = cubit.state.comments.firstWhere((c) => c.body == 'Reply one');
+    expect(reply.parentId, top.id);
+    // A reply to the reply goes to the same top-level comment.
+    expect(await cubit.addComment('Reply two', parentId: reply.id), isTrue);
+    await settle();
+    final order = cubit.state.threaded.map((c) => c.body).toList();
+    final at = order.indexOf(top.body);
+    expect(order.sublist(at + 1, at + 3), <String>['Reply one', 'Reply two']);
+    expect(
+      cubit.state.comments.firstWhere((c) => c.body == 'Reply two').parentId,
+      top.id,
+    );
+    await cubit.close();
+  });
+
   test('PostDetailCubit: comments with authors; add comment', () async {
     final cubit = PostDetailCubit(
       feed,
@@ -503,4 +590,36 @@ class _OfflineAuth extends MockAuthRepository {
   @override
   Future<void> resendCode({required String email}) =>
       throw const NetworkFailure();
+}
+
+/// Holds every `getProfiles` call until the test completes it, so loads can
+/// be answered in any order; [fail] makes the held calls throw.
+class _ControlledProfiles implements ProfileRepository {
+  _ControlledProfiles(this._inner);
+
+  final ProfileRepository _inner;
+  final List<Completer<void>> pending = <Completer<void>>[];
+  bool fail = false;
+
+  @override
+  Future<List<Profile>> getProfiles(Iterable<String> ids) async {
+    final gate = Completer<void>();
+    pending.add(gate);
+    final shouldFail = fail;
+    await gate.future;
+    if (shouldFail) {
+      throw const NetworkFailure();
+    }
+    return _inner.getProfiles(ids);
+  }
+
+  @override
+  Future<Profile> getProfile(String id) => _inner.getProfile(id);
+
+  @override
+  Stream<Profile> watchProfile(String id) => _inner.watchProfile(id);
+
+  @override
+  Future<Profile> updateProfile(Profile profile) =>
+      _inner.updateProfile(profile);
 }

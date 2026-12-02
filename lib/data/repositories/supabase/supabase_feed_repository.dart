@@ -16,9 +16,11 @@ import 'supabase_failure_mapper.dart';
 ///
 /// Reads go through RLS (hidden posts only for their author, blocked authors
 /// never); writes and the feed / profile / search lists are database
-/// functions that enforce the limits. No Realtime: streams load on subscribe
-/// and after every change made through this repository (pull-to-refresh
-/// re-subscribes).
+/// functions that enforce the limits. Streams load on subscribe and after
+/// every change made through this repository; an open post ([watchPost],
+/// [watchComments]) also reloads on Supabase Realtime events for that post
+/// (its channel is removed on cancel). The feed list has no Realtime
+/// (pull-to-refresh re-subscribes).
 class SupabaseFeedRepository implements FeedRepository {
   SupabaseFeedRepository(
     this._client, {
@@ -117,15 +119,25 @@ class SupabaseFeedRepository implements FeedRepository {
     createdAt: DateTime.parse(row['created_at'] as String),
     likeCount: (row['like_count'] as int?) ?? 0,
     likedByMe: likedByMe,
+    parentId: row['parent_id'] as String?,
   );
 
   // ------------------------------------------------------------ streams
 
-  /// Emits [load] on subscribe and after every local change; a failed load
-  /// arrives as a `Failure` error and the stream keeps listening.
-  Stream<T> _watch<T>(Future<T> Function() load) {
+  int _channelCount = 0;
+
+  /// Emits [load] on subscribe, after every local change and, when [table]
+  /// and [filter] are given, on every Realtime event for those rows; a
+  /// failed load arrives as a `Failure` error and the stream keeps
+  /// listening.
+  Stream<T> _watch<T>(
+    Future<T> Function() load, {
+    String? table,
+    PostgresChangeFilter? filter,
+  }) {
     late final StreamController<T> controller;
     StreamSubscription<void>? changes;
+    RealtimeChannel? channel;
     Future<void> push() async {
       try {
         final value = await load();
@@ -143,9 +155,25 @@ class SupabaseFeedRepository implements FeedRepository {
       onListen: () {
         unawaited(push());
         changes = _changes.stream.listen((_) => unawaited(push()));
+        if (table != null) {
+          channel = _client
+              .channel('feed-${_channelCount++}')
+              .onPostgresChanges(
+                event: PostgresChangeEvent.all,
+                schema: 'public',
+                table: table,
+                filter: filter,
+                callback: (_) => unawaited(push()),
+              )
+              .subscribe();
+        }
       },
       onCancel: () async {
         await changes?.cancel();
+        final open = channel;
+        if (open != null) {
+          await _client.removeChannel(open);
+        }
         await controller.close();
       },
     );
@@ -211,6 +239,13 @@ class SupabaseFeedRepository implements FeedRepository {
               .maybeSingle();
           return postFromRow(row, likedByMe: liked != null);
         }),
+        // Live like / comment counts while the post is open.
+        table: 'posts',
+        filter: PostgresChangeFilter(
+          type: PostgresChangeFilterType.eq,
+          column: 'id',
+          value: postId,
+        ),
       );
 
   @override
@@ -241,6 +276,13 @@ class SupabaseFeedRepository implements FeedRepository {
           commentFromRow(r, likedByMe: liked.contains(r['id'])),
       ];
     }),
+    // Live comments and replies while the post is open.
+    table: 'post_comments',
+    filter: PostgresChangeFilter(
+      type: PostgresChangeFilterType.eq,
+      column: 'post_id',
+      value: postId,
+    ),
   );
 
   // ------------------------------------------------------------ writes
@@ -287,6 +329,7 @@ class SupabaseFeedRepository implements FeedRepository {
     required String postId,
     required String authorId,
     required String body,
+    String? parentId,
   }) async {
     _checkMe(authorId);
     if (body.trim().isEmpty) {
@@ -295,7 +338,11 @@ class SupabaseFeedRepository implements FeedRepository {
     final row = await _write(
       () => _client.rpc<Map<String, dynamic>>(
         'add_comment',
-        params: <String, dynamic>{'p_post': postId, 'p_body': body.trim()},
+        params: <String, dynamic>{
+          'p_post': postId,
+          'p_body': body.trim(),
+          'p_parent': parentId,
+        },
       ),
     );
     return commentFromRow(row);

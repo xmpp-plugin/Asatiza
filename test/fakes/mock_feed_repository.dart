@@ -156,11 +156,12 @@ class MockFeedRepository implements FeedRepository {
     required String commentId,
     required String userId,
   }) async {
-    final before = _comments.length;
-    _comments.removeWhere((c) => c.id == commentId && c.authorId == userId);
-    if (_comments.length == before) {
+    final own = _comments.any((c) => c.id == commentId && c.authorId == userId);
+    if (!own) {
       throw const NotFoundFailure();
     }
+    // Its replies go with it (on delete cascade).
+    _comments.removeWhere((c) => c.id == commentId || c.parentId == commentId);
     _commentLikes.remove(commentId);
     _changes.add(null);
   }
@@ -222,9 +223,22 @@ class MockFeedRepository implements FeedRepository {
     required String postId,
     required String authorId,
     required String body,
+    String? parentId,
   }) async {
     if (!_posts.containsKey(postId)) {
       throw const NotFoundFailure();
+    }
+    // One level, as in add_comment: a reply to a reply goes to its
+    // top-level comment.
+    String? topId;
+    if (parentId != null) {
+      final parent = _comments
+          .where((c) => c.id == parentId && c.postId == postId)
+          .firstOrNull;
+      if (parent == null) {
+        throw const NotFoundFailure();
+      }
+      topId = parent.parentId ?? parent.id;
     }
     if (body.trim().isEmpty) {
       throw const ValidationFailure(ValidationReason.commentEmpty);
@@ -244,6 +258,7 @@ class MockFeedRepository implements FeedRepository {
       authorId: authorId,
       body: body.trim(),
       createdAt: DateTime.now(),
+      parentId: topId,
     );
     _comments.add(comment);
     _commentLikes[comment.id] = <String>{};

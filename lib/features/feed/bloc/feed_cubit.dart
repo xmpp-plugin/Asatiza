@@ -86,27 +86,43 @@ class FeedCubit extends Cubit<FeedState> {
     }
   }
 
+  /// Shows the latest posts (minus blocked authors) with their authors.
+  /// Newly loaded authors are merged into the current ones after the await,
+  /// so overlapping rebuilds cannot drop names (PHASE_010 fix).
   Future<void> _rebuild() async {
     final posts = _latestPosts;
     if (posts == null) {
       return;
     }
-    final visible = posts.where((p) => !_blocked.contains(p.authorId)).toList();
-    final missing = visible
+    final missing = posts
         .map((p) => p.authorId)
-        .where((id) => !state.authors.containsKey(id));
-    var authors = state.authors;
+        .where((id) => !state.authors.containsKey(id))
+        .toSet();
     if (missing.isNotEmpty) {
-      final loaded = await _profiles.getProfiles(missing);
-      authors = <String, Profile>{...authors, for (final p in loaded) p.id: p};
+      try {
+        final loaded = await _profiles.getProfiles(missing);
+        if (!isClosed) {
+          emit(
+            state.copyWith(
+              authors: <String, Profile>{
+                ...state.authors,
+                for (final p in loaded) p.id: p,
+              },
+            ),
+          );
+        }
+      } on Failure {
+        // Posts whose author could not be loaded are left out until the
+        // next load (pull-to-refresh).
+      }
     }
+    final latest = _latestPosts ?? posts;
     if (!isClosed) {
       emit(
         state.copyWith(
           status: FeedStatus.ready,
-          posts: visible,
-          authors: authors,
-          canLoadMore: posts.length >= _limit,
+          posts: latest.where((p) => !_blocked.contains(p.authorId)).toList(),
+          canLoadMore: latest.length >= _limit,
         ),
       );
     }

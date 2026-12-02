@@ -73,13 +73,22 @@ class SearchCubit extends Cubit<SearchState> {
     }
     final missing = posts
         .map((p) => p.authorId)
-        .where((id) => !state.authors.containsKey(id));
-    var authors = state.authors;
+        .where((id) => !state.authors.containsKey(id))
+        .toSet();
+    var loaded = const <Profile>[];
     if (missing.isNotEmpty) {
-      final loaded = await _profiles.getProfiles(missing);
-      authors = <String, Profile>{...authors, for (final p in loaded) p.id: p};
+      try {
+        loaded = await _profiles.getProfiles(missing);
+      } on Failure {
+        // Posts without a loaded author are left out.
+      }
     }
     if (!isClosed && state.query.trim() == q) {
+      // Merged into the current authors after the awaits (PHASE_010 fix).
+      final authors = <String, Profile>{
+        ...state.authors,
+        for (final p in loaded) p.id: p,
+      };
       emit(
         state.copyWith(
           people: people,

@@ -19,22 +19,7 @@ class PostDetailCubit extends Cubit<PostDetailState> {
     required this.postId,
     required this.viewerId,
   }) : super(const PostDetailState()) {
-    _postSub = _feed
-        .watchPost(postId: postId, viewerId: viewerId)
-        .listen(
-          (post) => _onData(post: post),
-          onError: (Object _) {
-            if (!isClosed) {
-              emit(state.copyWith(status: PostDetailStatus.notFound));
-            }
-          },
-        );
-    _commentsSub = _feed
-        .watchComments(postId: postId, viewerId: viewerId)
-        .listen(
-          (comments) => _onData(comments: comments),
-          onError: (Object _) {},
-        );
+    _listen();
   }
 
   final FeedRepository _feed;
@@ -45,31 +30,94 @@ class PostDetailCubit extends Cubit<PostDetailState> {
   StreamSubscription<Post>? _postSub;
   StreamSubscription<List<Comment>>? _commentsSub;
 
-  Future<void> _onData({Post? post, List<Comment>? comments}) async {
-    final nextPost = post ?? state.post;
-    final nextComments = comments ?? state.comments;
-    final ids = <String>{
-      ?nextPost?.authorId,
-      ...nextComments.map((c) => c.authorId),
-    }.where((id) => !state.people.containsKey(id));
-    var people = state.people;
-    if (ids.isNotEmpty) {
-      final loaded = await _profiles.getProfiles(ids);
-      people = <String, Profile>{...people, for (final p in loaded) p.id: p};
+  // The latest data of each stream. Kept here (not read back from [state]
+  // after an await) so that two loads finishing out of order can never
+  // replace each other's results (PHASE_010 fix).
+  Post? _post;
+  List<Comment> _comments = const <Comment>[];
+
+  void _listen() {
+    _postSub = _feed.watchPost(postId: postId, viewerId: viewerId).listen(
+      (post) {
+        _post = post;
+        unawaited(_publish());
+      },
+      onError: (Object error) => _emit(
+        state.copyWith(
+          status: error is NotFoundFailure
+              ? PostDetailStatus.notFound
+              : PostDetailStatus.error,
+        ),
+      ),
+    );
+    _commentsSub = _feed
+        .watchComments(postId: postId, viewerId: viewerId)
+        .listen(
+          (comments) {
+            _comments = comments;
+            unawaited(_publish());
+          },
+          onError: (Object _) =>
+              _emit(state.copyWith(status: PostDetailStatus.error)),
+        );
+  }
+
+  void _emit(PostDetailState next) {
+    if (!isClosed) {
+      emit(next);
+    }
+  }
+
+  /// Loads any missing author profiles, then shows the **current** post and
+  /// comments with every profile loaded so far (merged, never replaced).
+  Future<void> _publish() async {
+    final missing = <String>{
+      ?_post?.authorId,
+      ..._comments.map((c) => c.authorId),
+    }.where((id) => !state.people.containsKey(id)).toSet();
+    var failed = false;
+    if (missing.isNotEmpty) {
+      try {
+        final loaded = await _profiles.getProfiles(missing);
+        _emit(
+          state.copyWith(
+            people: <String, Profile>{
+              ...state.people,
+              for (final p in loaded) p.id: p,
+            },
+          ),
+        );
+      } on Failure {
+        failed = true;
+      }
     }
     if (isClosed) {
       return;
     }
+    final post = _post;
+    // The author's profile is needed to show the post; without it, offer a
+    // retry instead of an endless skeleton.
+    final authorMissing =
+        post != null && !state.people.containsKey(post.authorId);
     emit(
       state.copyWith(
-        status: nextPost == null
+        status: post == null
             ? PostDetailStatus.loading
+            : (authorMissing && failed)
+            ? PostDetailStatus.error
             : PostDetailStatus.ready,
-        post: nextPost,
-        comments: nextComments,
-        people: people,
+        post: post,
+        comments: _comments,
       ),
     );
+  }
+
+  /// "Try again" after an error: subscribes to the post and comments again.
+  Future<void> retry() async {
+    await _postSub?.cancel();
+    await _commentsSub?.cancel();
+    _emit(state.copyWith(status: PostDetailStatus.loading));
+    _listen();
   }
 
   Future<void> toggleLike() async {
@@ -88,14 +136,19 @@ class PostDetailCubit extends Cubit<PostDetailState> {
     }
   }
 
-  /// Returns true when the comment was posted.
-  Future<bool> addComment(String body) async {
+  /// Posts a comment, or a reply to [parentId]; true when it was posted.
+  Future<bool> addComment(String body, {String? parentId}) async {
     if (body.trim().isEmpty || state.sending) {
       return false;
     }
     emit(state.copyWith(sending: true, error: () => null));
     try {
-      await _feed.addComment(postId: postId, authorId: viewerId, body: body);
+      await _feed.addComment(
+        postId: postId,
+        authorId: viewerId,
+        body: body,
+        parentId: parentId,
+      );
       return true;
     } on Failure catch (f) {
       _emitError(f.displayReason);

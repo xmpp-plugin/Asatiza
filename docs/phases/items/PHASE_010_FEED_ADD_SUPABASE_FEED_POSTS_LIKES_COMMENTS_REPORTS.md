@@ -8,15 +8,15 @@
 - Module: FEED
 - Priority: High
 - Risk level: High (5 tables, RLS, database functions and triggers, moderation rule (auto-hide at 3 reports — protected), a public Storage bucket, 2 repository interfaces and a service interface extended, 2 shared model changes, new UI actions, mock moves)
-- Current status: ACTIVE
-- Current step: MANUAL_TEST
+- Current status: CLOSED
+- Current step: CLOSURE
 - Approval: APPROVED
-- Outcome: NONE
+- Outcome: COMPLETED
 - Version: 1.0
 - Created date: 2026-11-27
 - Last updated date: 2026-11-27
 - Started date: 2026-11-27
-- Completed date: Not completed
+- Completed date: 2026-12-02
 - Developer owner: Developer (owner) — VERIFIED (PHASE_001 decision)
 - Dependency phases: PHASE_005_BACKEND_ADD_STORAGE_PHOTOS_CERTIFICATES (closed), PHASE_007_SAFETY_ADD_SUPABASE_BLOCKS (closed), PHASE_008_CONNECTIONS_ADD_SUPABASE_CONNECTIONS (closed), PHASE_009_CHAT_ADD_SUPABASE_REALTIME_CHAT_WITH_PHOTOS (closed)
 
@@ -217,16 +217,33 @@ Pre-existing uncommitted changes at the start: PHASE_010 phase docs only.
 - Ready for developer manual testing: Yes (2026-11-27). First apply `supabase/migrations/20261202120000_feed.sql` and run `supabase/tests/feed_rls_checks.sql` (all PASS; 14–15 SKIPPED with two profiles); then follow the Manual tests on two phones.
 - Developer manual-test confirmation: Not provided
 - Manual-test notes requested by developer: None
+- Failed case 1 (2026-12-02, developer): opening a post sometimes showed the loading skeleton forever and the comments did not appear.
+  - Cause (VERIFIED by audit): `PostDetailCubit._onData` ran once per stream (post, comments), captured `state.post` / `state.comments` / `state.people` **before** awaiting `getProfiles`, and emitted those stale copies afterwards. When the two loads finished out of order, the later one replaced the comments with an empty list and the people map with an older one without the post author → the screen waited for the author forever. A failed `getProfiles` was not caught (no emit at all); a comments stream error was ignored. `FeedCubit._rebuild` and `SearchCubit._rebuild` had the same "replace authors with a stale copy" pattern.
+  - Fix (in scope, no new files): `PostDetailCubit` keeps the latest post and comments in fields, merges newly loaded profiles into the **current** state after the await, and emits the current data; new `PostDetailStatus.error` (post / comments load failure, or the author's profile cannot be loaded) with "Couldn't load this post — Try again" (`retry()` re-subscribes; 2 strings); `NotFoundFailure` still leaves the screen. `FeedCubit` and `SearchCubit` merge authors into the current state and catch profile-load failures.
+  - Files: `lib/features/feed/bloc/{post_detail_cubit,post_detail_state,feed_cubit}.dart`, `lib/features/feed/presentation/post_detail_screen.dart`, `lib/features/discover/bloc/search_cubit.dart`, `lib/l10n/app_en.arb` + generated (`postLoadFailedTitle`, `postLoadFailedMessage`), `test/features/cubits_test.dart` (2 tests: loads answered in reverse order keep post + author + 6 comments — fails with the old code; failed load shows error and retry recovers).
+  - Checks: `flutter analyze` — No issues found; `flutter test` — 173/173 passed.
+  - Status: retested OK (covered by the final "Tested and working fine", 2026-12-02).
+- Scope addition (2026-12-02, developer: "yes make both changes"):
+  - Threaded replies, one level: new migration `supabase/migrations/20261203120000_comment_replies.sql` (new file, approved) — `post_comments.parent_id` (cascade delete), `add_comment(p_post, p_body, p_parent)` (a reply to a reply attaches to the top-level comment; parent must be on the same post); `Comment.parentId` (shared model change, approved); `FeedRepository.addComment(parentId:)` (contract change, approved); replies shown indented under their comment; Reply sets the parent ("Replying to …" with cancel); deleting a comment deletes its replies (warning text).
+  - Live comments on the open post: the same migration adds `post_comments` and `posts` to the `supabase_realtime` publication; `SupabaseFeedRepository.watchPost` / `watchComments` reload on Realtime events for that post (channel removed on leave). The Home feed list stays without Realtime.
+  - Not included: deeper reply levels, reply notifications.
+  - Implemented 2026-12-02 (files): `supabase/migrations/20261203120000_comment_replies.sql` (added); `supabase/tests/feed_rls_checks.sql` (checks 23–25: reply linked, one level, replies deleted with their comment); `lib/data/models/comment.dart` (`parentId`, `isReply`); `lib/data/repositories/feed_repository.dart` (`addComment(parentId:)`, wording); `lib/data/repositories/supabase/supabase_feed_repository.dart` (`parent_id` mapping, `p_parent`, Realtime channels for `posts` / `post_comments` of the open post, removed on cancel); `lib/features/feed/bloc/{post_detail_cubit,post_detail_state}.dart` (`addComment(parentId:)`, `threaded` order); `lib/features/feed/presentation/post_detail_screen.dart` (threaded list, "Replying to …" bar with Cancel); `lib/features/feed/presentation/widgets/comment_tile.dart` (`indent`, smaller avatar); `lib/l10n/app_en.arb` + generated (`replyingToLabel`, delete-comment text); `test/fakes/mock_feed_repository.dart` (replies, cascade delete); tests (`cubits_test.dart` threaded replies; `supabase_feed_repository_test.dart` `parent_id`).
+  - Checks: `flutter analyze` — No issues found; `flutter test` — 174/174 passed. Not run: the new migration and checks 23–25 (developer applies them).
+  - Status: retested OK (final "Tested and working fine", 2026-12-02).
 
 ## Closure
 
-- Developer manual-test confirmation: Not provided
-- Tested platforms: Not provided
-- Tested devices: Not provided
-- Failed and retested cases: None recorded
-- Known limitations: None recorded
-- Follow-up phases: Notifications
-- Reused Execute technical evidence at closure: Not evaluated
-- Rollback guidance: see Rollback Plan
-- Final status: Not closed
-- Completion date: Not completed
+- Developer manual-test confirmation: "Tested and working fine" (2026-12-02, CLOSE PHASE request), after the post-detail fix and the replies / live-comments addition.
+- Tested platforms: Not stated by the developer
+- Tested devices: Not stated by the developer (two phones planned)
+- SQL checks: results of `feed_rls_checks.sql` (and whether `20261202120000_feed.sql` / `20261203120000_comment_replies.sql` are applied) were not reported separately — UNVERIFIED; the working app test implies the feed migration is applied.
+- Failed and retested cases:
+  1. Post detail sometimes loaded forever and lost its comments (out-of-order loads overwrote each other; failed profile loads unhandled) — fixed (merge into current state, error + retry; same merge in feed and search); retested OK.
+  - Scope addition (approved): threaded replies (one level) and live comments / counts on the open post.
+- Final changed files: the Change Log plus the fix and scope-addition lists above. The developer committed the main implementation (`5d9c33b`); the fix, the replies addition and the phase docs are uncommitted at closure.
+- Reused technical evidence: `flutter analyze` — No issues found; `flutter test` — 174/174 (after the last implementation change). Only the generated l10n files were rewritten afterwards (regeneration by `flutter run`; `app_en.arb` unchanged since the checks).
+- Known limitations: offset paging (a post can repeat / be skipped while scrolling; pull-to-refresh resets); at most 500 feed posts per session; no Realtime on the Home list (pull-to-refresh); one reply level; the 3-reporter auto-hide is not covered by the SQL script with two profiles; reports of deleted content stay until the admin clears them; admin review in the dashboard only; no notifications for likes / comments / replies yet.
+- Follow-up phases: Notifications (in-app + push for requests, accepts, messages, comments, replies, likes); later: admin tools, profile reports.
+- Rollback guidance: see Rollback Plan; for replies / live comments, follow the rollback notes in `20261203120000_comment_replies.sql` (drop from the publication, restore the 2-argument `add_comment`, drop `parent_id`).
+- Final status: CLOSED / COMPLETED
+- Completion date: 2026-12-02

@@ -4,17 +4,17 @@ Manually maintained operational record for approvals, handoffs, manual-test evid
 
 ## Current Snapshot
 
-- Last updated: 2026-11-27
-- Active phase: `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` (`ACTIVE` / `MANUAL_TEST`)
+- Last updated: 2026-12-02
+- Active phase: None
 - Next approved phase: None
 - Planned phases: None
-- Closed phases: `PHASE_001_FOUNDATION_ADD_PROJECT_FOUNDATION` (`COMPLETED` 2026-11-19), `PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA` (`COMPLETED` 2026-11-23), `PHASE_003_UI_ADD_FULL_APP_DESIGN_MOCK_DATA_PART_TWO` (`COMPLETED` 2026-11-23), `PHASE_004_BACKEND_ADD_SUPABASE_AUTH_PROFILES` (`COMPLETED` 2026-11-24), `PHASE_005_BACKEND_ADD_STORAGE_PHOTOS_CERTIFICATES` (`COMPLETED` 2026-11-24), `PHASE_006_BACKEND_ADD_SUPABASE_DISCOVER_TEACHERS_STUDENTS` (`COMPLETED` 2026-11-26), `PHASE_007_SAFETY_ADD_SUPABASE_BLOCKS` (`COMPLETED` 2026-11-26), `PHASE_008_CONNECTIONS_ADD_SUPABASE_CONNECTIONS` (`COMPLETED` 2026-11-26), `PHASE_009_CHAT_ADD_SUPABASE_REALTIME_CHAT_WITH_PHOTOS` (`COMPLETED` 2026-11-27)
+- Closed phases: `PHASE_001_FOUNDATION_ADD_PROJECT_FOUNDATION` (`COMPLETED` 2026-11-19), `PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA` (`COMPLETED` 2026-11-23), `PHASE_003_UI_ADD_FULL_APP_DESIGN_MOCK_DATA_PART_TWO` (`COMPLETED` 2026-11-23), `PHASE_004_BACKEND_ADD_SUPABASE_AUTH_PROFILES` (`COMPLETED` 2026-11-24), `PHASE_005_BACKEND_ADD_STORAGE_PHOTOS_CERTIFICATES` (`COMPLETED` 2026-11-24), `PHASE_006_BACKEND_ADD_SUPABASE_DISCOVER_TEACHERS_STUDENTS` (`COMPLETED` 2026-11-26), `PHASE_007_SAFETY_ADD_SUPABASE_BLOCKS` (`COMPLETED` 2026-11-26), `PHASE_008_CONNECTIONS_ADD_SUPABASE_CONNECTIONS` (`COMPLETED` 2026-11-26), `PHASE_009_CHAT_ADD_SUPABASE_REALTIME_CHAT_WITH_PHOTOS` (`COMPLETED` 2026-11-27), `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` (`COMPLETED` 2026-12-02)
 - Blocked phases: None
 - Temporary pauses: None
 
 ## Recommended Next Operation
 
-Developer: apply `supabase/migrations/20261202120000_feed.sql`, run `supabase/tests/feed_rls_checks.sql` (all PASS; checks 14–15 SKIPPED with two profiles), then manual-test PHASE_010 on two phones and confirm or report failures.
+No active phase. Developer: if not done yet, apply `20261203120000_comment_replies.sql` and rerun `feed_rls_checks.sql`; commit the remaining PHASE_010 work (post-detail fix, replies, live comments, docs) when ready. Next phase on request: Notifications (the last v1.0 feature phase).
 
 ## Log
 
@@ -111,3 +111,7 @@ Developer: apply `supabase/migrations/20261202120000_feed.sql`, run `supabase/te
 | 2026-11-27 | `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` | Approve Phase (correction) | Readiness script first reported "dependency phase is missing: PHASE_009" because the dependency line used short IDs; replaced with the full IDs of PHASE_005, 007, 008, 009 (all closed). Readiness rerun: OK. Status stays `APPROVED`. |
 | 2026-11-27 | `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` | Execute Phase (start) | Developer: "Execute phase". Readiness OK; no other active phase. Git baseline: branch `PHASE_004_BACKEND_FOUNDATION` at `5da3036`; pre-existing uncommitted changes: PHASE_010 docs only. Status `ACTIVE`, step `EXECUTION`. |
 | 2026-11-27 | `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` | Execute Phase | Implemented: feed migration (5 tables, RLS, functions, triggers, auto-hide, public `post-images`) + check script, `SupabaseFeedRepository`, `SupabaseSafetyRepository`, contract additions, `compressPhoto` (posts + chat), `uploadPostImage`, `Post.imageUrl` / `isUnderReview`, `dailyCommentLimit`, paging + pull-to-refresh, delete own post / comment, comment reports, Under review, real create-post photo, feed and reports mocks moved to `test/fakes/` (2 `git mv`, staged), tests, docs. `flutter analyze` clean; `flutter test` 171/171. Migration not applied (developer). Status `ACTIVE`, step `MANUAL_TEST`. Nothing committed. |
+| 2026-12-02 | `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` | Fix inside active phase | Developer: post detail sometimes loaded forever and comments were missing. Cause: two loads emitted stale copies captured before an await (out-of-order overwrite); failed profile loads not handled. Fix: post detail merges into current state + error / retry state; feed and search merge authors too; 2 tests. analyze clean; tests 173/173. Status stays `ACTIVE` / `MANUAL_TEST`. |
+| 2026-12-02 | `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` | Scope addition (approved) | Developer: threaded replies (one level) and live comments on the open post. New migration `20261203120000_comment_replies.sql`, `Comment.parentId`, `addComment(parentId:)`, Realtime for `post_comments` / `posts` on post detail only. Status stays `ACTIVE`; implementation started. |
+| 2026-12-02 | `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` | Scope addition implemented | Threaded replies (one level, `parent_id`, cascade delete, Replying-to bar, indented replies) and live comments / counts on the open post (Realtime for `post_comments` and `posts`). analyze clean; tests 174/174. New migration not applied yet. Status `ACTIVE` / `MANUAL_TEST`. |
+| 2026-12-02 | `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` | Close Phase | Developer: "Tested and working fine" (platforms not stated). Main work already committed by the developer (`5d9c33b`); fix + replies addition uncommitted. Evidence reused (analyze clean, tests 174/174; only regenerated l10n files changed since). SQL script results not reported (UNVERIFIED). Status `CLOSED`, step `CLOSURE`, outcome `COMPLETED`. No commit requested. |

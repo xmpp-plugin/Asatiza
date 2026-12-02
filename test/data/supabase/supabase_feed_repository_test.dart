@@ -66,6 +66,18 @@ void main() {
     expect(c.postId, 'p-1');
     expect(c.likeCount, 1);
     expect(c.likedByMe, isTrue);
+    expect(c.isReply, isFalse);
+    final reply = SupabaseFeedRepository.commentFromRow(<String, dynamic>{
+      'id': 'c-2',
+      'post_id': 'p-1',
+      'author_id': 'a',
+      'body': 'Reply',
+      'like_count': 0,
+      'created_at': '2026-11-27T10:06:00Z',
+      'parent_id': 'c-1',
+    });
+    expect(reply.parentId, 'c-1');
+    expect(reply.isReply, isTrue);
   });
 
   test('database rule messages map to failures', () {

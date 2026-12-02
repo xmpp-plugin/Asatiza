@@ -313,10 +313,20 @@
   "deletePostTitle": "Delete this post?",
   "deletePostMessage": "The post, its likes and comments will be deleted. This can’t be undone.",
   "deleteCommentTitle": "Delete this comment?",
-  "deleteCommentMessage": "This can’t be undone.",
+  "deleteCommentMessage": "The comment and its replies will be deleted. This can’t be undone.",
+  "replyingToLabel": "Replying to {name}",
+  "@replyingToLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reportCommentTitle": "Report this comment",
   "reportCommentSentMessage": "Thank you. Our team will review this comment.",
   "postUnderReviewLabel": "Under review — only you can see this post",
+  "postLoadFailedTitle": "Couldn’t load this post",
+  "postLoadFailedMessage": "Check your connection and try again.",
   "dailyCommentLimitError": "You've reached today's limit of 100 comments. You can comment more tomorrow.",
   "tabStudents": "Students",
   "studentsTitle": "Students",
