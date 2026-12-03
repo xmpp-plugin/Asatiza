@@ -191,6 +191,28 @@ class SupabaseNotificationRepository implements NotificationRepository {
   Future<void> markAllSeen(String userId) => _rpc('mark_notifications_seen');
 
   @override
+  Future<void> registerDevice({
+    required String userId,
+    required String token,
+  }) => _guard(
+    () => _client.rpc<void>(
+      'register_device_token',
+      params: <String, dynamic>{'p_token': token, 'p_platform': 'android'},
+    ),
+  );
+
+  @override
+  Future<void> unregisterDevice({
+    required String userId,
+    required String token,
+  }) => _guard(
+    () => _client.rpc<void>(
+      'unregister_device_token',
+      params: <String, dynamic>{'p_token': token},
+    ),
+  );
+
+  @override
   Stream<NotificationSettings> watchSettings(String userId) => _watch(
     userId,
     () => _guard(() async {

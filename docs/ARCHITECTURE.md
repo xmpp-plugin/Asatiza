@@ -2,6 +2,8 @@
 
 ## Verified Architecture (updated 2026-11-19, `PHASE_001`)
 
+VERIFIED 2026-12-03 (`PHASE_012`): push on Android. `main.dart` creates `FirebasePushMessagingService` and `FlutterLocalNotificationService` (plugins only there), `PushCubit` and passes `PushCubit.beforeLogOut` to `SessionCubit`. `AsatizaApp` tells `PushCubit` the signed-in user and the current route and opens a tapped notification's route. Pushes are sent only by the server (database trigger → `pg_net` → Edge Function `send-push` → FCM); the app never sends pushes. Firebase starts from `android/app/google-services.json` (git-ignored); no `firebase_options.dart`.
+
 VERIFIED 2026-12-02 (`PHASE_011`): in-app notifications are real (`SupabaseNotificationRepository`, Realtime). Every repository in `lib/main.dart` is now real. `MockNotificationRepository` moved to `test/fakes/`; the sample data `lib/data/mock/*` moved to `test/fakes/data/`; `lib/data/mock/` and `lib/data/repositories/mock/` no longer exist. Notifications are created by database triggers, never by the app.
 
 VERIFIED 2026-11-27 (`PHASE_010`): the feed and reports are real (`SupabaseFeedRepository`, `SupabaseSafetyRepository`). `MockFeedRepository` and `MockSafetyRepository` moved to `test/fakes/`; only `MockNotificationRepository` remains in `lib/data/repositories/mock/`. `FeedOrdering` (connections first) is mirrored by `list_feed` and used by the test fake. Home pages 20 posts at a time (`FeedCubit.loadMore` / `refresh`).

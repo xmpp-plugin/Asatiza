@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar notification icon: the Asatiza mark (open book and star) in
+     one colour, as Android requires. Drawn from
+     assets/logos/logo/asatiza-mark-white.svg (PHASE_012). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="126"
+    android:viewportHeight="126">
+    <group
+        android:translateX="-7"
+        android:translateY="-17">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M58,40h24v24h-24z" />
+        <group
+            android:pivotX="70"
+            android:pivotY="52"
+            android:rotation="45">
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M58,40h24v24h-24z" />
+        </group>
+        <path
+            android:pathData="M32,136L108,108M108,136L32,108"
+            android:strokeWidth="8"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M67.5,82C52,72 32,72 20,78V122C32,116 52,116 67.5,126Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M72.5,82C88,72 108,72 120,78V122C108,116 88,116 72.5,126Z" />
+    </group>
+</vector>

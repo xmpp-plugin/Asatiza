@@ -2,7 +2,7 @@
 
 Every project-owned file under `lib/` and `test/`. Generated and tool files are not catalogued (`lib/l10n/app_localizations*.dart` come from `flutter gen-l10n`). Assets: `assets/fonts/` (PHASE_001), `assets/icons/` (42 design icons), `assets/illustrations/` (6), `assets/images/` (2 logos) — PHASE_002.
 
-Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows added 2026-11-23 (`PHASE_004`) and 2026-11-24 (`PHASE_005`). Outside `lib/` and `test/`: `supabase/migrations/*.sql`, `supabase/tests/profiles_rls_checks.sql`, `supabase/tests/storage_policies_checks.sql` (`PHASE_005`), `env/supabase.example.json` (`PHASE_004`; template for the git-ignored, bundled `env/supabase.json`). Rows updated 2026-11-26 (`PHASE_006` scope change: percentage removed, profile status). Rows updated 2026-11-26 (`PHASE_007`: blocks, mocks of real features moved to `test/fakes/`). Rows updated 2026-11-26 (`PHASE_008`: connections). Rows updated 2026-11-27 (`PHASE_009`: chat, mocks of chat / connections / profiles moved to `test/fakes/`). Rows updated 2026-11-27 (`PHASE_010`: feed, reports, mocks of feed / reports moved to `test/fakes/`). Rows updated 2026-12-02 (`PHASE_011`: notifications; notification mock and all sample data moved to `test/fakes/`).
+Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows added 2026-11-23 (`PHASE_004`) and 2026-11-24 (`PHASE_005`). Outside `lib/` and `test/`: `supabase/migrations/*.sql`, `supabase/tests/profiles_rls_checks.sql`, `supabase/tests/storage_policies_checks.sql` (`PHASE_005`), `env/supabase.example.json` (`PHASE_004`; template for the git-ignored, bundled `env/supabase.json`). Rows updated 2026-11-26 (`PHASE_006` scope change: percentage removed, profile status). Rows updated 2026-11-26 (`PHASE_007`: blocks, mocks of real features moved to `test/fakes/`). Rows updated 2026-11-26 (`PHASE_008`: connections). Rows updated 2026-11-27 (`PHASE_009`: chat, mocks of chat / connections / profiles moved to `test/fakes/`). Rows updated 2026-11-27 (`PHASE_010`: feed, reports, mocks of feed / reports moved to `test/fakes/`). Rows updated 2026-12-02 (`PHASE_011`: notifications; notification mock and all sample data moved to `test/fakes/`). Rows updated 2026-12-03 (`PHASE_012`: push; outside `lib/`: `supabase/functions/send-push/index.ts`, `supabase/tests/push_rls_checks.sql`, Android notification icon / colour).
 
 | Path | Purpose | Layer | Public types / functions |
 |---|---|---|---|
@@ -15,13 +15,20 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/core/router/app_router.dart` | Builds the app's route table, redirecting on the [session]: - signed out → only Splash and the sign-in screens; - signed in right after… | Core router | `createAppRouter` |
 | `lib/core/router/app_routes.dart` | — | Core router | `AppRoutes` |
 | `lib/core/services/document_picker_service.dart` | Lets the user choose a PDF (wraps `file_picker`). | Core service interface | `DocumentPickerService` |
+| `lib/core/services/firebase_push_messaging_service.dart` | `PushMessagingService` on Firebase Cloud Messaging (Android only; no-op without Firebase setup). | Core service | `FirebasePushMessagingService` |
+| `lib/core/services/flutter_local_notification_service.dart` | `LocalNotificationService` on flutter_local_notifications (channel `asatiza_default`). | Core service | `FlutterLocalNotificationService` |
 | `lib/core/services/file_picker_document_picker_service.dart` | `DocumentPickerService` on `file_picker` (`.pdf` filter; larger files are not read). | Core service | `FilePickerDocumentPickerService` |
 | `lib/core/services/flutter_image_compress_image_compressor.dart` | `ImageCompressor` on `flutter_image_compress` (JPEG, 512 px, quality 80). | Core service | `FlutterImageCompressImageCompressor` |
 | `lib/core/services/image_compressor.dart` | Shrinks a picked photo to an avatar JPEG. | Core service interface | `ImageCompressor` |
 | `lib/core/services/image_picker_image_picker_service.dart` | `ImagePickerService` on `image_picker` (camera / gallery, 1600 px max). | Core service | `ImagePickerImagePickerService` |
 | `lib/core/services/image_picker_service.dart` | Lets the user take or choose a photo. | Core service interface | `ImagePickerService` |
+| `lib/core/services/local_notification_service.dart` | Notifications the app shows while open; tap payloads. | Core service interface | `LocalNotificationService` |
+| `lib/core/services/push_message.dart` | One push: title, body, data. | Core service | `PushMessage` |
+| `lib/core/services/push_messaging_service.dart` | Push messages from the server (token, permission, foreground / opened / initial). | Core service interface | `PushMessagingService` |
 | `lib/core/services/image_source_kind.dart` | Camera or gallery. | Core service | `ImageSourceKind` |
 | `lib/core/session/session_cubit.dart` | App-wide session. Starts signed out; `restore` signs back in with a kept session (backend mode). Keeps the signed-in user's profile fresh after edits. | Core session | `SessionCubit` |
+| `lib/core/session/push_cubit.dart` | Push on this phone: register after sign-in, foreground banner, tap routing, remove before log-out. | Core session | `PushCubit` |
+| `lib/core/session/push_target.dart` | Push data → route to open; chat banner suppression. Pure. | Core session | `PushTarget` |
 | `lib/core/session/session_state.dart` | Who is signed in, and whether they still see profile setup. | Core session | `SessionState` |
 | `lib/core/session/shell_badges_cubit.dart` | Combines unread chat messages and unseen notifications for the bottom bar badges; `alertsOpened()` marks all seen. | Core session | `ShellBadgesCubit` |
 | `lib/core/session/shell_badges_state.dart` | Unread counts on the bottom bar. | Core session | `ShellBadgesState` |
@@ -236,6 +243,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `test/core/config/app_config_test.dart` | Tests | Test | `main` |
 | `test/core/logic/certificate_file_rules_test.dart` | `CertificateFileRules` tests. | Test | — |
 | `test/core/router/app_router_test.dart` | Tests | Test | `tapTab`, `main` |
+| `test/core/session/push_cubit_test.dart` | `PushTarget`, `PushCubit`, `SessionCubit` before-log-out tests. | Test | `settle`, `main` |
 | `test/core/theme/app_theme_test.dart` | Pins the theme to the Asatiza design-system tokens (tokens.json), so a drift between design and code shows up as a failing test. | Test | `main` |
 | `test/core/widgets/app_avatar_test.dart` | `AppAvatar` photo, fallback, `showPhoto`, preview. | Test | — |
 | `test/data/mock_data_test.dart` | Tests | Test | `main` |
@@ -262,6 +270,8 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `test/fakes/data/mock_profiles.dart` | The signed-in user's connections, used for feed order. | Test fake | `MockIds`, `MockAccounts`, `mockConnectedIds`, `buildMockProfiles` |
 | `test/fakes/mock_notification_repository.dart` | In-memory [NotificationRepository] for tests (moved from `lib/` in PHASE_011). | Test fake | `MockNotificationRepository` |
 | `test/fakes/fake_block_repository.dart` | Test-only in-memory [BlockRepository] (block code moved from `MockSafetyRepository`, PHASE_007). | Test fake | `FakeBlockRepository` |
+| `test/fakes/fake_local_notification_service.dart` | Test `LocalNotificationService` (records shown, simulated taps). | Test fake | `FakeLocalNotificationService`, `ShownNotification` |
+| `test/fakes/fake_push_messaging_service.dart` | Test `PushMessagingService` (token, simulated pushes). | Test fake | `FakePushMessagingService` |
 | `test/fakes/mock_chat_repository.dart` | In-memory [ChatRepository] (resets on restart). Chat is allowed only between accepted connections of [MockConnectionRepository]. Test-only (moved from `lib/` in PHASE_009). | Test fake | `MockChatRepository` |
 | `test/fakes/mock_connection_repository.dart` | In-memory [ConnectionRepository]; since PHASE_008 only the sample connections behind the still-mock chat (moves to `test/fakes/` with the Chat phase). Test-only (moved from `lib/` in PHASE_009). | Test fake | `MockConnectionRepository` |
 | `test/fakes/mock_profile_repository.dart` | In-memory [ProfileRepository] seeded with [buildMockProfiles]. State resets when the app restarts. Test-only (moved from `lib/` in PHASE_009). | Test fake | `MockProfileRepository` |

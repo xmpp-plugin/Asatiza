@@ -2,6 +2,8 @@
 
 ## Verified
 
+VERIFIED 2026-12-03 (`PHASE_012`): `NotificationRepository.registerDevice({userId, token})` / `unregisterDevice({userId, token})` (RPCs `register_device_token` / `unregister_device_token`). Services: `PushMessagingService` (`FirebasePushMessagingService`, FCM tokens; Android only) with `PushMessage`; `LocalNotificationService` (`FlutterLocalNotificationService`, channel `asatiza_default`). `PushCubit` (state = route to open) and pure `PushTarget` (push data → route; chat suppression). `SessionCubit(auth, profiles, {beforeLogOut})`. Push data keys: `type` (`message`, `connection_request`, `request_accepted`, `comment`, `reply`, `likes`, `new_post`, `teacher_approved`, `teacher_needs_changes`), `actor_id`, `post_id`, `sender_id`.
+
 VERIFIED 2026-12-02 (`PHASE_011`, scope addition): `NotificationType.newPost` (`new_post`), `NotificationSettings.newPosts` (default true; Settings → "New posts from connections").
 
 VERIFIED 2026-12-02 (`PHASE_011`): `SupabaseNotificationRepository` implements `NotificationRepository` (Realtime on the user's `notifications` rows; channel removed on cancel; newest 100; settings via `notification_settings` upsert). Contract addition: `markAllSeen(userId)` (Alerts tab opened; read state unchanged). Model: `NotificationType.reply`, `AppNotification.commentId` / `seen` / `markSeen()`. `ShellBadgesCubit.alertsOpened()`; the Alerts badge counts unseen notifications. Push (FCM, `device_tokens`, `send-push`) is part B, not built.

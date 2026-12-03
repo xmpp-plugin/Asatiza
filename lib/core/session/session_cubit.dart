@@ -11,12 +11,21 @@ import 'session_state.dart';
 /// App-wide session. Starts signed out; [restore] signs back in with a
 /// session kept from an earlier launch (backend mode; the mock never keeps
 /// one). Keeps the signed-in user's profile fresh after edits.
+///
+/// [beforeLogOut] runs before signing out while the session still works
+/// (PHASE_012: removes this phone from the user's pushes); it must not
+/// throw.
 class SessionCubit extends Cubit<SessionState> {
-  SessionCubit(this._auth, this._profiles)
-    : super(const SessionState.signedOut());
+  SessionCubit(
+    this._auth,
+    this._profiles, {
+    Future<void> Function()? beforeLogOut,
+  }) : _beforeLogOut = beforeLogOut,
+       super(const SessionState.signedOut());
 
   final AuthRepository _auth;
   final ProfileRepository _profiles;
+  final Future<void> Function()? _beforeLogOut;
   StreamSubscription<Profile>? _profileSub;
 
   /// Called once by Splash. A failure (e.g. offline) leaves the user signed
@@ -51,6 +60,7 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   Future<void> logOut() async {
+    await _beforeLogOut?.call();
     await _profileSub?.cancel();
     _profileSub = null;
     await _auth.logOut();

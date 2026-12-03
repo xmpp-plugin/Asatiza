@@ -14,6 +14,11 @@ import 'core/services/flutter_image_compress_image_compressor.dart';
 import 'core/services/image_compressor.dart';
 import 'core/services/image_picker_image_picker_service.dart';
 import 'core/services/image_picker_service.dart';
+import 'core/services/local_notification_service.dart';
+import 'core/services/push_messaging_service.dart';
+import 'core/services/firebase_push_messaging_service.dart';
+import 'core/services/flutter_local_notification_service.dart';
+import 'core/session/push_cubit.dart';
 import 'core/session/session_cubit.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/block_repository.dart';
@@ -95,6 +100,14 @@ Future<void> main() async {
   );
 
   // Platform services (plugins live only in their implementations).
+  // Push: Android only for now; without Firebase setup it stays off.
+  final PushMessagingService pushMessaging = FirebasePushMessagingService();
+  final LocalNotificationService localNotifications =
+      FlutterLocalNotificationService();
+  await pushMessaging.init();
+  await localNotifications.init();
+  final push = PushCubit(notifications, pushMessaging, localNotifications);
+
   final ImagePickerService imagePicker = ImagePickerImagePickerService();
   const ImageCompressor imageCompressor = FlutterImageCompressImageCompressor();
   const DocumentPickerService documentPicker =
@@ -117,8 +130,17 @@ Future<void> main() async {
         RepositoryProvider<NotificationRepository>.value(value: notifications),
         RepositoryProvider<ConnectionRepository>.value(value: connections),
       ],
-      child: BlocProvider<SessionCubit>(
-        create: (_) => SessionCubit(auth, userProfiles),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<PushCubit>.value(value: push),
+          BlocProvider<SessionCubit>(
+            create: (_) => SessionCubit(
+              auth,
+              userProfiles,
+              beforeLogOut: push.beforeLogOut,
+            ),
+          ),
+        ],
         child: const AsatizaApp(),
       ),
     ),

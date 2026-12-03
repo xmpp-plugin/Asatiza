@@ -2,6 +2,8 @@
 
 ## Verified Tree (updated 2026-11-19, `PHASE_001`)
 
+VERIFIED 2026-12-03 (`PHASE_012`): `supabase/functions/send-push/` (first Edge Function); `lib/core/services/` push + local-notification services; `lib/core/session/push_cubit.dart`, `push_target.dart`; `android/app/src/main/res/drawable/ic_stat_notification.xml`, `res/values/colors.xml`; `test/core/session/`.
+
 VERIFIED 2026-12-02 (`PHASE_011`): `lib/data/mock/` and `lib/data/repositories/mock/` removed; sample data is in `test/fakes/data/`, the notification mock in `test/fakes/`.
 
 VERIFIED 2026-11-24 (`PHASE_005`): `lib/core/services/` (3 interfaces, 3 implementations, `ImageSourceKind`), `lib/core/logic/certificate_file_rules.dart`, `lib/core/widgets/photo_source_sheet.dart`, `test/core/widgets/`.

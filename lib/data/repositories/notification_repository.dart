@@ -23,4 +23,14 @@ abstract interface class NotificationRepository {
   Stream<NotificationSettings> watchSettings(String userId);
 
   Future<void> updateSettings(String userId, NotificationSettings settings);
+
+  /// This phone's push address [token] now belongs to [userId] (moved from
+  /// any earlier user of the phone).
+  Future<void> registerDevice({required String userId, required String token});
+
+  /// [userId] no longer gets pushes on the phone with [token].
+  Future<void> unregisterDevice({
+    required String userId,
+    required String token,
+  });
 }

@@ -87,6 +87,27 @@ class MockNotificationRepository implements NotificationRepository {
     _changes.add(null);
   }
 
+  /// Push addresses by token → user (PHASE_012).
+  final Map<String, String> devices = <String, String>{};
+
+  @override
+  Future<void> registerDevice({
+    required String userId,
+    required String token,
+  }) async {
+    devices[token] = userId;
+  }
+
+  @override
+  Future<void> unregisterDevice({
+    required String userId,
+    required String token,
+  }) async {
+    if (devices[token] == userId) {
+      devices.remove(token);
+    }
+  }
+
   @override
   Future<void> markAllSeen(String userId) async {
     var changed = false;

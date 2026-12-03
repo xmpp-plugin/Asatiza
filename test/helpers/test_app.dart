@@ -5,6 +5,7 @@ import 'package:asatiza/core/services/document_picker_service.dart';
 import 'package:asatiza/core/services/image_compressor.dart';
 import 'package:asatiza/core/services/image_picker_service.dart';
 import 'package:asatiza/core/services/image_source_kind.dart';
+import 'package:asatiza/core/session/push_cubit.dart';
 import 'package:asatiza/core/session/session_cubit.dart';
 import 'package:asatiza/core/widgets/app_text_field.dart';
 import 'package:asatiza/core/widgets/otp_input.dart';
@@ -19,6 +20,8 @@ import 'package:asatiza/data/repositories/feed_repository.dart';
 import 'package:asatiza/data/repositories/media_repository.dart';
 import 'package:asatiza/data/repositories/notification_repository.dart';
 import '../fakes/fake_block_repository.dart';
+import '../fakes/fake_local_notification_service.dart';
+import '../fakes/fake_push_messaging_service.dart';
 import '../fakes/mock_auth_repository.dart';
 import '../fakes/mock_chat_repository.dart';
 import '../fakes/mock_connection_repository.dart';
@@ -57,8 +60,14 @@ class TestApp {
         blocks.removeUser(userId);
       },
     );
-    session = SessionCubit(auth, profiles);
+    push = PushCubit(notifications, pushMessaging, localNotifications);
+    session = SessionCubit(auth, profiles, beforeLogOut: push.beforeLogOut);
   }
+
+  final FakePushMessagingService pushMessaging = FakePushMessagingService();
+  final FakeLocalNotificationService localNotifications =
+      FakeLocalNotificationService();
+  late final PushCubit push;
 
   final MockProfileRepository profiles;
   final MockFeedRepository feed;
@@ -91,8 +100,11 @@ class TestApp {
       RepositoryProvider<ChatRepository>.value(value: chats),
       RepositoryProvider<NotificationRepository>.value(value: notifications),
     ],
-    child: BlocProvider<SessionCubit>.value(
-      value: session,
+    child: MultiBlocProvider(
+      providers: [
+        BlocProvider<PushCubit>.value(value: push),
+        BlocProvider<SessionCubit>.value(value: session),
+      ],
       child: const AsatizaApp(),
     ),
   );

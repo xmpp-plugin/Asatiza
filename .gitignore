@@ -44,6 +44,15 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Firebase project files (PHASE_012): each developer downloads their own with
+# `flutterfire configure` / the Firebase console. Never committed.
+# /android/app/google-services.json
+# /ios/Runner/GoogleService-Info.plist
+# /firebase.json
+asatiza-bb424-firebase-adminsdk-fbsvc-488098b87b.json
+
 # Run-time settings (Supabase URL + anon key). Only the example is committed.
 # /env/*.json
 # !/env/*.example.json
+
+*firebase-adminsdk*.json
