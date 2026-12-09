@@ -97,7 +97,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Asatiza'**
+  /// **'Quran Asatiza'**
   String get appTitle;
 
   /// No description provided for @tabHome.
@@ -3087,6 +3087,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{page} / {total}'**
   String certificatePageIndicator(int page, int total);
+
+  /// No description provided for @connectNotAllowedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection requests can only be sent to teachers.'**
+  String get connectNotAllowedError;
+
+  /// No description provided for @connectNotAllowedTeacherLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Students connect first'**
+  String get connectNotAllowedTeacherLabel;
+
+  /// No description provided for @connectNotAllowedStudentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Students can connect with teachers'**
+  String get connectNotAllowedStudentLabel;
+
+  /// No description provided for @connectNotAllowedTeacherMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Students send the connection request. When a student connects with you, you can accept it.'**
+  String get connectNotAllowedTeacherMessage;
+
+  /// No description provided for @connectNotAllowedStudentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection requests are between students and teachers. You can connect with teachers.'**
+  String get connectNotAllowedStudentMessage;
+
+  /// No description provided for @chatCantReplyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t reply to this conversation.'**
+  String get chatCantReplyMessage;
+
+  /// No description provided for @chatYouBlockedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked {name}.'**
+  String chatYouBlockedMessage(String name);
+
+  /// No description provided for @reportPersonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}'**
+  String reportPersonTitle(String name);
+
+  /// No description provided for @reportPersonSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Your report was sent. We will review this account.'**
+  String get reportPersonSentMessage;
+
+  /// No description provided for @reportReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report review'**
+  String get reportReviewTitle;
+
+  /// No description provided for @reportReviewSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Your report was sent. We will review it.'**
+  String get reportReviewSentMessage;
+
+  /// No description provided for @reportReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report review'**
+  String get reportReviewAction;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsTitle;
+
+  /// No description provided for @seeAllReviewsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAllReviewsAction;
+
+  /// No description provided for @starsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String starsLabel(int count);
+
+  /// No description provided for @notEnoughReviewsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New teacher — not enough reviews yet'**
+  String get notEnoughReviewsLabel;
+
+  /// No description provided for @ratingSummaryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{average} · {count, plural, =1{1 review} other{{count} reviews}}'**
+  String ratingSummaryLabel(String average, int count);
+
+  /// No description provided for @ratingShortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'★ {average} ({count})'**
+  String ratingShortLabel(String average, int count);
+
+  /// No description provided for @writeReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get writeReviewAction;
+
+  /// No description provided for @editReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your review'**
+  String get editReviewAction;
+
+  /// No description provided for @deleteReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete review'**
+  String get deleteReviewAction;
+
+  /// No description provided for @writeReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get writeReviewTitle;
+
+  /// No description provided for @editReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your review'**
+  String get editReviewTitle;
+
+  /// No description provided for @writeReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and photo show with your review.'**
+  String get writeReviewSubtitle;
+
+  /// No description provided for @reviewCommentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review (optional)'**
+  String get reviewCommentLabel;
+
+  /// No description provided for @reviewCommentPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'How are the classes going?'**
+  String get reviewCommentPlaceholder;
+
+  /// No description provided for @postReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Post review'**
+  String get postReviewAction;
+
+  /// No description provided for @saveReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save review'**
+  String get saveReviewAction;
+
+  /// No description provided for @reviewSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review was saved.'**
+  String get reviewSavedMessage;
+
+  /// No description provided for @reviewDeletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review was deleted.'**
+  String get reviewDeletedMessage;
+
+  /// No description provided for @reviewTooLongError.
+  ///
+  /// In en, this message translates to:
+  /// **'A review can be up to 500 characters.'**
+  String get reviewTooLongError;
+
+  /// No description provided for @reviewNotAllowedError.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t review this teacher right now.'**
+  String get reviewNotAllowedError;
+
+  /// No description provided for @deleteReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your review?'**
+  String get deleteReviewTitle;
+
+  /// No description provided for @deleteReviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review and its rating will be removed. You can write a new one later.'**
+  String get deleteReviewMessage;
+
+  /// No description provided for @reviewStudentFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get reviewStudentFallback;
+
+  /// No description provided for @reviewEditedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get reviewEditedLabel;
+
+  /// No description provided for @reviewOptionsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review options'**
+  String get reviewOptionsAction;
+
+  /// No description provided for @reviewHiddenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden after reports. Only you and the teacher can see it.'**
+  String get reviewHiddenLabel;
+
+  /// No description provided for @teacherReplyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher\'s reply'**
+  String get teacherReplyLabel;
+
+  /// No description provided for @replyToReviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get replyToReviewAction;
+
+  /// No description provided for @editReplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit reply'**
+  String get editReplyAction;
+
+  /// No description provided for @replyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to review'**
+  String get replyTitle;
+
+  /// No description provided for @editReplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your reply'**
+  String get editReplyTitle;
+
+  /// No description provided for @replySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply shows under the review. Clear the text to remove it.'**
+  String get replySubtitle;
+
+  /// No description provided for @replyPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank the student or answer their review'**
+  String get replyPlaceholder;
+
+  /// No description provided for @saveReplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save reply'**
+  String get saveReplyAction;
+
+  /// No description provided for @removeReplyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove reply'**
+  String get removeReplyAction;
+
+  /// No description provided for @replySavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply was saved.'**
+  String get replySavedMessage;
+
+  /// No description provided for @replyTooLongError.
+  ///
+  /// In en, this message translates to:
+  /// **'A reply can be up to 500 characters.'**
+  String get replyTooLongError;
+
+  /// No description provided for @noReviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get noReviewsTitle;
+
+  /// No description provided for @noReviewsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Students can review a teacher after they connect and chat.'**
+  String get noReviewsMessage;
+
+  /// No description provided for @notifNewReview.
+  ///
+  /// In en, this message translates to:
+  /// **'left you a review'**
+  String get notifNewReview;
 }
 
 class _AppLocalizationsDelegate

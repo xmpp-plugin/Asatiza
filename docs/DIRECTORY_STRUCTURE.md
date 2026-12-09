@@ -2,6 +2,8 @@
 
 ## Verified Tree (updated 2026-11-19, `PHASE_001`)
 
+VERIFIED 2026-12-09 (`PHASE_013`): `lib/features/reviews/` (`logic/`, `bloc/`, `presentation/`, `presentation/widgets/`); `lib/features/connections/logic/connect_role_rules.dart`; `lib/features/chat/presentation/widgets/chat_options_sheet.dart` and `blocked_chat_bar.dart`; `lib/core/widgets/rating_stars.dart`; `lib/data/models/teacher_review.dart`; `lib/data/repositories/review_repository.dart` + `supabase/supabase_review_repository.dart`; `supabase/tests/phase013_checks.sql`.
+
 VERIFIED 2026-12-03 (`PHASE_012`): `supabase/functions/send-push/` (first Edge Function); `lib/core/services/` push + local-notification services; `lib/core/session/push_cubit.dart`, `push_target.dart`; `android/app/src/main/res/drawable/ic_stat_notification.xml`, `res/values/colors.xml`; `test/core/session/`.
 
 VERIFIED 2026-12-02 (`PHASE_011`): `lib/data/mock/` and `lib/data/repositories/mock/` removed; sample data is in `test/fakes/data/`, the notification mock in `test/fakes/`.

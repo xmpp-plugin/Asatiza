@@ -53,6 +53,7 @@ class SupabaseNotificationRepository implements NotificationRepository {
     'new_post' => NotificationType.newPost,
     'teacher_approved' => NotificationType.teacherApproved,
     'teacher_needs_changes' => NotificationType.teacherNeedsChanges,
+    'new_review' => NotificationType.newReview,
     _ => null,
   };
 

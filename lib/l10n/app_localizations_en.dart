@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Asatiza';
+  String get appTitle => 'Quran Asatiza';
 
   @override
   String get tabHome => 'Home';
@@ -1796,4 +1796,194 @@ class AppLocalizationsEn extends AppLocalizations {
   String certificatePageIndicator(int page, int total) {
     return '$page / $total';
   }
+
+  @override
+  String get connectNotAllowedError =>
+      'Connection requests can only be sent to teachers.';
+
+  @override
+  String get connectNotAllowedTeacherLabel => 'Students connect first';
+
+  @override
+  String get connectNotAllowedStudentLabel =>
+      'Students can connect with teachers';
+
+  @override
+  String get connectNotAllowedTeacherMessage =>
+      'Students send the connection request. When a student connects with you, you can accept it.';
+
+  @override
+  String get connectNotAllowedStudentMessage =>
+      'Connection requests are between students and teachers. You can connect with teachers.';
+
+  @override
+  String get chatCantReplyMessage => 'You can\'t reply to this conversation.';
+
+  @override
+  String chatYouBlockedMessage(String name) {
+    return 'You blocked $name.';
+  }
+
+  @override
+  String reportPersonTitle(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String get reportPersonSentMessage =>
+      'Thanks. Your report was sent. We will review this account.';
+
+  @override
+  String get reportReviewTitle => 'Report review';
+
+  @override
+  String get reportReviewSentMessage =>
+      'Thanks. Your report was sent. We will review it.';
+
+  @override
+  String get reportReviewAction => 'Report review';
+
+  @override
+  String get reviewsTitle => 'Reviews';
+
+  @override
+  String get seeAllReviewsAction => 'See all';
+
+  @override
+  String starsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notEnoughReviewsLabel => 'New teacher — not enough reviews yet';
+
+  @override
+  String ratingSummaryLabel(String average, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$average · $_temp0';
+  }
+
+  @override
+  String ratingShortLabel(String average, int count) {
+    return '★ $average ($count)';
+  }
+
+  @override
+  String get writeReviewAction => 'Write a review';
+
+  @override
+  String get editReviewAction => 'Edit your review';
+
+  @override
+  String get deleteReviewAction => 'Delete review';
+
+  @override
+  String get writeReviewTitle => 'Write a review';
+
+  @override
+  String get editReviewTitle => 'Edit your review';
+
+  @override
+  String get writeReviewSubtitle =>
+      'Your name and photo show with your review.';
+
+  @override
+  String get reviewCommentLabel => 'Your review (optional)';
+
+  @override
+  String get reviewCommentPlaceholder => 'How are the classes going?';
+
+  @override
+  String get postReviewAction => 'Post review';
+
+  @override
+  String get saveReviewAction => 'Save review';
+
+  @override
+  String get reviewSavedMessage => 'Your review was saved.';
+
+  @override
+  String get reviewDeletedMessage => 'Your review was deleted.';
+
+  @override
+  String get reviewTooLongError => 'A review can be up to 500 characters.';
+
+  @override
+  String get reviewNotAllowedError =>
+      'You can\'t review this teacher right now.';
+
+  @override
+  String get deleteReviewTitle => 'Delete your review?';
+
+  @override
+  String get deleteReviewMessage =>
+      'Your review and its rating will be removed. You can write a new one later.';
+
+  @override
+  String get reviewStudentFallback => 'Student';
+
+  @override
+  String get reviewEditedLabel => 'Edited';
+
+  @override
+  String get reviewOptionsAction => 'Review options';
+
+  @override
+  String get reviewHiddenLabel =>
+      'Hidden after reports. Only you and the teacher can see it.';
+
+  @override
+  String get teacherReplyLabel => 'Teacher\'s reply';
+
+  @override
+  String get replyToReviewAction => 'Reply';
+
+  @override
+  String get editReplyAction => 'Edit reply';
+
+  @override
+  String get replyTitle => 'Reply to review';
+
+  @override
+  String get editReplyTitle => 'Edit your reply';
+
+  @override
+  String get replySubtitle =>
+      'Your reply shows under the review. Clear the text to remove it.';
+
+  @override
+  String get replyPlaceholder => 'Thank the student or answer their review';
+
+  @override
+  String get saveReplyAction => 'Save reply';
+
+  @override
+  String get removeReplyAction => 'Remove reply';
+
+  @override
+  String get replySavedMessage => 'Your reply was saved.';
+
+  @override
+  String get replyTooLongError => 'A reply can be up to 500 characters.';
+
+  @override
+  String get noReviewsTitle => 'No reviews yet';
+
+  @override
+  String get noReviewsMessage =>
+      'Students can review a teacher after they connect and chat.';
+
+  @override
+  String get notifNewReview => 'left you a review';
 }

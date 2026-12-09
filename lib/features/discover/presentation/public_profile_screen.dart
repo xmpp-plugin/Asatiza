@@ -24,6 +24,7 @@ import '../../../data/models/enums/fee_unit.dart';
 import '../../../data/models/enums/gender.dart';
 import '../../../data/models/enums/learner_age_group.dart';
 import '../../../data/models/enums/learner_level.dart';
+import '../../../data/models/enums/user_role.dart';
 import '../../../data/models/enums/subject.dart';
 import '../../../data/models/enums/teacher_gender_preference.dart';
 import '../../../data/models/enums/teaches_audience.dart';
@@ -36,7 +37,9 @@ import '../../../data/repositories/feed_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../data/repositories/block_repository.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../connections/logic/connect_role_rules.dart';
 import '../../connections/presentation/connect_sheet.dart';
+import '../../reviews/presentation/widgets/rating_summary.dart';
 import '../bloc/public_profile_cubit.dart';
 import '../bloc/public_profile_state.dart';
 
@@ -61,15 +64,16 @@ class PublicProfileScreen extends StatelessWidget {
         viewerId: viewer.id,
         profileId: profileId,
       ),
-      child: _PublicProfileView(viewerId: viewer.id),
+      child: _PublicProfileView(viewerId: viewer.id, viewerRole: viewer.role),
     );
   }
 }
 
 class _PublicProfileView extends StatelessWidget {
-  const _PublicProfileView({required this.viewerId});
+  const _PublicProfileView({required this.viewerId, required this.viewerRole});
 
   final String viewerId;
+  final UserRole viewerRole;
 
   Future<void> _share(BuildContext context, Profile p) async {
     final l10n = AppLocalizations.of(context);
@@ -267,7 +271,24 @@ class _PublicProfileView extends StatelessWidget {
         ),
       ),
     );
+    // Requests only go to teachers (PHASE_013).
+    void notAllowed() => ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          viewerRole == UserRole.teacher
+              ? l10n.connectNotAllowedTeacherMessage
+              : l10n.connectNotAllowedStudentMessage,
+        ),
+      ),
+    );
     final (String label, String icon, VoidCallback? onTap) = switch (c) {
+      null when !ConnectRoleRules.canRequest(from: viewerRole, to: p.role) => (
+        viewerRole == UserRole.teacher
+            ? l10n.connectNotAllowedTeacherLabel
+            : l10n.connectNotAllowedStudentLabel,
+        AppIcon.userPlus,
+        notAllowed,
+      ),
       // Only reachable from the feed: lists show active people only.
       null when !p.isActive => (
         l10n.notAcceptingRequestsLabel,
@@ -409,6 +430,32 @@ class _PublicProfileView extends StatelessWidget {
               ),
             ],
           ],
+        ),
+      ),
+      const SizedBox(height: AppSpacing.space4),
+      SectionLabel(l10n.reviewsTitle),
+      const SizedBox(height: AppSpacing.space2),
+      Builder(
+        builder: (context) => _Card(
+          child: InkWell(
+            onTap: () => context.push(AppRoutes.teacherReviews(p.id)),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: RatingSummary(
+                    average: t?.ratingAverage,
+                    count: t?.ratingCount ?? 0,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.space2),
+                Text(
+                  l10n.seeAllReviewsAction,
+                  style: AppTextStyles.label.copyWith(color: colors.brand700),
+                ),
+                AppIcon(AppIcon.chevronRight, size: 18, color: colors.brand700),
+              ],
+            ),
+          ),
         ),
       ),
     ];

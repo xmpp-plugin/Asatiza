@@ -19,7 +19,9 @@ abstract interface class ConnectionRepository {
   ///   (either direction), or the request is to yourself;
   /// - `declinedRecently` when the receiver declined this requester less
   ///   than 3 days ago;
-  /// - `requestLimitReached` after 10 requests in the last 24 hours.
+  /// - `requestLimitReached` after 10 requests in the last 24 hours;
+  /// - `requestNotAllowed` when the receiver is a student (requests only go
+  ///   to teachers, PHASE_013).
   ///
   /// Throws `NotFoundFailure` when the receiver does not exist or a block
   /// stands between the two.

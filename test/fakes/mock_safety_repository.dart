@@ -31,6 +31,28 @@ class MockSafetyRepository implements SafetyRepository {
     _reports.add((postId: commentId, reporterId: reporterId, reason: reason));
   }
 
+  @override
+  Future<void> reportUser({
+    required String userId,
+    required String reporterId,
+    required ReportReason reason,
+  }) async {
+    _reports.add((postId: userId, reporterId: reporterId, reason: reason));
+  }
+
+  @override
+  Future<void> reportReview({
+    required String reviewId,
+    required String reporterId,
+    required ReportReason reason,
+  }) async {
+    _reports.add((postId: reviewId, reporterId: reporterId, reason: reason));
+  }
+
+  /// Mock-layer only: ids reported this session (post, comment, person or
+  /// review ids).
+  List<String> get reportedIds => <String>[for (final r in _reports) r.postId];
+
   /// Deletes [userId]'s reports (mock account deletion).
   void removeUser(String userId) {
     _reports.removeWhere((r) => r.reporterId == userId);

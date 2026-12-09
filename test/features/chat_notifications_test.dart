@@ -141,6 +141,7 @@ void main() {
       chats,
       profiles,
       media: media ?? MockMediaRepository(),
+      blocks: FakeBlockRepository(),
       picker: picker ?? FakeImagePicker(),
       compressor: const FakeImageCompressor(),
       viewerId: MockIds.ayesha,

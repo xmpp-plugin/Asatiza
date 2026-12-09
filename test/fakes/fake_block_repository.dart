@@ -27,6 +27,10 @@ class FakeBlockRepository implements BlockRepository {
       (_blocks[a]?.containsKey(b) ?? false) ||
       (_blocks[b]?.containsKey(a) ?? false);
 
+  /// Ids [userId] blocked, right now (test helper).
+  Set<String> blockedIdsNow(String userId) =>
+      Set<String>.of(_blocks[userId]?.keys ?? const <String>[]);
+
   void _maybeFail() {
     final failure = failWith;
     if (failure != null) {

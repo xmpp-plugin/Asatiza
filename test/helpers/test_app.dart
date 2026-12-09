@@ -29,9 +29,11 @@ import '../fakes/mock_discover_repository.dart';
 import '../fakes/mock_feed_repository.dart';
 import '../fakes/mock_media_repository.dart';
 import '../fakes/mock_notification_repository.dart';
+import '../fakes/mock_review_repository.dart';
 import '../fakes/mock_profile_repository.dart';
 import '../fakes/mock_safety_repository.dart';
 import 'package:asatiza/data/repositories/profile_repository.dart';
+import 'package:asatiza/data/repositories/review_repository.dart';
 import 'package:asatiza/data/repositories/safety_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -47,8 +49,9 @@ class TestApp {
       blocks = FakeBlockRepository() {
     discover = MockDiscoverRepository(profiles, blocks);
     connections = MockConnectionRepository(profiles);
-    chats = MockChatRepository(connections);
+    chats = MockChatRepository(connections, blocks: blocks);
     notifications = MockNotificationRepository();
+    reviews = MockReviewRepository(profiles, connections, blocks: blocks);
     auth = MockAuthRepository(
       profiles,
       onDelete: (userId) {
@@ -58,6 +61,7 @@ class TestApp {
         notifications.removeUser(userId);
         safety.removeUser(userId);
         blocks.removeUser(userId);
+        reviews.removeUser(userId);
       },
     );
     push = PushCubit(notifications, pushMessaging, localNotifications);
@@ -82,6 +86,7 @@ class TestApp {
   late final MockConnectionRepository connections;
   late final MockChatRepository chats;
   late final MockNotificationRepository notifications;
+  late final MockReviewRepository reviews;
   late final SessionCubit session;
 
   Widget build() => MultiRepositoryProvider(
@@ -99,6 +104,7 @@ class TestApp {
       RepositoryProvider<ConnectionRepository>.value(value: connections),
       RepositoryProvider<ChatRepository>.value(value: chats),
       RepositoryProvider<NotificationRepository>.value(value: notifications),
+      RepositoryProvider<ReviewRepository>.value(value: reviews),
     ],
     child: MultiBlocProvider(
       providers: [

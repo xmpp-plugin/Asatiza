@@ -127,6 +127,14 @@ async function fromNotification(id: string): Promise<Push | string> {
     }
     case "new_post":
       return { ...base, title: name, body: `shared a new post: ${quote(n.text)}` };
+    case "new_review":
+      // PHASE_013: the tap opens the teacher's (the receiver's) reviews.
+      return {
+        ...base,
+        data: { ...data, teacher_id: n.user_id as string },
+        title: name,
+        body: "left you a review",
+      };
     case "teacher_approved":
       return {
         ...base,

@@ -4,7 +4,7 @@
     <!-- Push and local notifications (Android 13+ asks the user; PHASE_012). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
-        android:label="Asatiza"
+        android:label="Quran Asatiza"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

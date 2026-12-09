@@ -126,6 +126,8 @@ class ProfileRowMapper {
       availableToMinutes: availability['to_minutes'] as int?,
       teaches: _enumList(TeachesAudience.values, row['teaches']).toSet(),
       certificatePaths: _strings(row['certificate_paths']),
+      ratingAverage: (row['rating_avg'] as num?)?.toDouble(),
+      ratingCount: (row['rating_count'] as int?) ?? 0,
     );
   }
 

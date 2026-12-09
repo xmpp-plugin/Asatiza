@@ -89,6 +89,9 @@ class _NotificationsView extends StatelessWidget {
             ? l10n.notifNeedsChanges
             : l10n.notifNeedsChangesNote(n.text!.trim()),
       ),
+      NotificationType.newReview => TextSpan(
+        children: <InlineSpan>[name, rest(l10n.notifNewReview)],
+      ),
     };
   }
 
@@ -110,6 +113,8 @@ class _NotificationsView extends StatelessWidget {
         await context.push(AppRoutes.chat(n.actorId!));
       case NotificationType.connectionRequest:
         await context.push(AppRoutes.profile(n.actorId!));
+      case NotificationType.newReview:
+        await context.push(AppRoutes.teacherReviews(n.userId));
       case NotificationType.teacherApproved ||
           NotificationType.teacherNeedsChanges:
         break;

@@ -1,7 +1,7 @@
 import '../router/app_routes.dart';
 
 /// Where a push leads, from its data (`type`, `actor_id`, `post_id`,
-/// `sender_id`, set by the `send-push` Edge Function). Pure.
+/// `sender_id`, `teacher_id`, set by the `send-push` Edge Function). Pure.
 abstract final class PushTarget {
   /// The route to open on tap, or null when the push leads nowhere.
   static String? route(Map<String, String> data) {
@@ -16,6 +16,7 @@ abstract final class PushTarget {
       'likes' ||
       'new_post' => to(data['post_id'], AppRoutes.post),
       'teacher_approved' || 'teacher_needs_changes' => AppRoutes.alerts,
+      'new_review' => to(data['teacher_id'], AppRoutes.teacherReviews),
       _ => null,
     };
   }

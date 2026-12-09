@@ -89,6 +89,7 @@ class SupabaseChatRepository implements ChatRepository {
       memberIds: <String>[row['user_a'] as String, row['user_b'] as String],
       startedAt: DateTime.parse(row['started_at'] as String),
       canSend: (row['can_send'] as bool?) ?? false,
+      blockedByMe: (row['blocked_by_me'] as bool?) ?? false,
       unreadCount: (row['unread_count'] as int?) ?? 0,
       lastMessage: lastId == null
           ? null

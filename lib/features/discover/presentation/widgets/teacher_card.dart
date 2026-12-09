@@ -14,9 +14,12 @@ import '../../../../data/models/enums/teaches_audience.dart';
 import '../../../../data/models/enums/teaching_language.dart';
 import '../../../../data/models/profile.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../reviews/logic/review_rules.dart';
+import '../../../reviews/presentation/widgets/rating_summary.dart';
 
 /// Teacher card on the Teachers tab (artboard 11): avatar, name, headline,
-/// subject / language / audience chips, location, experience, fee, and the
+/// rating (PHASE_013), subject / language / audience chips, location,
+/// experience, fee, and the
 /// [connectButton] next to "View profile".
 class TeacherCard extends StatelessWidget {
   const TeacherCard({
@@ -72,6 +75,16 @@ class TeacherCard extends StatelessWidget {
                           profile.headline!,
                           style: AppTextStyles.body.copyWith(
                             color: colors.inkMuted,
+                          ),
+                        ),
+                      // From 3 visible reviews on (PHASE_013).
+                      if (ReviewRules.showSummary(t?.ratingCount ?? 0))
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.gap2),
+                          child: RatingSummary(
+                            average: t?.ratingAverage,
+                            count: t?.ratingCount ?? 0,
+                            compact: true,
                           ),
                         ),
                     ],

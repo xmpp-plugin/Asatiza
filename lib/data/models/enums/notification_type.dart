@@ -23,4 +23,7 @@ enum NotificationType {
 
   /// Your teacher profile needs changes before approval.
   teacherNeedsChanges,
+
+  /// A student reviewed you (teachers only, PHASE_013).
+  newReview,
 }

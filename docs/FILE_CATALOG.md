@@ -281,5 +281,25 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `test/fakes/mock_safety_repository.dart` | In-memory [SafetyRepository] (post reports only, until the Feed phase). Test-only (moved from `lib/` in PHASE_010). | Test fake | `MockSafetyRepository` |
 | `test/fakes/mock_media_repository.dart` | In-memory [MediaRepository] for tests (`failNext`, `deleted`). Test-only (moved from `lib/` in PHASE_007). | Test fake | `MockMediaRepository` |
 | `test/helpers/test_app.dart` | The app wired with fresh mock repositories, as in `main.dart`. | Test | `TestApp`, `enterField`, `enterCode`, `tapText`, `loadDesignFonts` |
+| `lib/features/connections/logic/connect_role_rules.dart` | Who may send a connection request (PHASE_013): only to a teacher. | Feature connections · logic | `ConnectRoleRules` |
+| `lib/features/chat/presentation/widgets/chat_options_sheet.dart` | Chat ⋮ menu (PHASE_013): View profile, Block or Unblock, Report. | Feature chat · presentation | `ChatOptionsSheet` |
+| `lib/features/chat/presentation/widgets/blocked_chat_bar.dart` | Bar instead of the composer after the viewer blocked the person: "You blocked {name}." + Unblock. | Feature chat · presentation | `BlockedChatBar` |
+| `lib/core/widgets/rating_stars.dart` | Five read-only gold stars for a rating. | Common widget | `RatingStars` |
+| `lib/data/models/teacher_review.dart` | A student's review of a teacher: stars, comment, reply, edited / hidden, author. | Model | `TeacherReview` |
+| `lib/data/repositories/review_repository.dart` | Teacher reviews contract: watch, eligibility, save, delete, reply. | Repository interface | `ReviewRepository` |
+| `lib/data/repositories/supabase/supabase_review_repository.dart` | `ReviewRepository` on `teacher_reviews` and the review RPCs. | Repository (Supabase) | `SupabaseReviewRepository` |
+| `lib/features/reviews/logic/review_rules.dart` | Review limits (1–5 stars, 500 characters) and the 3-review summary rule. | Feature reviews · logic | `ReviewRules` |
+| `lib/features/reviews/bloc/teacher_reviews_cubit.dart` | A teacher's reviews, the viewer's eligibility, delete and teacher reply. | Feature reviews · bloc | `TeacherReviewsCubit` |
+| `lib/features/reviews/bloc/teacher_reviews_state.dart` | State of the reviews screen (list, summary, can write, error). | Feature reviews · bloc | `TeacherReviewsState`, `TeacherReviewsStatus` |
+| `lib/features/reviews/bloc/write_review_cubit.dart` | Writes or edits the student's review. | Feature reviews · bloc | `WriteReviewCubit` |
+| `lib/features/reviews/bloc/write_review_state.dart` | State of the write-review sheet. | Feature reviews · bloc | `WriteReviewState`, `WriteReviewStatus` |
+| `lib/features/reviews/presentation/teacher_reviews_screen.dart` | All reviews of a teacher with summary, write/edit button and per-review menu. | Feature reviews · presentation | `TeacherReviewsScreen` |
+| `lib/features/reviews/presentation/write_review_sheet.dart` | Bottom sheet: stars and optional comment. | Feature reviews · presentation | `WriteReviewSheet` |
+| `lib/features/reviews/presentation/reply_sheet.dart` | Bottom sheet for the teacher's one reply (empty removes it). | Feature reviews · presentation | `ReplySheet` |
+| `lib/features/reviews/presentation/widgets/review_tile.dart` | One review card with author, stars, time, comment and reply. | Feature reviews · presentation | `ReviewTile` |
+| `lib/features/reviews/presentation/widgets/rating_summary.dart` | "★★★★★ 4.8 · 12 reviews" from 3 reviews on (compact on cards). | Feature reviews · presentation | `RatingSummary` |
+| `lib/features/reviews/presentation/widgets/star_rating_input.dart` | Five tappable stars. | Feature reviews · presentation | `StarRatingInput` |
+| `test/fakes/mock_review_repository.dart` | In-memory `ReviewRepository` with the review rules. | Test fake | `MockReviewRepository` |
+| `test/features/community_phase013_test.dart` | PHASE_013 tests: request roles, review rules and cubits, chat block, person/review reports, push route. | Test | — |
 
 `supabase/` and `integration_test/` do not exist yet.

@@ -80,6 +80,7 @@ class _ConnectSheetState extends State<ConnectSheet> {
         ValidationReason.alreadyConnected => l10n.connectAlreadyError,
         ValidationReason.requestLimitReached => l10n.connectRequestLimitError,
         ValidationReason.declinedRecently => l10n.connectDeclinedRecentlyError,
+        ValidationReason.requestNotAllowed => l10n.connectNotAllowedError,
         ValidationReason.receiverNotActive =>
           widget.target.isTeacher
               ? l10n.connectReceiverNotActiveTeacher

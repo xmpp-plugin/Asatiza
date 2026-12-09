@@ -18,6 +18,7 @@ class ChatState extends Equatable {
     this.sending = false,
     this.uploadingPhoto = false,
     this.error,
+    this.hidden = false,
   });
 
   final ChatStatus status;
@@ -36,6 +37,13 @@ class ChatState extends Equatable {
   /// Why the last send failed (shown once as a snackbar); null otherwise.
   final ValidationReason? error;
 
+  /// The chat is not available because of a block by the other person (or
+  /// it no longer exists): a neutral "You can't reply" (never "blocked").
+  final bool hidden;
+
+  /// The viewer blocked the other person: read-only history + Unblock bar.
+  bool get blockedByMe => conversation?.blockedByMe ?? false;
+
   /// False after the connection was removed: history only (PHASE_009).
   bool get canSend => conversation?.canSend ?? false;
 
@@ -47,6 +55,7 @@ class ChatState extends Equatable {
     bool? sending,
     bool? uploadingPhoto,
     ValidationReason? Function()? error,
+    bool? hidden,
   }) {
     return ChatState(
       status: status ?? this.status,
@@ -56,6 +65,7 @@ class ChatState extends Equatable {
       sending: sending ?? this.sending,
       uploadingPhoto: uploadingPhoto ?? this.uploadingPhoto,
       error: error != null ? error() : this.error,
+      hidden: hidden ?? this.hidden,
     );
   }
 
@@ -68,5 +78,6 @@ class ChatState extends Equatable {
     sending,
     uploadingPhoto,
     error,
+    hidden,
   ];
 }

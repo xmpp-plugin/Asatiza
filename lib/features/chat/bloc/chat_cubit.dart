@@ -8,6 +8,7 @@ import '../../../core/services/image_picker_service.dart';
 import '../../../core/services/image_source_kind.dart';
 import '../../../data/models/enums/media_bucket.dart';
 import '../../../data/models/message.dart';
+import '../../../data/repositories/block_repository.dart';
 import '../../../data/repositories/chat_repository.dart';
 import '../../../data/repositories/media_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
@@ -16,17 +17,21 @@ import 'chat_state.dart';
 /// Opens the chat with [otherId] (created only for accepted connections;
 /// an existing chat opens read-only after the connection was removed),
 /// streams its messages live, marks them read while open and sends text or
-/// a photo (picked, compressed and uploaded to `chat-images`).
+/// a photo (picked, compressed and uploaded to `chat-images`). Blocks and
+/// unblocks the other person from the chat menu (PHASE_013): the blocker
+/// keeps a read-only history.
 class ChatCubit extends Cubit<ChatState> {
   ChatCubit(
     this._chats,
     this._profiles, {
     required MediaRepository media,
+    required BlockRepository blocks,
     required ImagePickerService picker,
     required ImageCompressor compressor,
     required this.viewerId,
     required this.otherId,
   }) : _media = media,
+       _blocks = blocks,
        _picker = picker,
        _compressor = compressor,
        super(const ChatState()) {
@@ -36,6 +41,7 @@ class ChatCubit extends Cubit<ChatState> {
   final ChatRepository _chats;
   final ProfileRepository _profiles;
   final MediaRepository _media;
+  final BlockRepository _blocks;
   final ImagePickerService _picker;
   final ImageCompressor _compressor;
   final String viewerId;
@@ -60,9 +66,34 @@ class ChatCubit extends Cubit<ChatState> {
             onError: (Object _) =>
                 _emit(state.copyWith(status: ChatStatus.unavailable)),
           );
+    } on NotFoundFailure {
+      _emit(state.copyWith(status: ChatStatus.unavailable, hidden: true));
     } on Failure {
       _emit(state.copyWith(status: ChatStatus.unavailable));
     }
+  }
+
+  /// Blocks the other person; the chat stays open read-only. False on
+  /// failure ([ChatState.error] says why).
+  Future<bool> block() => _changeBlock(block: true);
+
+  /// Removes the block. The block removed the connection, so the chat stays
+  /// read-only until they connect again.
+  Future<bool> unblock() => _changeBlock(block: false);
+
+  Future<bool> _changeBlock({required bool block}) async {
+    try {
+      if (block) {
+        await _blocks.blockUser(blockerId: viewerId, blockedId: otherId);
+      } else {
+        await _blocks.unblockUser(blockerId: viewerId, blockedId: otherId);
+      }
+    } on Failure catch (f) {
+      _emit(state.copyWith(error: () => f.displayReason));
+      return false;
+    }
+    await _reopen();
+    return true;
   }
 
   void _emit(ChatState next) {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/logic/discover_visibility_rules.dart';
 import 'package:asatiza/features/connections/logic/connect_note_rules.dart';
+import 'package:asatiza/features/connections/logic/connect_role_rules.dart';
 import 'data/mock_connections.dart';
 import 'package:asatiza/data/models/connection.dart';
 import 'package:asatiza/data/models/enums/connection_status.dart';
@@ -90,6 +91,10 @@ class MockConnectionRepository implements ConnectionRepository {
     }
     if (!_visibility.canReceiveRequest(receiver)) {
       throw const ValidationFailure(ValidationReason.receiverNotActive);
+    }
+    // PHASE_013: requests only go to teachers (database rule).
+    if (!ConnectRoleRules.canRequest(from: sender.role, to: receiver.role)) {
+      throw const ValidationFailure(ValidationReason.requestNotAllowed);
     }
     final exists = _of(requesterId).any((c) => c.involves(receiverId));
     if (exists || requesterId == receiverId) {

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Asatiza",
+  "appTitle": "Quran Asatiza",
   "tabHome": "Home",
   "tabTeachers": "Teachers",
   "tabChats": "Chats",
@@ -986,5 +986,98 @@
         "type": "int"
       }
     }
-  }
+  },
+  "connectNotAllowedError": "Connection requests can only be sent to teachers.",
+  "connectNotAllowedTeacherLabel": "Students connect first",
+  "connectNotAllowedStudentLabel": "Students can connect with teachers",
+  "connectNotAllowedTeacherMessage": "Students send the connection request. When a student connects with you, you can accept it.",
+  "connectNotAllowedStudentMessage": "Connection requests are between students and teachers. You can connect with teachers.",
+  "chatCantReplyMessage": "You can't reply to this conversation.",
+  "chatYouBlockedMessage": "You blocked {name}.",
+  "@chatYouBlockedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPersonTitle": "Report {name}",
+  "@reportPersonTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPersonSentMessage": "Thanks. Your report was sent. We will review this account.",
+  "reportReviewTitle": "Report review",
+  "reportReviewSentMessage": "Thanks. Your report was sent. We will review it.",
+  "reportReviewAction": "Report review",
+  "reviewsTitle": "Reviews",
+  "seeAllReviewsAction": "See all",
+  "starsLabel": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@starsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notEnoughReviewsLabel": "New teacher — not enough reviews yet",
+  "ratingSummaryLabel": "{average} · {count, plural, =1{1 review} other{{count} reviews}}",
+  "@ratingSummaryLabel": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingShortLabel": "★ {average} ({count})",
+  "@ratingShortLabel": {
+    "placeholders": {
+      "average": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "writeReviewAction": "Write a review",
+  "editReviewAction": "Edit your review",
+  "deleteReviewAction": "Delete review",
+  "writeReviewTitle": "Write a review",
+  "editReviewTitle": "Edit your review",
+  "writeReviewSubtitle": "Your name and photo show with your review.",
+  "reviewCommentLabel": "Your review (optional)",
+  "reviewCommentPlaceholder": "How are the classes going?",
+  "postReviewAction": "Post review",
+  "saveReviewAction": "Save review",
+  "reviewSavedMessage": "Your review was saved.",
+  "reviewDeletedMessage": "Your review was deleted.",
+  "reviewTooLongError": "A review can be up to 500 characters.",
+  "reviewNotAllowedError": "You can't review this teacher right now.",
+  "deleteReviewTitle": "Delete your review?",
+  "deleteReviewMessage": "Your review and its rating will be removed. You can write a new one later.",
+  "reviewStudentFallback": "Student",
+  "reviewEditedLabel": "Edited",
+  "reviewOptionsAction": "Review options",
+  "reviewHiddenLabel": "Hidden after reports. Only you and the teacher can see it.",
+  "teacherReplyLabel": "Teacher's reply",
+  "replyToReviewAction": "Reply",
+  "editReplyAction": "Edit reply",
+  "replyTitle": "Reply to review",
+  "editReplyTitle": "Edit your reply",
+  "replySubtitle": "Your reply shows under the review. Clear the text to remove it.",
+  "replyPlaceholder": "Thank the student or answer their review",
+  "saveReplyAction": "Save reply",
+  "removeReplyAction": "Remove reply",
+  "replySavedMessage": "Your reply was saved.",
+  "replyTooLongError": "A reply can be up to 500 characters.",
+  "noReviewsTitle": "No reviews yet",
+  "noReviewsMessage": "Students can review a teacher after they connect and chat.",
+  "notifNewReview": "left you a review"
 }

@@ -29,6 +29,7 @@ import 'data/repositories/feed_repository.dart';
 import 'data/repositories/media_repository.dart';
 import 'data/repositories/notification_repository.dart';
 import 'data/repositories/profile_repository.dart';
+import 'data/repositories/review_repository.dart';
 import 'data/repositories/safety_repository.dart';
 import 'data/repositories/supabase/supabase_auth_repository.dart';
 import 'data/repositories/supabase/supabase_block_repository.dart';
@@ -39,6 +40,7 @@ import 'data/repositories/supabase/supabase_feed_repository.dart';
 import 'data/repositories/supabase/supabase_media_repository.dart';
 import 'data/repositories/supabase/supabase_notification_repository.dart';
 import 'data/repositories/supabase/supabase_profile_repository.dart';
+import 'data/repositories/supabase/supabase_review_repository.dart';
 import 'data/repositories/supabase/supabase_safety_repository.dart';
 
 /// Composition root: the only place concrete repositories are created.
@@ -89,6 +91,7 @@ Future<void> main() async {
   );
   final FeedRepository feed = SupabaseFeedRepository(client);
   final SafetyRepository safety = SupabaseSafetyRepository(client);
+  final ReviewRepository reviews = SupabaseReviewRepository(client);
   final DiscoverRepository discover = SupabaseDiscoverRepository(
     client,
     blocks,
@@ -129,6 +132,7 @@ Future<void> main() async {
         RepositoryProvider<ChatRepository>.value(value: chats),
         RepositoryProvider<NotificationRepository>.value(value: notifications),
         RepositoryProvider<ConnectionRepository>.value(value: connections),
+        RepositoryProvider<ReviewRepository>.value(value: reviews),
       ],
       child: MultiBlocProvider(
         providers: [

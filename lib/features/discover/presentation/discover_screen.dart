@@ -26,6 +26,7 @@ import '../../../data/models/profile.dart';
 import '../../../data/repositories/connection_repository.dart';
 import '../../../data/repositories/discover_repository.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../connections/logic/connect_role_rules.dart';
 import '../../connections/presentation/connect_sheet.dart';
 import '../bloc/discover_cubit.dart';
 import '../bloc/discover_state.dart';
@@ -256,6 +257,12 @@ class _DiscoverViewState extends State<_DiscoverView> {
   }) {
     final colors = Theme.of(context).extension<AppColors>()!;
     final c = state.connectionWith(p.id);
+    // No Connect button where a request is not allowed (PHASE_013); Accept /
+    // Message still show for an existing request or connection.
+    if (c == null &&
+        !ConnectRoleRules.canRequest(from: widget.viewer.role, to: p.role)) {
+      return const SizedBox.shrink();
+    }
     final (String label, String icon, VoidCallback? onTap) = switch (c) {
       null => (l10n.connectAction, AppIcon.userPlus, () => _connect(p)),
       Connection(status: ConnectionStatus.accepted) => (

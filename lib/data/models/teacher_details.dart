@@ -19,6 +19,8 @@ class TeacherDetails extends Equatable {
     this.availableToMinutes,
     this.teaches = const <TeachesAudience>{},
     this.certificatePaths = const <String>[],
+    this.ratingAverage,
+    this.ratingCount = 0,
   });
 
   final List<Subject> subjects;
@@ -38,6 +40,13 @@ class TeacherDetails extends Equatable {
 
   /// Storage paths, never full URLs.
   final List<String> certificatePaths;
+
+  /// Average stars of visible reviews (one decimal), null without reviews.
+  /// Server-computed and read-only for the app (PHASE_013).
+  final double? ratingAverage;
+
+  /// Number of visible reviews (PHASE_013).
+  final int ratingCount;
 
   TeacherDetails copyWith({
     List<Subject>? subjects,
@@ -64,6 +73,8 @@ class TeacherDetails extends Equatable {
       availableToMinutes: availableToMinutes ?? this.availableToMinutes,
       teaches: teaches ?? this.teaches,
       certificatePaths: certificatePaths ?? this.certificatePaths,
+      ratingAverage: ratingAverage,
+      ratingCount: ratingCount,
     );
   }
 
@@ -80,5 +91,7 @@ class TeacherDetails extends Equatable {
     availableToMinutes,
     teaches,
     certificatePaths,
+    ratingAverage,
+    ratingCount,
   ];
 }

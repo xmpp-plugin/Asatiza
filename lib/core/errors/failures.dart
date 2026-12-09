@@ -74,6 +74,20 @@ enum ValidationReason {
   /// 100 comments in the last 24 hours (PHASE_010).
   dailyCommentLimit,
 
+  /// A connection request to a student (PHASE_013: requests only go to
+  /// teachers).
+  requestNotAllowed,
+
+  /// The student may not write a new review of this teacher yet (not
+  /// connected, no chat both ways, not active, a block) (PHASE_013).
+  reviewNotAllowed,
+
+  /// A review comment is over 500 characters (PHASE_013).
+  reviewTooLong,
+
+  /// A teacher's reply to a review is over 500 characters (PHASE_013).
+  replyTooLong,
+
   /// No connection (from [NetworkFailure]).
   network,
 

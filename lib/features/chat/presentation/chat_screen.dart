@@ -13,20 +13,25 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/confirm_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/photo_source_sheet.dart';
 import '../../../core/widgets/skeleton_box.dart';
 import '../../../data/models/message.dart';
 import '../../../data/models/profile.dart';
+import '../../../data/repositories/block_repository.dart';
 import '../../../data/repositories/chat_repository.dart';
 import '../../../data/repositories/media_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../safety/presentation/report_sheet.dart';
 import '../bloc/chat_cubit.dart';
 import '../bloc/chat_state.dart';
+import 'widgets/blocked_chat_bar.dart';
 import 'widgets/chat_bubble.dart';
 import 'widgets/chat_header.dart';
 import 'widgets/chat_image_bubble.dart';
+import 'widgets/chat_options_sheet.dart';
 import 'widgets/day_divider.dart';
 import 'widgets/message_composer.dart';
 
@@ -47,6 +52,7 @@ class ChatScreen extends StatelessWidget {
         context.read<ChatRepository>(),
         context.read<ProfileRepository>(),
         media: context.read<MediaRepository>(),
+        blocks: context.read<BlockRepository>(),
         picker: context.read<ImagePickerService>(),
         compressor: context.read<ImageCompressor>(),
         viewerId: viewer.id,
@@ -175,6 +181,41 @@ class _ChatViewState extends State<_ChatView> {
           }
         }
 
+        Future<void> confirmBlock(Profile other) async {
+          final ok = await ConfirmSheet.show(
+            context,
+            title: l10n.blockUserTitle(other.fullName),
+            message: l10n.blockUserMessage,
+            confirmLabel: l10n.blockAction,
+            cancelLabel: l10n.cancelAction,
+            icon: AppIcon.ban,
+            danger: true,
+          );
+          if (ok) {
+            await cubit.block();
+          }
+        }
+
+        // ⋮ menu (PHASE_013): View profile, Block / Unblock, Report.
+        void options() {
+          if (other == null) {
+            return;
+          }
+          ChatOptionsSheet.show(
+            context,
+            blockedByMe: state.blockedByMe,
+            onProfile: openProfile,
+            onBlock: () => confirmBlock(other),
+            onUnblock: cubit.unblock,
+            onReport: () => ReportSheet.showPerson(
+              context,
+              person: other,
+              reporterId: widget.viewerId,
+              allowBlock: !state.blockedByMe,
+            ),
+          );
+        }
+
         final items = _items(state, l10n).reversed.toList();
         final ready = state.status == ChatStatus.ready;
         return Scaffold(
@@ -185,7 +226,7 @@ class _ChatViewState extends State<_ChatView> {
                 other: other,
                 onBack: () => context.pop(),
                 onProfile: openProfile,
-                onOptions: openProfile,
+                onOptions: options,
               ),
               Expanded(
                 child: state.status == ChatStatus.unavailable
@@ -195,7 +236,9 @@ class _ChatViewState extends State<_ChatView> {
                           child: EmptyStateView(
                             icon: AppIcon.chat,
                             title: l10n.chatUnavailableTitle,
-                            message: l10n.chatUnavailableMessage,
+                            message: state.hidden
+                                ? l10n.chatCantReplyMessage
+                                : l10n.chatUnavailableMessage,
                           ),
                         ),
                       )
@@ -213,7 +256,9 @@ class _ChatViewState extends State<_ChatView> {
                         itemBuilder: (_, i) => items[i],
                       ),
               ),
-              if (ready && !state.canSend)
+              if (ready && state.blockedByMe && other != null)
+                BlockedChatBar(name: other.fullName, onUnblock: cubit.unblock)
+              else if (ready && !state.canSend)
                 _ReadOnlyNote(text: l10n.chatReadOnlyMessage)
               else
                 MessageComposer(

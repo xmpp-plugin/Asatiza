@@ -27,6 +27,7 @@ import '../../features/profile_setup/presentation/student_setup_screen.dart';
 import '../../features/profile_setup/presentation/teacher_setup_screen.dart';
 import '../../features/settings/presentation/blocked_users_screen.dart';
 import '../../features/settings/presentation/change_password_screen.dart';
+import '../../features/reviews/presentation/teacher_reviews_screen.dart';
 import '../../features/settings/presentation/policy_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../session/session_cubit.dart';
@@ -156,6 +157,11 @@ GoRouter createAppRouter(SessionCubit session) {
         path: AppRoutes.chatPattern,
         builder: (_, state) =>
             ChatScreen(otherId: state.pathParameters['userId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.teacherReviewsPattern,
+        builder: (_, state) =>
+            TeacherReviewsScreen(teacherId: state.pathParameters['teacherId']!),
       ),
       GoRoute(
         path: AppRoutes.connections,

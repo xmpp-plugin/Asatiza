@@ -5,6 +5,7 @@ import 'data/mock_chats.dart';
 import 'package:asatiza/data/models/conversation.dart';
 import 'package:asatiza/data/models/message.dart';
 import 'package:asatiza/data/repositories/chat_repository.dart';
+import 'fake_block_repository.dart';
 import 'mock_connection_repository.dart';
 
 /// In-memory [ChatRepository] (resets on restart). Chat is allowed only
@@ -12,7 +13,12 @@ import 'mock_connection_repository.dart';
 // Test-only fake: the app uses the Supabase implementation (moved from
 // `lib/` in PHASE_009).
 class MockChatRepository implements ChatRepository {
-  MockChatRepository(this._connections, {DateTime? now}) : _now = now {
+  MockChatRepository(
+    this._connections, {
+    DateTime? now,
+    FakeBlockRepository? blocks,
+  }) : _now = now,
+       _blocks = blocks {
     final seed = buildMockChats(now ?? DateTime.now());
     for (final c in seed.conversations) {
       _conversations[c.id] = c;
@@ -22,6 +28,10 @@ class MockChatRepository implements ChatRepository {
 
   final MockConnectionRepository _connections;
   final DateTime? _now;
+
+  /// When set, blocks apply as in the database (PHASE_013): the blocker
+  /// reads the history read-only, the blocked person gets nothing.
+  final FakeBlockRepository? _blocks;
   final Map<String, Conversation> _conversations = <String, Conversation>{};
   final List<Message> _messages = <Message>[];
   final StreamController<void> _changes = StreamController<void>.broadcast();
@@ -41,7 +51,11 @@ class MockChatRepository implements ChatRepository {
     _changes.add(null);
   }
 
+  bool _blockedBy(String blocker, String blocked) =>
+      _blocks?.blockedIdsNow(blocker).contains(blocked) ?? false;
+
   Conversation _view(Conversation c, String viewerId) {
+    final blockedByMe = _blockedBy(viewerId, c.otherId(viewerId));
     final own = _messages.where((m) => m.conversationId == c.id).toList()
       ..sort((a, b) => a.sentAt.compareTo(b.sentAt));
     return Conversation(
@@ -50,9 +64,10 @@ class MockChatRepository implements ChatRepository {
       startedAt: c.startedAt,
       lastMessage: own.isEmpty ? null : own.last,
       unreadCount: own.where((m) => m.senderId != viewerId && !m.isRead).length,
-      canSend: _connections
-          .acceptedIdsOf(viewerId)
-          .contains(c.otherId(viewerId)),
+      canSend:
+          !blockedByMe &&
+          _connections.acceptedIdsOf(viewerId).contains(c.otherId(viewerId)),
+      blockedByMe: blockedByMe,
     );
   }
 
@@ -107,12 +122,20 @@ class MockChatRepository implements ChatRepository {
     required String userId,
     required String otherId,
   }) async {
+    final blocked = _blocks?.blockedEitherWay(userId, otherId) ?? false;
+    final blockedByMe = _blockedBy(userId, otherId);
+    if (blocked && !blockedByMe) {
+      throw const NotFoundFailure();
+    }
     // An existing conversation opens read-only after the connection was
     // removed (ChatRepository contract, PHASE_009).
     for (final c in _conversations.values) {
       if (c.memberIds.contains(userId) && c.memberIds.contains(otherId)) {
         return _view(c, userId);
       }
+    }
+    if (blockedByMe) {
+      throw const NotFoundFailure();
     }
     if (!_connections.acceptedIdsOf(userId).contains(otherId)) {
       throw const ValidationFailure(ValidationReason.notConnected);

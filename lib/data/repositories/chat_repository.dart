@@ -12,9 +12,12 @@ abstract interface class ChatRepository {
 
   /// The conversation between [userId] and [otherId], created on first use.
   /// An existing conversation opens even when they are no longer connected
-  /// (`Conversation.canSend` false: read-only). Throws
-  /// `ValidationFailure(notConnected)` when it would have to be created and
-  /// they are not connected; `NotFoundFailure` across a block.
+  /// (`Conversation.canSend` false: read-only), and for the person who
+  /// blocked [otherId] (`Conversation.blockedByMe` true, read-only,
+  /// PHASE_013). Throws `ValidationFailure(notConnected)` when it would have
+  /// to be created and they are not connected; `NotFoundFailure` when
+  /// [otherId] blocked [userId], or [userId] blocked [otherId] and no
+  /// conversation exists yet.
   Future<Conversation> openConversation({
     required String userId,
     required String otherId,

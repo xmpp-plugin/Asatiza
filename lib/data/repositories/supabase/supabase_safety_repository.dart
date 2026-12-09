@@ -6,8 +6,9 @@ import '../safety_repository.dart';
 import 'supabase_failure_mapper.dart';
 
 /// [SafetyRepository] on `public.reports` through the `report_content`
-/// database function (`supabase/migrations/20261202120000_feed.sql`): one
-/// report per person and item; 3 different reporters hide a post.
+/// database function (`supabase/migrations/20261202120000_feed.sql`, people
+/// and reviews since `20261209120200_teacher_reviews.sql`): one report per
+/// person and item; 3 different reporters hide a post or a review.
 class SupabaseSafetyRepository implements SafetyRepository {
   SupabaseSafetyRepository(
     this._client, {
@@ -63,4 +64,18 @@ class SupabaseSafetyRepository implements SafetyRepository {
     required String reporterId,
     required ReportReason reason,
   }) => _report('comment', commentId, reporterId, reason);
+
+  @override
+  Future<void> reportUser({
+    required String userId,
+    required String reporterId,
+    required ReportReason reason,
+  }) => _report('user', userId, reporterId, reason);
+
+  @override
+  Future<void> reportReview({
+    required String reviewId,
+    required String reporterId,
+    required ReportReason reason,
+  }) => _report('review', reviewId, reporterId, reason);
 }

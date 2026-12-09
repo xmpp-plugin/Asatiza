@@ -2,6 +2,8 @@
 
 ## Verified
 
+VERIFIED 2026-12-09 (`PHASE_013`): new `ReviewRepository` (`watchReviews`, `canWriteReview`, `saveReview`, `deleteReview`, `reply`) with `SupabaseReviewRepository` (RPCs `review_eligibility`, `save_teacher_review`, `delete_teacher_review`, `reply_to_teacher_review`; errors `review_not_allowed:*` → `reviewNotAllowed`, `review_too_long`, `reply_too_long`). `SafetyRepository.reportUser` / `reportReview` (`report_content` types `user`, `review`). `ConnectionRepository.sendRequest` may throw `ValidationFailure(requestNotAllowed)`. `ChatRepository.openConversation` returns `Conversation.blockedByMe`; the blocked person gets `NotFoundFailure`. Models: `TeacherReview`; `TeacherDetails.ratingAverage` / `ratingCount`; `NotificationType.newReview`. Push data: type `new_review` with `teacher_id`.
+
 VERIFIED 2026-12-03 (`PHASE_012`): `NotificationRepository.registerDevice({userId, token})` / `unregisterDevice({userId, token})` (RPCs `register_device_token` / `unregister_device_token`). Services: `PushMessagingService` (`FirebasePushMessagingService`, FCM tokens; Android only) with `PushMessage`; `LocalNotificationService` (`FlutterLocalNotificationService`, channel `asatiza_default`). `PushCubit` (state = route to open) and pure `PushTarget` (push data → route; chat suppression). `SessionCubit(auth, profiles, {beforeLogOut})`. Push data keys: `type` (`message`, `connection_request`, `request_accepted`, `comment`, `reply`, `likes`, `new_post`, `teacher_approved`, `teacher_needs_changes`), `actor_id`, `post_id`, `sender_id`.
 
 VERIFIED 2026-12-02 (`PHASE_011`, scope addition): `NotificationType.newPost` (`new_post`), `NotificationSettings.newPosts` (default true; Settings → "New posts from connections").

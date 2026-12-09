@@ -57,6 +57,10 @@ abstract final class AppRoutes {
   static const String chatPattern = '/chat/:userId';
   static String chat(String userId) => '/chat/$userId';
 
+  /// All reviews of one teacher (PHASE_013).
+  static const String teacherReviewsPattern = '/reviews/:teacherId';
+  static String teacherReviews(String teacherId) => '/reviews/$teacherId';
+
   /// Screens reachable while signed out.
   static const Set<String> signedOut = <String>{
     welcome,

@@ -56,6 +56,9 @@ class SupabaseConnectionRepository implements ConnectionRepository {
     'declined_recently' => const ValidationFailure(
       ValidationReason.declinedRecently,
     ),
+    'request_not_allowed' => const ValidationFailure(
+      ValidationReason.requestNotAllowed,
+    ),
     'request_limit' => const ValidationFailure(
       ValidationReason.requestLimitReached,
     ),

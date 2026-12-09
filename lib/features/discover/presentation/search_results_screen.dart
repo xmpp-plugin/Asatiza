@@ -23,7 +23,9 @@ import '../../../data/repositories/discover_repository.dart';
 import '../../../data/repositories/feed_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../connections/logic/connect_role_rules.dart';
 import '../../connections/presentation/connect_sheet.dart';
+import '../../reviews/logic/review_rules.dart';
 import '../../safety/presentation/report_sheet.dart';
 import '../bloc/search_cubit.dart';
 import '../bloc/search_state.dart';
@@ -87,15 +89,22 @@ class _SearchViewState extends State<_SearchView> {
     ].join(' · ');
   }
 
+  /// The fee and, from 3 reviews on, "★ 4.8 (12)" (PHASE_013).
   String? _fee(Profile p, AppLocalizations l10n) {
     final t = p.teacherDetails;
     final fee = t?.feeAmount;
-    if (fee == null) {
-      return null;
-    }
-    return t!.feeUnit == FeeUnit.perClass
-        ? l10n.feePerClassShort(fee)
-        : l10n.feePerMonthShort(fee);
+    final average = t?.ratingAverage;
+    final rating =
+        average != null && ReviewRules.showSummary(t?.ratingCount ?? 0)
+        ? l10n.ratingShortLabel(average.toStringAsFixed(1), t!.ratingCount)
+        : null;
+    final feeText = fee == null
+        ? null
+        : (t!.feeUnit == FeeUnit.perClass
+              ? l10n.feePerClassShort(fee)
+              : l10n.feePerMonthShort(fee));
+    final parts = <String>[?rating, ?feeText];
+    return parts.isEmpty ? null : parts.join(' · ');
   }
 
   @override
@@ -224,16 +233,23 @@ class _SearchViewState extends State<_SearchView> {
             subtitle: _personSubtitle(p, l10n),
             detail: _fee(p, l10n),
             onTap: () => context.push(AppRoutes.profile(p.id)),
-            trailing: AppButton(
-              label: l10n.connectAction,
-              size: AppButtonSize.small,
-              expand: false,
-              onPressed: () => ConnectSheet.show(
-                context,
-                target: p,
-                requesterId: widget.viewer.id,
-              ),
-            ),
+            // Only where a request is allowed (PHASE_013).
+            trailing:
+                ConnectRoleRules.canRequest(
+                  from: widget.viewer.role,
+                  to: p.role,
+                )
+                ? AppButton(
+                    label: l10n.connectAction,
+                    size: AppButtonSize.small,
+                    expand: false,
+                    onPressed: () => ConnectSheet.show(
+                      context,
+                      target: p,
+                      requesterId: widget.viewer.id,
+                    ),
+                  )
+                : null,
           ),
         const SizedBox(height: AppSpacing.gap14),
       ],

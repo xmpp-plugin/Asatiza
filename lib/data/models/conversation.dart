@@ -12,6 +12,7 @@ class Conversation extends Equatable {
     this.lastMessage,
     this.unreadCount = 0,
     this.canSend = true,
+    this.blockedByMe = false,
   });
 
   final String id;
@@ -28,6 +29,10 @@ class Conversation extends Equatable {
   /// after the connection was removed: the history stays, read-only.
   final bool canSend;
 
+  /// The viewer blocked the other member: the history stays readable for
+  /// the viewer only, nothing can be sent (PHASE_013, server-computed).
+  final bool blockedByMe;
+
   /// The other member, seen from [userId].
   String otherId(String userId) =>
       memberIds.firstWhere((id) => id != userId, orElse: () => userId);
@@ -40,5 +45,6 @@ class Conversation extends Equatable {
     lastMessage,
     unreadCount,
     canSend,
+    blockedByMe,
   ];
 }

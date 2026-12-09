@@ -34,6 +34,7 @@ import '../../../data/repositories/connection_repository.dart';
 import '../../../data/repositories/feed_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../reviews/presentation/widgets/rating_summary.dart';
 import '../bloc/my_profile_cubit.dart';
 import '../bloc/my_profile_state.dart';
 
@@ -287,7 +288,34 @@ class _MyProfileView extends StatelessWidget {
               }),
           ],
         ),
-      ] else ...<Widget>[gap, _teacherCard(p, l10n)],
+      ] else ...<Widget>[
+        gap,
+        _teacherCard(p, l10n),
+        gap,
+        SectionLabel(l10n.reviewsTitle),
+        const SizedBox(height: AppSpacing.gap10),
+        _Card(
+          child: InkWell(
+            onTap: () => context.push(AppRoutes.teacherReviews(p.id)),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: RatingSummary(
+                    average: p.teacherDetails?.ratingAverage,
+                    count: p.teacherDetails?.ratingCount ?? 0,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.space2),
+                Text(
+                  l10n.seeAllReviewsAction,
+                  style: AppTextStyles.label.copyWith(color: colors.brand700),
+                ),
+                AppIcon(AppIcon.chevronRight, size: 18, color: colors.brand700),
+              ],
+            ),
+          ),
+        ),
+      ],
       gap,
       SectionLabel(l10n.myPostsLabel),
       const SizedBox(height: AppSpacing.gap10),

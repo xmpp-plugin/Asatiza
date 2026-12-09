@@ -18,51 +18,123 @@ import '../bloc/report_cubit.dart';
 import '../bloc/report_state.dart';
 
 /// 22 Report sheet: five reasons, "Also block" + author, Cancel / Report.
+/// Reports a post or comment ([show]), a person ([showPerson]) or a teacher
+/// review ([showReview], PHASE_013).
 class ReportSheet extends StatelessWidget {
-  const ReportSheet({required this.author, this.isComment = false, super.key});
+  const ReportSheet({
+    required this.authorName,
+    required this.title,
+    super.key,
+    this.allowBlock = true,
+  });
 
-  /// Reporting a comment rather than the post (title and message).
-  final bool isComment;
+  /// Shown in "Also block {name}".
+  final String authorName;
+  final String title;
 
-  final Profile author;
+  /// Offers "Also block" (not when the person is already blocked).
+  final bool allowBlock;
 
-  /// Opens the sheet; completes with true when a report was sent. Shows a
-  /// confirmation snackbar.
+  /// Opens the sheet for a post, or a comment when [commentId] is set;
+  /// completes with true when a report was sent. Shows a confirmation
+  /// snackbar.
   static Future<bool> show(
     BuildContext context, {
     required Post post,
     required Profile author,
     required String reporterId,
     String? commentId,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    return _open(
+      context,
+      authorName: author.fullName,
+      title: commentId == null ? l10n.reportTitle : l10n.reportCommentTitle,
+      sentMessage: commentId == null
+          ? l10n.reportSentMessage
+          : l10n.reportCommentSentMessage,
+      create: (safety, blocks) => ReportCubit(
+        safety,
+        blocks,
+        postId: post.id,
+        authorId: author.id,
+        reporterId: reporterId,
+        commentId: commentId,
+      ),
+    );
+  }
+
+  /// Reports [person] (chat menu, PHASE_013).
+  static Future<bool> showPerson(
+    BuildContext context, {
+    required Profile person,
+    required String reporterId,
+    bool allowBlock = true,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    return _open(
+      context,
+      authorName: person.fullName,
+      title: l10n.reportPersonTitle(person.fullName),
+      sentMessage: l10n.reportPersonSentMessage,
+      allowBlock: allowBlock,
+      create: (safety, blocks) => ReportCubit(
+        safety,
+        blocks,
+        authorId: person.id,
+        reporterId: reporterId,
+      ),
+    );
+  }
+
+  /// Reports the review [reviewId] written by [authorId] (PHASE_013).
+  static Future<bool> showReview(
+    BuildContext context, {
+    required String reviewId,
+    required String authorId,
+    required String authorName,
+    required String reporterId,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    return _open(
+      context,
+      authorName: authorName,
+      title: l10n.reportReviewTitle,
+      sentMessage: l10n.reportReviewSentMessage,
+      create: (safety, blocks) => ReportCubit(
+        safety,
+        blocks,
+        authorId: authorId,
+        reporterId: reporterId,
+        reviewId: reviewId,
+      ),
+    );
+  }
+
+  static Future<bool> _open(
+    BuildContext context, {
+    required String authorName,
+    required String title,
+    required String sentMessage,
+    required ReportCubit Function(SafetyRepository, BlockRepository) create,
+    bool allowBlock = true,
   }) async {
     final safety = context.read<SafetyRepository>();
     final blocks = context.read<BlockRepository>();
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context);
     final sent = await AppBottomSheet.show<bool>(
       context,
       builder: (_) => BlocProvider<ReportCubit>(
-        create: (_) => ReportCubit(
-          safety,
-          blocks,
-          postId: post.id,
-          authorId: author.id,
-          reporterId: reporterId,
-          commentId: commentId,
+        create: (_) => create(safety, blocks),
+        child: ReportSheet(
+          authorName: authorName,
+          title: title,
+          allowBlock: allowBlock,
         ),
-        child: ReportSheet(author: author, isComment: commentId != null),
       ),
     );
     if (sent ?? false) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            commentId == null
-                ? l10n.reportSentMessage
-                : l10n.reportCommentSentMessage,
-          ),
-        ),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(sentMessage)));
     }
     return sent ?? false;
   }
@@ -84,7 +156,7 @@ class ReportSheet extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              isComment ? l10n.reportCommentTitle : l10n.reportTitle,
+              title,
               style: AppTextStyles.titleLg.copyWith(color: colors.ink),
             ),
           ),
@@ -103,24 +175,26 @@ class ReportSheet extends StatelessWidget {
               onTap: () => cubit.reasonSelected(reason),
             ),
           ],
-          const SizedBox(height: AppSpacing.gap14),
-          AppCheckbox(
-            value: state.alsoBlock,
-            onChanged: cubit.alsoBlockChanged,
-            label: Text.rich(
-              TextSpan(
-                style: AppTextStyles.body.copyWith(color: colors.ink),
-                children: <InlineSpan>[
-                  TextSpan(text: l10n.alsoBlockPrefix),
-                  TextSpan(
-                    text: author.fullName,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  TextSpan(text: l10n.alsoBlockSuffix),
-                ],
+          if (allowBlock) ...<Widget>[
+            const SizedBox(height: AppSpacing.gap14),
+            AppCheckbox(
+              value: state.alsoBlock,
+              onChanged: cubit.alsoBlockChanged,
+              label: Text.rich(
+                TextSpan(
+                  style: AppTextStyles.body.copyWith(color: colors.ink),
+                  children: <InlineSpan>[
+                    TextSpan(text: l10n.alsoBlockPrefix),
+                    TextSpan(
+                      text: authorName,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    TextSpan(text: l10n.alsoBlockSuffix),
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
           const SizedBox(height: AppSpacing.gap14),
           Row(
             children: <Widget>[
