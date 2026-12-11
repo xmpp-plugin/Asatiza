@@ -8,15 +8,15 @@
 - Module: COMMUNITY (chat, connections, safety, discover, profile, notifications)
 - Priority: High
 - Risk level: High (3 migrations changing RLS / security-definer functions, block and report rules, a new table, shared models `Conversation` and `TeacherDetails`, repository contract changes, a new repository, new screens, a new notification type and an Edge Function change)
-- Current status: ACTIVE
-- Current step: MANUAL_TEST
+- Current status: CLOSED
+- Current step: CLOSURE
 - Approval: APPROVED
-- Outcome: NONE
+- Outcome: COMPLETED
 - Version: 1.0
 - Created date: 2026-12-09
-- Last updated date: 2026-12-09
+- Last updated date: 2026-12-11
 - Started date: 2026-12-09
-- Completed date: Not completed
+- Completed date: 2026-12-11
 - Developer owner: Developer (owner) — VERIFIED (PHASE_001 decision)
 - Dependency phases: PHASE_007_SAFETY_ADD_SUPABASE_BLOCKS, PHASE_008_CONNECTIONS_ADD_SUPABASE_CONNECTIONS, PHASE_009_CHAT_ADD_SUPABASE_REALTIME_CHAT_WITH_PHOTOS, PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS, PHASE_011_NOTIFICATIONS_ADD_SUPABASE_IN_APP_NOTIFICATIONS, PHASE_012_NOTIFICATIONS_ADD_FIREBASE_PUSH_AND_LOCAL_NOTIFICATIONS (all closed)
 
@@ -237,18 +237,25 @@ Rollback: each migration has a rollback block (restore previous function bodies 
 ## Manual Testing
 
 - Ready for developer manual testing: Yes — after applying the 3 migrations, running `phase013_checks.sql` and redeploying `send-push`
-- Developer manual-test confirmation: Not provided
+- Developer manual-test confirmation: Provided 2026-12-11 — "Tested and working fine"
 - Manual-test notes requested by developer: None
 
 ## Closure
 
-- Developer manual-test confirmation: Not provided
-- Tested platforms: Not provided
-- Tested devices: Not provided
-- Failed and retested cases: None recorded
-- Known limitations: None recorded
-- Follow-up phases: None
-- Reused Execute technical evidence at closure: Not evaluated
-- Rollback guidance: see Rollback in Readiness Checklist section
-- Final status: Not closed
-- Completion date: Not completed
+- Developer manual-test confirmation: 2026-12-11 — "Tested and working fine" (unambiguous successful confirmation for this phase; treated as the closure request)
+- Tested platforms: Not provided by the developer (plan: Android)
+- Tested devices: Not provided by the developer (plan: two Android phones)
+- Failed and retested cases: None reported
+- Remote backend: the 3 migrations, `phase013_checks.sql` and the `send-push` redeploy are prerequisites of the manual test; the passed test implies they were applied — remote state UNVERIFIED from the repository
+- Final changed files: as in Change Log. VERIFIED: the implementation was committed by the developer as `61a4de3` ("reviews and rating", 74 files, 2026-12-09); `git status` at closure shows no implementation file changed after that commit (only the unrelated, uncommitted `docs/legal/` documentation added 2026-12-11 outside this phase).
+- Unapproved dependency / architecture changes: None (`pubspec.yaml`, native and Gradle files untouched by this phase)
+- Reused Execute technical evidence at closure: Yes — `flutter analyze` exit 0 (no issues) and full `flutter test` 198 pass from Execute; still valid because no relevant implementation file changed afterward. Nothing rerun at closure.
+- Known limitations:
+  - The public profile's "Report or block" sheet only blocks; reporting a person is available from the chat ⋮ menu only.
+  - The Chats list (`list_conversations`) still drops blocked pairs, so the blocker reaches the read-only history only from the profile or Blocked users.
+  - The approved `ReviewEligibility` model was not created (eligibility is a bool in the app; the database still returns the reason).
+  - Review push needs the redeployed `send-push` (Android only, as PHASE_012).
+- Follow-up phases: None created. Candidates for the developer: person report from the public profile; blocked chats reachable from the Chats list (new migration).
+- Rollback guidance: run the rollback blocks of `20261209120200_teacher_reviews.sql`, `20261209120100_chat_block_history_user_reports.sql`, `20261209120000_connection_request_roles.sql` (in that reverse order), redeploy the previous `send-push`, and revert commit `61a4de3`. Cancelled pending Teacher → Student / Student → Student requests are not restored by rollback.
+- Final status: CLOSED / CLOSURE / COMPLETED
+- Completion date: 2026-12-11

@@ -355,7 +355,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentSuffix.
   ///
   /// In en, this message translates to:
-  /// **'. Parents may sign up for their child.'**
+  /// **'.'**
   String get consentSuffix;
 
   /// No description provided for @haveAccountQuestion.
@@ -2527,13 +2527,13 @@ abstract class AppLocalizations {
   /// No description provided for @contentAimTitle.
   ///
   /// In en, this message translates to:
-  /// **'Our aim'**
+  /// **'Our purpose'**
   String get contentAimTitle;
 
   /// No description provided for @contentAimBody.
   ///
   /// In en, this message translates to:
-  /// **'Asatiza is a place to learn and teach the Quran. Everything you share should be respectful and beneficial.'**
+  /// **'Asatiza is a professional community for Quran teachers and students. Everything you share here, including your profile, posts, comments, messages and reviews, should be respectful, truthful and beneficial to others.'**
   String get contentAimBody;
 
   /// No description provided for @contentShareTitle.
@@ -2545,7 +2545,7 @@ abstract class AppLocalizations {
   /// No description provided for @contentShare1.
   ///
   /// In en, this message translates to:
-  /// **'Quranic verses, hadith and Islamic reminders with their source'**
+  /// **'Quranic verses, hadith and Islamic reminders, with their source'**
   String get contentShare1;
 
   /// No description provided for @contentShare2.
@@ -2557,13 +2557,13 @@ abstract class AppLocalizations {
   /// No description provided for @contentShare3.
   ///
   /// In en, this message translates to:
-  /// **'Class announcements and student achievements, with permission'**
+  /// **'Class announcements and student achievements, shared with the student\'s permission'**
   String get contentShare3;
 
   /// No description provided for @contentNotAllowedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Not allowed'**
+  /// **'What is not allowed'**
   String get contentNotAllowedTitle;
 
   /// No description provided for @contentNotAllowed1.
@@ -2575,31 +2575,31 @@ abstract class AppLocalizations {
   /// No description provided for @contentNotAllowed2.
   ///
   /// In en, this message translates to:
-  /// **'Politics or sectarian debate and attacks'**
+  /// **'Political content, sectarian debate, or attacks on any group or scholar'**
   String get contentNotAllowed2;
 
   /// No description provided for @contentNotAllowed3.
   ///
   /// In en, this message translates to:
-  /// **'Ads, spam or paid promotions outside your profile'**
+  /// **'Spam, advertising or paid promotion outside your own profile'**
   String get contentNotAllowed3;
 
   /// No description provided for @contentNotAllowed4.
   ///
   /// In en, this message translates to:
-  /// **'Hate, harassment or private details of others'**
+  /// **'Hate, harassment, threats, sexual or violent content, impersonation, or sharing anyone\'s private details'**
   String get contentNotAllowed4;
 
   /// No description provided for @contentReportingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Reporting and review'**
+  /// **'Reporting and enforcement'**
   String get contentReportingTitle;
 
   /// No description provided for @contentReportingBody.
   ///
   /// In en, this message translates to:
-  /// **'Tap Report on any post, comment or profile. A post reported by three people is hidden until our team reviews it. Breaking these rules can lead to a warning or a ban.'**
+  /// **'Tap Report on any post, comment, review or profile, including from a chat, and use Block to stop someone from contacting you. A post reported by three different members is hidden automatically until our team reviews it. We review every report and may remove content, issue a warning, or suspend or remove accounts that break these rules. Content that may be illegal or put someone at risk is removed and may be reported to the authorities.'**
   String get contentReportingBody;
 
   /// No description provided for @privacyPolicyTitle.
@@ -2617,7 +2617,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyCollectBody.
   ///
   /// In en, this message translates to:
-  /// **'Your name, email, role, profile details and photo, the posts, comments and messages you send, a device token for notifications, and crash reports.'**
+  /// **'Your name, email address and password (stored securely, never in plain text); your role and profile details; your profile photo; teaching certificates if you are a teacher; the posts, photos, comments, likes, reviews and messages you send; your connections, blocks and reports; and a device token so we can send you notifications. We do not collect your location, contacts or payment details, and we do not show ads.'**
   String get privacyCollectBody;
 
   /// No description provided for @privacyUseTitle.
@@ -2629,7 +2629,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyUseBody.
   ///
   /// In en, this message translates to:
-  /// **'To run your account, show your profile to the right people, deliver messages and notifications, keep the community safe and fix bugs. We never sell your data.'**
+  /// **'To create and secure your account, show your profile to other members, deliver your messages and notifications, verify teachers, keep the community safe and fix problems. We never sell your personal data or use it for advertising. Trusted providers run the service for us: Supabase (accounts, database and file storage), Google Firebase (push notifications) and Brevo (account emails).'**
   String get privacyUseBody;
 
   /// No description provided for @privacySeeTitle.
@@ -2641,19 +2641,19 @@ abstract class AppLocalizations {
   /// No description provided for @privacySeeBody.
   ///
   /// In en, this message translates to:
-  /// **'Your profile and posts are visible to signed-in members. Messages are visible only to you and the person you chat with. Certificates are seen only by our review team.'**
+  /// **'Your profile, posts, comments and the reviews about you are visible to signed-in members. Messages and chat photos are visible only to you and the person you are chatting with. Certificates are seen only by you and our review team. People you block cannot see your profile. All data is sent over encrypted connections.'**
   String get privacySeeBody;
 
   /// No description provided for @privacyChoicesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your choices'**
+  /// **'Your choices and rights'**
   String get privacyChoicesTitle;
 
   /// No description provided for @privacyChoicesBody.
   ///
   /// In en, this message translates to:
-  /// **'Edit your profile any time, turn notifications off in Settings, block people, and delete your account from Settings or our website.'**
+  /// **'You can edit your profile at any time, choose which notifications you receive in Settings, and block or report anyone. You can delete your account in Settings → Delete account; this permanently deletes your profile, posts, messages and files. You can also request deletion or ask a privacy question at mfarhandeveloper4@gmail.com. The full privacy policy is at https://docs.google.com/document/d/1HZ4RMg9KJ8tZ9LmX-ch0xXgK0U1DQowfyBdEv6Mgwyc/preview'**
   String get privacyChoicesBody;
 
   /// No description provided for @termsTitle.
@@ -2671,7 +2671,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsJoinBody.
   ///
   /// In en, this message translates to:
-  /// **'You must be 18 or older. A parent or guardian may create a student account for their child and is responsible for it.'**
+  /// **'You must be at least 18 years old to create an account. Each account is either a teacher or a student account. A parent arranging Quran lessons for a child uses their own account and remains responsible for those arrangements.'**
   String get termsJoinBody;
 
   /// No description provided for @termsAccountTitle.
@@ -2683,7 +2683,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'Keep your password safe and your details accurate. Teachers must only upload certificates that are genuinely theirs.'**
+  /// **'Keep your password secure and your details accurate. You are responsible for activity on your account. Teachers must only upload certificates that are genuinely theirs; false credentials lead to removal.'**
   String get termsAccountBody;
 
   /// No description provided for @termsClassesTitle.
@@ -2695,19 +2695,19 @@ abstract class AppLocalizations {
   /// No description provided for @termsClassesBody.
   ///
   /// In en, this message translates to:
-  /// **'Teachers and students arrange class times, video links and fees directly. Asatiza is not a party to these arrangements and does not handle payments.'**
+  /// **'Teachers and students arrange class times, video links and fees directly with each other. Asatiza is not a party to these arrangements, does not handle payments and is not responsible for them. Please take care when paying or meeting anyone you met online.'**
   String get termsClassesBody;
 
   /// No description provided for @termsContentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Content'**
+  /// **'Your content'**
   String get termsContentTitle;
 
   /// No description provided for @termsContentBody.
   ///
   /// In en, this message translates to:
-  /// **'You own what you post, and you give Asatiza permission to show it in the app. All content must follow our Content policy.'**
+  /// **'You own what you post. By posting, you allow Asatiza to store and show it in the app so the service can work. Everything you share must follow our Content policy, and reviews must be honest and based on real experience.'**
   String get termsContentBody;
 
   /// No description provided for @termsEndingTitle.
@@ -2719,13 +2719,13 @@ abstract class AppLocalizations {
   /// No description provided for @termsEndingBody.
   ///
   /// In en, this message translates to:
-  /// **'You can delete your account at any time. We may suspend accounts that break these terms or put others at risk.'**
+  /// **'You can delete your account at any time from Settings. We may remove content, or suspend or close accounts, that break these terms or put others at risk. If we make important changes to these terms, we will tell you in the app. Questions: mfarhandeveloper4@gmail.com'**
   String get termsEndingBody;
 
   /// No description provided for @policyLastUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Last updated 18 November 2026'**
+  /// **'Last updated 11 December 2026'**
   String get policyLastUpdated;
 
   /// No description provided for @deleteAccountAction.

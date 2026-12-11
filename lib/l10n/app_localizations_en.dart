@@ -145,7 +145,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyLink => 'Privacy Policy';
 
   @override
-  String get consentSuffix => '. Parents may sign up for their child.';
+  String get consentSuffix => '.';
 
   @override
   String get haveAccountQuestion => 'Already have an account? ';
@@ -1483,18 +1483,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentPolicyTitle => 'Content policy';
 
   @override
-  String get contentAimTitle => 'Our aim';
+  String get contentAimTitle => 'Our purpose';
 
   @override
   String get contentAimBody =>
-      'Asatiza is a place to learn and teach the Quran. Everything you share should be respectful and beneficial.';
+      'Asatiza is a professional community for Quran teachers and students. Everything you share here, including your profile, posts, comments, messages and reviews, should be respectful, truthful and beneficial to others.';
 
   @override
   String get contentShareTitle => 'What you can share';
 
   @override
   String get contentShare1 =>
-      'Quranic verses, hadith and Islamic reminders with their source';
+      'Quranic verses, hadith and Islamic reminders, with their source';
 
   @override
   String get contentShare2 =>
@@ -1502,31 +1502,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentShare3 =>
-      'Class announcements and student achievements, with permission';
+      'Class announcements and student achievements, shared with the student\'s permission';
 
   @override
-  String get contentNotAllowedTitle => 'Not allowed';
+  String get contentNotAllowedTitle => 'What is not allowed';
 
   @override
   String get contentNotAllowed1 => 'Music, songs or music videos';
 
   @override
-  String get contentNotAllowed2 => 'Politics or sectarian debate and attacks';
+  String get contentNotAllowed2 =>
+      'Political content, sectarian debate, or attacks on any group or scholar';
 
   @override
   String get contentNotAllowed3 =>
-      'Ads, spam or paid promotions outside your profile';
+      'Spam, advertising or paid promotion outside your own profile';
 
   @override
   String get contentNotAllowed4 =>
-      'Hate, harassment or private details of others';
+      'Hate, harassment, threats, sexual or violent content, impersonation, or sharing anyone\'s private details';
 
   @override
-  String get contentReportingTitle => 'Reporting and review';
+  String get contentReportingTitle => 'Reporting and enforcement';
 
   @override
   String get contentReportingBody =>
-      'Tap Report on any post, comment or profile. A post reported by three people is hidden until our team reviews it. Breaking these rules can lead to a warning or a ban.';
+      'Tap Report on any post, comment, review or profile, including from a chat, and use Block to stop someone from contacting you. A post reported by three different members is hidden automatically until our team reviews it. We review every report and may remove content, issue a warning, or suspend or remove accounts that break these rules. Content that may be illegal or put someone at risk is removed and may be reported to the authorities.';
 
   @override
   String get privacyPolicyTitle => 'Privacy policy';
@@ -1536,28 +1537,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyCollectBody =>
-      'Your name, email, role, profile details and photo, the posts, comments and messages you send, a device token for notifications, and crash reports.';
+      'Your name, email address and password (stored securely, never in plain text); your role and profile details; your profile photo; teaching certificates if you are a teacher; the posts, photos, comments, likes, reviews and messages you send; your connections, blocks and reports; and a device token so we can send you notifications. We do not collect your location, contacts or payment details, and we do not show ads.';
 
   @override
   String get privacyUseTitle => 'How we use it';
 
   @override
   String get privacyUseBody =>
-      'To run your account, show your profile to the right people, deliver messages and notifications, keep the community safe and fix bugs. We never sell your data.';
+      'To create and secure your account, show your profile to other members, deliver your messages and notifications, verify teachers, keep the community safe and fix problems. We never sell your personal data or use it for advertising. Trusted providers run the service for us: Supabase (accounts, database and file storage), Google Firebase (push notifications) and Brevo (account emails).';
 
   @override
   String get privacySeeTitle => 'Who can see what';
 
   @override
   String get privacySeeBody =>
-      'Your profile and posts are visible to signed-in members. Messages are visible only to you and the person you chat with. Certificates are seen only by our review team.';
+      'Your profile, posts, comments and the reviews about you are visible to signed-in members. Messages and chat photos are visible only to you and the person you are chatting with. Certificates are seen only by you and our review team. People you block cannot see your profile. All data is sent over encrypted connections.';
 
   @override
-  String get privacyChoicesTitle => 'Your choices';
+  String get privacyChoicesTitle => 'Your choices and rights';
 
   @override
   String get privacyChoicesBody =>
-      'Edit your profile any time, turn notifications off in Settings, block people, and delete your account from Settings or our website.';
+      'You can edit your profile at any time, choose which notifications you receive in Settings, and block or report anyone. You can delete your account in Settings → Delete account; this permanently deletes your profile, posts, messages and files. You can also request deletion or ask a privacy question at mfarhandeveloper4@gmail.com. The full privacy policy is at https://docs.google.com/document/d/1HZ4RMg9KJ8tZ9LmX-ch0xXgK0U1DQowfyBdEv6Mgwyc/preview';
 
   @override
   String get termsTitle => 'Terms of use';
@@ -1567,38 +1568,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsJoinBody =>
-      'You must be 18 or older. A parent or guardian may create a student account for their child and is responsible for it.';
+      'You must be at least 18 years old to create an account. Each account is either a teacher or a student account. A parent arranging Quran lessons for a child uses their own account and remains responsible for those arrangements.';
 
   @override
   String get termsAccountTitle => 'Your account';
 
   @override
   String get termsAccountBody =>
-      'Keep your password safe and your details accurate. Teachers must only upload certificates that are genuinely theirs.';
+      'Keep your password secure and your details accurate. You are responsible for activity on your account. Teachers must only upload certificates that are genuinely theirs; false credentials lead to removal.';
 
   @override
   String get termsClassesTitle => 'Classes and fees';
 
   @override
   String get termsClassesBody =>
-      'Teachers and students arrange class times, video links and fees directly. Asatiza is not a party to these arrangements and does not handle payments.';
+      'Teachers and students arrange class times, video links and fees directly with each other. Asatiza is not a party to these arrangements, does not handle payments and is not responsible for them. Please take care when paying or meeting anyone you met online.';
 
   @override
-  String get termsContentTitle => 'Content';
+  String get termsContentTitle => 'Your content';
 
   @override
   String get termsContentBody =>
-      'You own what you post, and you give Asatiza permission to show it in the app. All content must follow our Content policy.';
+      'You own what you post. By posting, you allow Asatiza to store and show it in the app so the service can work. Everything you share must follow our Content policy, and reviews must be honest and based on real experience.';
 
   @override
   String get termsEndingTitle => 'Ending your account';
 
   @override
   String get termsEndingBody =>
-      'You can delete your account at any time. We may suspend accounts that break these terms or put others at risk.';
+      'You can delete your account at any time from Settings. We may remove content, or suspend or close accounts, that break these terms or put others at risk. If we make important changes to these terms, we will tell you in the app. Questions: mfarhandeveloper4@gmail.com';
 
   @override
-  String get policyLastUpdated => 'Last updated 18 November 2026';
+  String get policyLastUpdated => 'Last updated 11 December 2026';
 
   @override
   String get deleteAccountAction => 'Delete account';

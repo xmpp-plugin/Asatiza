@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quran Asatiza — Google Play feature graphic (1024x500)</title>
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/Fraunces-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Jakarta"; src: url("../../assets/fonts/PlusJakartaSans-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Jakarta"; src: url("../../assets/fonts/PlusJakartaSans-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Amiri"; src: url("../../assets/fonts/Amiri-Regular.ttf"); }
+
+  html, body { margin: 0; padding: 0; }
+  .canvas {
+    position: relative; width: 1024px; height: 500px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 520px 420px at 82% 50%, rgba(200,150,46,0.22), transparent 70%),
+      linear-gradient(135deg, #0F5E4C 0%, #0B4A3C 55%, #083A2F 100%);
+    color: #fff; font-family: "Jakarta", sans-serif;
+  }
+  /* Eight-point star lattice, the logo's star motif, very faint */
+  .pattern { position: absolute; inset: 0; opacity: 0.09; }
+  .content { position: absolute; left: 72px; top: 0; bottom: 0; width: 560px;
+    display: flex; flex-direction: column; justify-content: center; }
+  .logo { width: 252px; height: auto; margin-bottom: 34px; }
+  h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 54px; line-height: 1.08;
+    letter-spacing: -0.5px; margin: 0 0 18px; }
+  h1 span { color: #E2B95A; }
+  .sub { font-weight: 500; font-size: 21px; line-height: 1.45; color: rgba(255,255,255,0.86); margin: 0 0 26px; }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22); }
+  .emblem { position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+    width: 300px; height: 300px; display: grid; place-items: center; }
+  .ring { position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid rgba(226,185,90,0.55); }
+  .ring.two { inset: 22px; border: 1px solid rgba(255,255,255,0.18); }
+  .disc { position: absolute; inset: 44px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #14705B, #0B4A3C 75%);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .mark { position: relative; width: 150px; height: auto; margin-top: 4px; }
+  .arabic { position: absolute; bottom: 52px; width: 100%; text-align: center;
+    font-family: "Amiri", serif; font-size: 22px; color: rgba(226,185,90,0.95); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="pattern" width="1024" height="500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="star" width="64" height="64" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#E2B95A" stroke-width="1.2">
+          <rect x="20" y="20" width="24" height="24"/>
+          <rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="1024" height="500" fill="url(#star)"/>
+  </svg>
+
+  <div class="content">
+    <img class="logo" src="../../assets/logos/logo/asatiza-logo-white.svg" alt="Asatiza">
+    <h1>Find your <span>Quran teacher</span></h1>
+    <p class="sub">Connect, chat and learn with Quran teachers<br>in one respectful community.</p>
+    <div class="chips">
+      <div class="chip">Tajweed</div>
+      <div class="chip">Hifz</div>
+      <div class="chip">Nazra</div>
+      <div class="chip">Tafsir</div>
+    </div>
+  </div>
+
+  <div class="emblem">
+    <div class="ring"></div>
+    <div class="ring two"></div>
+    <div class="disc"></div>
+    <img class="mark" src="../../assets/logos/logo/asatiza-mark-white.svg" alt="">
+  </div>
+</div>
+</body>
+</html>

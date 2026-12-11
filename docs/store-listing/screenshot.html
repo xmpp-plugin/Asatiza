@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quran Asatiza — Play Store phone screenshot (1620x2880)</title>
+<!--
+  Rendered by render.ps1 at 540x960 CSS px with device scale 3 = 1620x2880 PNG.
+  ?n=1..6 picks the slide; the raw phone screenshot is raw/0n.png (any 9:16-ish phone capture).
+-->
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../../assets/fonts/Fraunces-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Jakarta"; src: url("../../assets/fonts/PlusJakartaSans-Medium.ttf"); font-weight: 500; }
+
+  html, body { margin: 0; padding: 0; }
+  .canvas {
+    position: relative; width: 540px; height: 960px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 420px 360px at 50% 8%, rgba(200,150,46,0.20), transparent 70%),
+      linear-gradient(170deg, #0F5E4C 0%, #0B4A3C 60%, #083A2F 100%);
+    color: #fff; font-family: "Jakarta", sans-serif; text-align: center;
+  }
+  .pattern { position: absolute; inset: 0; opacity: 0.08; }
+  .caption { position: relative; padding: 58px 36px 0; }
+  .eyebrow { font-weight: 500; font-size: 14px; letter-spacing: 2.4px; text-transform: uppercase;
+    color: #E2B95A; margin-bottom: 12px; }
+  h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 38px; line-height: 1.12;
+    letter-spacing: -0.3px; margin: 0 0 12px; }
+  .sub { font-weight: 500; font-size: 16.5px; line-height: 1.45; color: rgba(255,255,255,0.84); margin: 0; }
+  .phone { position: absolute; left: 50%; transform: translateX(-50%); top: 268px;
+    width: 340px; height: 736px; border-radius: 46px; background: #0A0F0D;
+    padding: 11px; box-sizing: border-box;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.45), 0 0 0 1.5px rgba(255,255,255,0.14), inset 0 0 0 2px #1d2622; }
+  .screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #fff; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="pattern" width="540" height="960" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="star" width="56" height="56" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#E2B95A" stroke-width="1">
+          <rect x="18" y="18" width="20" height="20"/>
+          <rect x="18" y="18" width="20" height="20" transform="rotate(45 28 28)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="540" height="960" fill="url(#star)"/>
+  </svg>
+  <div class="caption">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+  </div>
+  <div class="phone"><div class="screen"><img id="shot" alt=""></div></div>
+</div>
+<script>
+  // Captions describe only what the app really does.
+  const slides = {
+    1: ["Discover", "Find your<br>Quran teacher", "Browse teachers by subject: Tajweed,<br>Hifz, Nazra, Tafsir and more."],
+    2: ["Teacher profiles", "Choose with<br>confidence", "Experience, languages, availability<br>and fees, all in one place."],
+    3: ["Chat", "Talk directly<br>with your teacher", "Connect first, then chat privately<br>to arrange your classes."],
+    4: ["Community", "Share and learn<br>together", "Reminders, Tajweed tips and class news<br>from teachers and students."],
+    5: ["Notifications", "Never miss<br>a message", "Connection requests, replies and comments,<br>right when they happen."],
+    6: ["Safe and respectful", "Your community,<br>your control", "Report or block anyone. Clear content<br>rules for every member."],
+  };
+  const n = Number(new URLSearchParams(location.search).get("n") || 1);
+  const [eyebrow, title, sub] = slides[n] || slides[1];
+  document.getElementById("eyebrow").textContent = eyebrow;
+  document.getElementById("title").innerHTML = title;
+  document.getElementById("sub").innerHTML = sub;
+  document.getElementById("shot").src = "raw/0" + n + ".png";
+</script>
+</body>
+</html>

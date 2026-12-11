@@ -4,17 +4,17 @@ Manually maintained operational record for approvals, handoffs, manual-test evid
 
 ## Current Snapshot
 
-- Last updated: 2026-12-09
-- Active phase: `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEACHER_REVIEWS` (`ACTIVE` / `MANUAL_TEST`)
+- Last updated: 2026-12-11
+- Active phase: None
 - Next approved phase: None
 - Planned phases: None
-- Closed phases: `PHASE_001_FOUNDATION_ADD_PROJECT_FOUNDATION` (`COMPLETED` 2026-11-19), `PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA` (`COMPLETED` 2026-11-23), `PHASE_003_UI_ADD_FULL_APP_DESIGN_MOCK_DATA_PART_TWO` (`COMPLETED` 2026-11-23), `PHASE_004_BACKEND_ADD_SUPABASE_AUTH_PROFILES` (`COMPLETED` 2026-11-24), `PHASE_005_BACKEND_ADD_STORAGE_PHOTOS_CERTIFICATES` (`COMPLETED` 2026-11-24), `PHASE_006_BACKEND_ADD_SUPABASE_DISCOVER_TEACHERS_STUDENTS` (`COMPLETED` 2026-11-26), `PHASE_007_SAFETY_ADD_SUPABASE_BLOCKS` (`COMPLETED` 2026-11-26), `PHASE_008_CONNECTIONS_ADD_SUPABASE_CONNECTIONS` (`COMPLETED` 2026-11-26), `PHASE_009_CHAT_ADD_SUPABASE_REALTIME_CHAT_WITH_PHOTOS` (`COMPLETED` 2026-11-27), `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` (`COMPLETED` 2026-12-02), `PHASE_011_NOTIFICATIONS_ADD_SUPABASE_IN_APP_NOTIFICATIONS` (`COMPLETED` 2026-12-02), `PHASE_012_NOTIFICATIONS_ADD_FIREBASE_PUSH_AND_LOCAL_NOTIFICATIONS` (`COMPLETED` 2026-12-03)
+- Closed phases: `PHASE_001_FOUNDATION_ADD_PROJECT_FOUNDATION` (`COMPLETED` 2026-11-19), `PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA` (`COMPLETED` 2026-11-23), `PHASE_003_UI_ADD_FULL_APP_DESIGN_MOCK_DATA_PART_TWO` (`COMPLETED` 2026-11-23), `PHASE_004_BACKEND_ADD_SUPABASE_AUTH_PROFILES` (`COMPLETED` 2026-11-24), `PHASE_005_BACKEND_ADD_STORAGE_PHOTOS_CERTIFICATES` (`COMPLETED` 2026-11-24), `PHASE_006_BACKEND_ADD_SUPABASE_DISCOVER_TEACHERS_STUDENTS` (`COMPLETED` 2026-11-26), `PHASE_007_SAFETY_ADD_SUPABASE_BLOCKS` (`COMPLETED` 2026-11-26), `PHASE_008_CONNECTIONS_ADD_SUPABASE_CONNECTIONS` (`COMPLETED` 2026-11-26), `PHASE_009_CHAT_ADD_SUPABASE_REALTIME_CHAT_WITH_PHOTOS` (`COMPLETED` 2026-11-27), `PHASE_010_FEED_ADD_SUPABASE_FEED_POSTS_LIKES_COMMENTS_REPORTS` (`COMPLETED` 2026-12-02), `PHASE_011_NOTIFICATIONS_ADD_SUPABASE_IN_APP_NOTIFICATIONS` (`COMPLETED` 2026-12-02), `PHASE_012_NOTIFICATIONS_ADD_FIREBASE_PUSH_AND_LOCAL_NOTIFICATIONS` (`COMPLETED` 2026-12-03), `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEACHER_REVIEWS` (`COMPLETED` 2026-12-11)
 - Blocked phases: None
 - Temporary pauses: None
 
 ## Recommended Next Operation
 
-Developer manual testing of `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEACHER_REVIEWS`: first apply `20261209120000_connection_request_roles.sql`, `20261209120100_chat_block_history_user_reports.sql`, `20261209120200_teacher_reviews.sql` (in order), run `supabase/tests/phase013_checks.sql`, redeploy `send-push`; then test on the device and report results ("Close phase" when it passes).
+No active phase. Create the next phase when the developer asks. Open candidates (not phases): person report from the public profile, blocked chats reachable from the Chats list (PHASE_013 known limitations); Play Store readiness items from the 2026-12-11 review (release signing, 18+ wording in `consentSuffix` / `termsJoinBody`, in-app privacy text, account file deletion beyond 100 files per bucket).
 
 ## Log
 
@@ -132,3 +132,4 @@ Developer manual testing of `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEA
 | 2026-12-09 | `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEACHER_REVIEWS` | Approve Phase | Explicit developer approval ("Approve phase"). Readiness 21/21. Status `APPROVED`, step `APPROVAL`, approval `APPROVED`, outcome `NONE`. Covers parts A/B/C, 3 migrations + checks, listed new files/classes, model / contract / shared-widget changes, `send-push` change, decisions 1–11. Not executed. |
 | 2026-12-09 | `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEACHER_REVIEWS` | Execute Phase (start) | Developer: "Execute phase". Readiness OK; no other active phase. Git baseline: branch `PHASE_005_BACKEND_INTEGRATION` at `16e0b0a`; pre-existing uncommitted changes: app rename ("Quran Asatiza": AndroidManifest, Info.plist, `app_en.arb` + generated l10n) and PHASE_013 docs. `app_en.arb` is shared with this phase (new strings only). Status `ACTIVE`, step `EXECUTION`. |
 | 2026-12-09 | `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEACHER_REVIEWS` | Execute Phase (implemented) | Parts A, B, C implemented as approved (approved `ReviewEligibility` model not needed: bool eligibility). `flutter analyze` clean; full `flutter test` 198 pass. Migrations and `send-push` not applied (developer). Out-of-scope findings recorded (profile report-person; Chats list drops blocked pairs). Status `ACTIVE`, step `MANUAL_TEST`. Nothing committed. |
+| 2026-12-11 | `PHASE_013_COMMUNITY_ADD_CHAT_MENU_REQUEST_ROLES_TEACHER_REVIEWS` | Close Phase | Developer: "Tested and working fine" (platforms/devices not given). Implementation committed by the developer as `61a4de3`; no implementation change afterward, so Execute evidence reused (`flutter analyze` clean, `flutter test` 198 pass); nothing rerun. Remote migrations / `send-push` redeploy implied by the passed test (UNVERIFIED from repo). Known limitations and rollback recorded in the phase file. Status `CLOSED`, step `CLOSURE`, outcome `COMPLETED`. No commit (not requested). |
