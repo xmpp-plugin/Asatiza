@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:asatiza/core/errors/failures.dart';
 import 'package:asatiza/core/session/session_cubit.dart';
 import '../fakes/data/mock_profiles.dart';
@@ -487,6 +489,149 @@ void main() {
       await cubit.close();
     },
   );
+
+  test('CreatePostCubit: photo only (no text) can be posted', () async {
+    final cubit = CreatePostCubit(
+      feed,
+      authorId: MockIds.ayesha,
+      media: MockMediaRepository(),
+      picker: FakeImagePicker(),
+      compressor: const FakeImageCompressor(),
+    )..tagSelected(PostTag.hifz);
+    expect(cubit.state.canPost, isFalse);
+    expect(cubit.state.isEmpty, isTrue);
+    await cubit.photoPicked(ImageSourceKind.gallery);
+    expect(cubit.state.canPost, isTrue);
+    await cubit.submit();
+    expect(cubit.state.status, CreatePostStatus.posted);
+    final mine = await feed
+        .watchPostsBy(authorId: MockIds.ayesha, viewerId: MockIds.ayesha)
+        .first;
+    expect(mine.first.body, isEmpty);
+    expect(mine.first.imagePath, isNotNull);
+    await cubit.close();
+  });
+
+  test('CreatePostCubit: custom tag is normalized and checked', () async {
+    final cubit = CreatePostCubit(
+      feed,
+      authorId: MockIds.ayesha,
+      media: MockMediaRepository(),
+      picker: FakeImagePicker(),
+      compressor: const FakeImageCompressor(),
+    )..bodyChanged('Weekly class notes');
+    cubit.customTagChanged('x');
+    expect(cubit.state.tag, PostTag.custom);
+    expect(cubit.state.customTagInvalid, isTrue);
+    expect(cubit.state.canPost, isFalse);
+    cubit.customTagChanged('  Hifz   circle ');
+    expect(cubit.state.canPost, isTrue);
+    await cubit.submit();
+    final mine = await feed
+        .watchPostsBy(authorId: MockIds.ayesha, viewerId: MockIds.ayesha)
+        .first;
+    expect(mine.first.tag, PostTag.custom);
+    expect(mine.first.customTag, 'Hifz circle');
+    await cubit.close();
+  });
+
+  test('CreatePostCubit edit: loads, saves, removes the replaced photo only '
+      'after saving', () async {
+    final media = MockMediaRepository();
+    final post = await feed.createPost(
+      authorId: MockIds.ayesha,
+      body: 'Typo in this post',
+      tag: PostTag.reminder,
+      imagePath: await media.uploadPostImage(
+        MockIds.ayesha,
+        Uint8List.fromList(<int>[1, 2, 3]),
+      ),
+    );
+    final cubit = CreatePostCubit(
+      feed,
+      authorId: MockIds.ayesha,
+      media: media,
+      picker: FakeImagePicker(),
+      compressor: const FakeImageCompressor(),
+      editPostId: post.id,
+    );
+    expect(cubit.state.status, CreatePostStatus.loading);
+    await settle();
+    expect(cubit.state.isEdit, isTrue);
+    expect(cubit.state.body, 'Typo in this post');
+    expect(cubit.state.photoPath, post.imagePath);
+    cubit
+      ..bodyChanged('Fixed post')
+      ..tagSelected(PostTag.dua);
+    await cubit.photoPicked(ImageSourceKind.gallery);
+    final replacement = cubit.state.photoPath;
+    expect(media.deleted, isEmpty);
+    await cubit.submit();
+    expect(cubit.state.status, CreatePostStatus.posted);
+    await settle();
+    // `deleted` holds "<bucket>/<path>".
+    expect(
+      media.deleted.where((d) => d.endsWith('/${post.imagePath}')),
+      hasLength(1),
+    );
+    expect(media.deleted.where((d) => d.endsWith('/$replacement')), isEmpty);
+    final saved = await feed
+        .watchPost(postId: post.id, viewerId: MockIds.ayesha)
+        .first;
+    expect(saved.body, 'Fixed post');
+    expect(saved.tag, PostTag.dua);
+    expect(saved.imagePath, replacement);
+    expect(saved.editedAt, isNotNull);
+    expect(saved.createdAt, post.createdAt);
+    await cubit.close();
+  });
+
+  test('CreatePostCubit edit: closing without saving keeps the saved photo and '
+      'removes the new one', () async {
+    final media = MockMediaRepository();
+    final post = await feed.createPost(
+      authorId: MockIds.ayesha,
+      body: '',
+      tag: PostTag.hifz,
+      imagePath: await media.uploadPostImage(
+        MockIds.ayesha,
+        Uint8List.fromList(<int>[1]),
+      ),
+    );
+    final cubit = CreatePostCubit(
+      feed,
+      authorId: MockIds.ayesha,
+      media: media,
+      picker: FakeImagePicker(),
+      compressor: const FakeImageCompressor(),
+      editPostId: post.id,
+    );
+    await settle();
+    cubit.photoRemoved();
+    // Photo-only post without its photo and without text cannot be saved.
+    expect(cubit.state.canPost, isFalse);
+    expect(media.deleted, isEmpty);
+    await cubit.photoPicked(ImageSourceKind.gallery);
+    final unsaved = cubit.state.photoPath;
+    await cubit.close();
+    await settle();
+    expect(media.deleted.single, endsWith('/$unsaved'));
+  });
+
+  test('CreatePostCubit edit: someone else\'s post cannot be loaded', () async {
+    final cubit = CreatePostCubit(
+      feed,
+      authorId: MockIds.ayesha,
+      media: MockMediaRepository(),
+      picker: FakeImagePicker(),
+      compressor: const FakeImageCompressor(),
+      editPostId: 'post-001',
+    );
+    await settle();
+    expect(cubit.state.status, CreatePostStatus.loadFailed);
+    expect(cubit.state.canPost, isFalse);
+    await cubit.close();
+  });
 
   test('ReportCubit: reason required; also-block blocks the author', () async {
     final cubit = ReportCubit(

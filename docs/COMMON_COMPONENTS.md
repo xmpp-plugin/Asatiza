@@ -2,6 +2,8 @@
 
 ## Verified
 
+VERIFIED 2026-12-16 (`PHASE_015`): `PostOptionsSheet.show(isOwn, onEdit, onDelete, onViewProfile, onReport)` — the one post ⋯ menu (own: Edit post / Delete post in red; others: View profile / Report post; Cancel), built from `AppBottomSheet` + `SettingsTile`, used on Home, Post detail, Search results and My posts. `PostCard`: photo also opens the post (`onOpen`), `onAuthorTap` (photo / name), no text gap for a photo-only post, "· Edited" after the time. `TagChip(customTag:)` shows a custom tag in the brand tint.
+
 VERIFIED 2026-11-27 (`PHASE_010`): `PostCard` shows the post photo from `Post.imageUrl` (network, placeholder on error; asset fallback for sample data) and an "Under review" line on the author's own hidden post. `CommentTile` has optional Delete (own comment) and Report actions. `ReportSheet.show(commentId:)` reports a comment.
 
 VERIFIED 2026-11-26 (`PHASE_006`): `ProfileStrengthCard` removed (no percentage); `StepProgressHeader` has no Skip; `pickProfileOption` (country / time zone sheet) is shared by teacher and student setup (top-level function in `teacher_setup_screen.dart`). Theme tokens `AppRadius.strengthCard` and the strength-card text style are now unused (kept; removal needs approval).

@@ -12,7 +12,9 @@ import '../feed_repository.dart';
 import 'supabase_failure_mapper.dart';
 
 /// [FeedRepository] on `posts`, `post_likes`, `post_comments`,
-/// `comment_likes` (`supabase/migrations/20261202120000_feed.sql`).
+/// `comment_likes` (`supabase/migrations/20261202120000_feed.sql`; edit,
+/// custom tags and photo-only posts:
+/// `20261216120000_post_edit_custom_tags_photo_only.sql`).
 ///
 /// Reads go through RLS (hidden posts only for their author, blocked authors
 /// never); writes and the feed / profile / search lists are database
@@ -57,6 +59,9 @@ class SupabaseFeedRepository implements FeedRepository {
     'post_tag_missing' => const ValidationFailure(
       ValidationReason.postTagMissing,
     ),
+    'custom_tag_invalid' => const ValidationFailure(
+      ValidationReason.customTagInvalid,
+    ),
     'daily_post_limit' => const ValidationFailure(
       ValidationReason.dailyPostLimit,
     ),
@@ -86,16 +91,23 @@ class SupabaseFeedRepository implements FeedRepository {
       _client.storage.from(MediaBucket.postImages.id).getPublicUrl(path);
 
   /// Maps a `posts` row (or a `list_feed` / `list_posts_by` /
-  /// `search_posts` row, which also has `liked_by_me`).
+  /// `search_posts` row, which also has `liked_by_me`). Rows from a database
+  /// before PHASE_015 have no `custom_tag` / `edited_at` (null).
   @visibleForTesting
   Post postFromRow(Map<String, dynamic> row, {bool? likedByMe}) {
     final path = row['image_path'] as String?;
+    final edited = row['edited_at'] as String?;
+    final tag = _tagFromDb(row['tag']);
+    final customTag = row['custom_tag'] as String?;
     return Post(
       id: row['id'] as String,
       authorId: row['author_id'] as String,
       body: row['body'] as String,
-      tag: _tagFromDb(row['tag']),
+      // A custom tag without its text (never stored) shows as Reminder.
+      tag: tag == PostTag.custom && customTag == null ? PostTag.reminder : tag,
+      customTag: tag == PostTag.custom ? customTag : null,
       createdAt: DateTime.parse(row['created_at'] as String),
+      editedAt: edited == null ? null : DateTime.parse(edited),
       arabicVerse: row['arabic_verse'] as String?,
       imagePath: path,
       imageUrl: path == null ? null : _publicUrl(path),
@@ -390,6 +402,7 @@ class SupabaseFeedRepository implements FeedRepository {
     required String body,
     required PostTag? tag,
     String? imagePath,
+    String? customTag,
   }) async {
     _checkMe(authorId);
     final row = await _write(
@@ -398,6 +411,7 @@ class SupabaseFeedRepository implements FeedRepository {
         params: <String, dynamic>{
           'p_body': body,
           'p_tag': tag == null ? null : tagToDb(tag),
+          'p_custom_tag': _customTagParam(tag, customTag),
           'p_image_path': imagePath,
           'p_arabic_verse': null,
         },
@@ -405,4 +419,33 @@ class SupabaseFeedRepository implements FeedRepository {
     );
     return postFromRow(row);
   }
+
+  @override
+  Future<Post> updatePost({
+    required String postId,
+    required String userId,
+    required String body,
+    required PostTag? tag,
+    String? imagePath,
+    String? customTag,
+  }) async {
+    _checkMe(userId);
+    final row = await _write(
+      () => _client.rpc<Map<String, dynamic>>(
+        'update_post',
+        params: <String, dynamic>{
+          'p_post': postId,
+          'p_body': body,
+          'p_tag': tag == null ? null : tagToDb(tag),
+          'p_custom_tag': _customTagParam(tag, customTag),
+          'p_image': imagePath,
+        },
+      ),
+    );
+    return postFromRow(row);
+  }
+
+  /// The custom tag text sent for [tag]: only for `PostTag.custom`.
+  static String? _customTagParam(PostTag? tag, String? customTag) =>
+      tag == PostTag.custom ? customTag : null;
 }

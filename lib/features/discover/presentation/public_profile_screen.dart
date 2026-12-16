@@ -209,8 +209,18 @@ class _PublicProfileView extends StatelessWidget {
                           children: <Widget>[
                             ..._header(p, l10n),
                             const SizedBox(height: AppSpacing.space4),
-                            _actions(context, state, p, l10n, colors),
-                            const SizedBox(height: AppSpacing.space4),
+                            // PHASE_015 (developer): no Connect, Message or
+                            // hint when this viewer may never ask this person
+                            // (requests only go to teachers) and no
+                            // connection exists.
+                            if (state.connection != null ||
+                                ConnectRoleRules.canRequest(
+                                  from: viewerRole,
+                                  to: p.role,
+                                )) ...<Widget>[
+                              _actions(context, state, p, l10n, colors),
+                              const SizedBox(height: AppSpacing.space4),
+                            ],
                             ...p.isTeacher
                                 ? _teacherBody(state, p, l10n, colors)
                                 : _studentBody(p, l10n),
@@ -271,24 +281,7 @@ class _PublicProfileView extends StatelessWidget {
         ),
       ),
     );
-    // Requests only go to teachers (PHASE_013).
-    void notAllowed() => ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          viewerRole == UserRole.teacher
-              ? l10n.connectNotAllowedTeacherMessage
-              : l10n.connectNotAllowedStudentMessage,
-        ),
-      ),
-    );
     final (String label, String icon, VoidCallback? onTap) = switch (c) {
-      null when !ConnectRoleRules.canRequest(from: viewerRole, to: p.role) => (
-        viewerRole == UserRole.teacher
-            ? l10n.connectNotAllowedTeacherLabel
-            : l10n.connectNotAllowedStudentLabel,
-        AppIcon.userPlus,
-        notAllowed,
-      ),
       // Only reachable from the feed: lists show active people only.
       null when !p.isActive => (
         l10n.notAcceptingRequestsLabel,

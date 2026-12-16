@@ -26,6 +26,11 @@ abstract final class AppRoutes {
   static const String postPattern = '/post/:id';
   static String post(String id) => '/post/$id';
 
+  /// Edit own post (PHASE_015): `/post/<id>/edit`, the Create post screen in
+  /// edit mode.
+  static const String editPostPattern = '/post/:id/edit';
+  static String editPost(String id) => '/post/$id/edit';
+
   /// Home search results (inside the Home tab, keeps the bottom bar).
   static const String search = '/home/search';
 

@@ -153,6 +153,14 @@ GoRouter createAppRouter(SessionCubit session) {
             PostDetailScreen(postId: state.pathParameters['id']!),
       ),
       GoRoute(
+        path: AppRoutes.editPostPattern,
+        pageBuilder: (context, state) => MaterialPage<void>(
+          key: state.pageKey,
+          fullscreenDialog: true,
+          child: CreatePostScreen(editPostId: state.pathParameters['id']),
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.profilePattern,
         builder: (_, state) =>
             PublicProfileScreen(profileId: state.pathParameters['id']!),

@@ -99,6 +99,22 @@ class SearchCubit extends Cubit<SearchState> {
     }
   }
 
+  /// Searches again with the current query (after an own post was edited,
+  /// PHASE_015).
+  Future<void> refresh() => _rebuild();
+
+  /// Deletes the viewer's own post and searches again (PHASE_015). Returns
+  /// false when it failed.
+  Future<bool> deletePost(String postId) async {
+    try {
+      await _feed.deletePost(postId: postId, userId: viewerId);
+    } on Failure {
+      return false;
+    }
+    await _rebuild();
+    return true;
+  }
+
   Future<void> toggleLike(String postId) async {
     try {
       await _feed.toggleLike(postId: postId, userId: viewerId);

@@ -54,6 +54,56 @@ void main() {
     expect(post.likedByMe, isTrue);
   });
 
+  test('new preset tags map to the PHASE_015 database keys', () {
+    expect(
+      SupabaseFeedRepository.tagToDb(PostTag.nooraniQaida),
+      'noorani_qaida',
+    );
+    expect(
+      SupabaseFeedRepository.tagToDb(PostTag.studyResource),
+      'study_resource',
+    );
+    expect(SupabaseFeedRepository.tagToDb(PostTag.custom), 'custom');
+    expect(
+      SupabaseFeedRepository.mapError('custom_tag_invalid'),
+      const ValidationFailure(ValidationReason.customTagInvalid),
+    );
+  });
+
+  test('custom tag, edited time and photo-only rows map (PHASE_015)', () {
+    Map<String, dynamic> row(Map<String, dynamic> extra) => <String, dynamic>{
+      'id': 'p-2',
+      'author_id': 'a',
+      'body': '',
+      'tag': 'custom',
+      'image_path': 'a/post_2.jpg',
+      'is_hidden': false,
+      'created_at': '2026-12-16T10:00:00Z',
+      ...extra,
+    };
+    final post = repo.postFromRow(
+      row(<String, dynamic>{
+        'custom_tag': 'Hifz circle',
+        'edited_at': '2026-12-16T11:00:00Z',
+      }),
+    );
+    expect(post.tag, PostTag.custom);
+    expect(post.customTag, 'Hifz circle');
+    expect(post.editedAt, DateTime.parse('2026-12-16T11:00:00Z'));
+    expect(post.body, isEmpty);
+    // Never stored, but a custom tag without text falls back to Reminder.
+    final noText = repo.postFromRow(row(<String, dynamic>{}));
+    expect(noText.tag, PostTag.reminder);
+    expect(noText.customTag, isNull);
+    expect(noText.editedAt, isNull);
+    // A preset row ignores a stray custom_tag value.
+    final preset = repo.postFromRow(
+      row(<String, dynamic>{'tag': 'dua', 'custom_tag': 'x'}),
+    );
+    expect(preset.tag, PostTag.dua);
+    expect(preset.customTag, isNull);
+  });
+
   test('a comment row maps to a Comment', () {
     final c = SupabaseFeedRepository.commentFromRow(<String, dynamic>{
       'id': 'c-1',

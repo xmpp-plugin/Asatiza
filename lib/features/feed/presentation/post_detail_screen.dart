@@ -14,6 +14,7 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/back_header.dart';
 import '../../../core/widgets/post_card.dart';
 import '../../../core/widgets/post_card_skeleton.dart';
+import '../../../core/widgets/post_options_sheet.dart';
 import '../../../core/widgets/section_label.dart';
 import '../../../data/models/comment.dart';
 import '../../../data/models/profile.dart';
@@ -91,6 +92,23 @@ class _PostDetailViewState extends State<_PostDetailView> {
       _leave();
     }
   }
+
+  /// Own post → My profile; someone else's → their profile.
+  void _openAuthor(PostDetailState state) => context.push(
+    state.post!.authorId == widget.user.id
+        ? AppRoutes.myProfile
+        : AppRoutes.profile(state.post!.authorId),
+  );
+
+  /// The ⋯ menu (PHASE_015), from the header and from the card.
+  Future<void> _options(PostDetailState state) => PostOptionsSheet.show(
+    context,
+    isOwn: state.post!.authorId == widget.user.id,
+    onEdit: () => context.push(AppRoutes.editPost(state.post!.id)),
+    onDelete: _deletePost,
+    onViewProfile: () => _openAuthor(state),
+    onReport: () => _report(state),
+  );
 
   Future<void> _deletePost() async {
     final l10n = AppLocalizations.of(context);
@@ -211,7 +229,7 @@ class _PostDetailViewState extends State<_PostDetailView> {
                   trailing: <Widget>[
                     if (post != null && author != null)
                       IconButton(
-                        onPressed: isOwn ? _deletePost : () => _report(state),
+                        onPressed: () => _options(state),
                         tooltip: l10n.postOptionsAction,
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints.tightFor(
@@ -260,9 +278,8 @@ class _PostDetailViewState extends State<_PostDetailView> {
                               onLike: cubit.toggleLike,
                               onComment: _focus.requestFocus,
                               onReport: isOwn ? null : () => _report(state),
-                              onMore: isOwn
-                                  ? _deletePost
-                                  : () => _report(state),
+                              onMore: () => _options(state),
+                              onAuthorTap: () => _openAuthor(state),
                             ),
                             const SizedBox(height: AppSpacing.gap14),
                             SectionLabel(

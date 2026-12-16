@@ -69,12 +69,32 @@ abstract interface class FeedRepository {
   });
 
   /// Publishes a post ([imagePath] from `MediaRepository.uploadPostImage`)
-  /// and returns it. Throws `ValidationFailure` with `postEmpty`,
-  /// `postTooLong`, `postTagMissing` or `dailyPostLimit` (10 in 24 hours).
+  /// and returns it. A post needs a tag and text or a photo (or both);
+  /// [customTag] is the text of a `PostTag.custom` tag (ignored otherwise).
+  /// Throws `ValidationFailure` with `postEmpty` (no text and no photo),
+  /// `postTooLong`, `postTagMissing`, `customTagInvalid` or
+  /// `dailyPostLimit` (10 in 24 hours).
   Future<Post> createPost({
     required String authorId,
     required String body,
     required PostTag? tag,
     String? imagePath,
+    String? customTag,
+  });
+
+  /// Replaces [userId]'s own post's text, tag and photo ([imagePath] null =
+  /// no photo; the caller removes a replaced photo file) and returns it with
+  /// `editedAt` set. Same input rules as [createPost]; never counts toward
+  /// the daily limit and never changes likes, comments, `createdAt` or
+  /// `isUnderReview` (PHASE_015). Throws `ValidationFailure` with
+  /// `postEmpty`, `postTooLong`, `postTagMissing` or `customTagInvalid`, or
+  /// `NotFoundFailure` when the post is gone or not [userId]'s.
+  Future<Post> updatePost({
+    required String postId,
+    required String userId,
+    required String body,
+    required PostTag? tag,
+    String? imagePath,
+    String? customTag,
   });
 }

@@ -16,8 +16,10 @@ import 'app_icon.dart';
 import 'tag_chip.dart';
 import 'verified_badge.dart';
 
-/// Feed post card: author row, text (4 lines in the feed), optional Arabic
-/// verse and photo, tag + counts, and Like / Comment / Report actions.
+/// Feed post card: author row, text (4 lines in the feed; none for a
+/// photo-only post), optional Arabic verse and photo, tag + counts, and
+/// Like / Comment / Report actions. "· Edited" follows the time of an edited
+/// post (PHASE_015).
 class PostCard extends StatelessWidget {
   const PostCard({
     required this.post,
@@ -28,6 +30,7 @@ class PostCard extends StatelessWidget {
     this.onReport,
     this.onOpen,
     this.onMore,
+    this.onAuthorTap,
     this.clampText = true,
   });
 
@@ -39,9 +42,12 @@ class PostCard extends StatelessWidget {
   /// Null hides "Report" (the viewer's own posts).
   final VoidCallback? onReport;
 
-  /// Opens post detail when the text is tapped (feed only).
+  /// Opens post detail when the text or the photo is tapped (lists only).
   final VoidCallback? onOpen;
   final VoidCallback? onMore;
+
+  /// Opens the author's profile when their photo or name is tapped.
+  final VoidCallback? onAuthorTap;
 
   /// Feed shows 4 lines; post detail shows everything.
   final bool clampText;
@@ -59,23 +65,30 @@ class PostCard extends StatelessWidget {
               ? l10n.roleTeacher
               : l10n.postMetaTeacher(subject.label(l10n)))
         : l10n.roleStudent;
-    final meta = '$role · ${_time.format(post.createdAt, l10n)}';
+    final time = _time.format(post.createdAt, l10n);
+    final meta = post.editedAt == null
+        ? '$role · $time'
+        : '$role · $time · ${l10n.postEditedLabel}';
 
     Widget content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(
-            top: AppSpacing.space3,
-            bottom: AppSpacing.space2,
-          ),
-          child: Text(
-            post.body,
-            maxLines: clampText ? 4 : null,
-            overflow: clampText ? TextOverflow.ellipsis : null,
-            style: AppTextStyles.bodyMd.copyWith(color: colors.ink),
-          ),
-        ),
+        if (post.body.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(
+              top: AppSpacing.space3,
+              bottom: AppSpacing.space2,
+            ),
+            child: Text(
+              post.body,
+              maxLines: clampText ? 4 : null,
+              overflow: clampText ? TextOverflow.ellipsis : null,
+              style: AppTextStyles.bodyMd.copyWith(color: colors.ink),
+            ),
+          )
+        else
+          // Photo-only post: the photo follows the author row.
+          const SizedBox(height: AppSpacing.space3),
         if (post.arabicVerse != null)
           Padding(
             padding: const EdgeInsets.only(
@@ -92,8 +105,85 @@ class PostCard extends StatelessWidget {
           ),
       ],
     );
+    final hasPhoto = post.imageUrl != null || post.imagePath != null;
+    Widget? photo;
+    if (hasPhoto) {
+      photo = Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.space3),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          child: Container(
+            height: 150,
+            color: colors.brand100,
+            child: post.imageUrl != null
+                ? Image.network(
+                    post.imageUrl!,
+                    fit: BoxFit.cover,
+                    semanticLabel: l10n.postPhotoLabel,
+                    errorBuilder: (_, _, _) => Center(
+                      child: AppIcon(AppIcon.image, color: colors.inkMuted),
+                    ),
+                  )
+                // Sample data in tests.
+                : SvgPicture.asset(
+                    post.imagePath!,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.bottomCenter,
+                    semanticsLabel: l10n.postPhotoLabel,
+                  ),
+          ),
+        ),
+      );
+    }
     if (onOpen != null) {
       content = InkWell(onTap: onOpen, child: content);
+      if (photo != null) {
+        photo = InkWell(onTap: onOpen, child: photo);
+      }
+    }
+
+    Widget authorRow = Row(
+      children: <Widget>[
+        AppAvatar(profile: author),
+        const SizedBox(width: AppSpacing.space3),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Flexible(
+                    child: Text(
+                      author.fullName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.nameMd.copyWith(color: colors.ink),
+                    ),
+                  ),
+                  if (author.isVerified) ...<Widget>[
+                    const SizedBox(width: AppSpacing.gap6),
+                    const VerifiedBadge(),
+                  ],
+                ],
+              ),
+              Text(
+                meta,
+                style: AppTextStyles.caption.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: colors.inkMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    if (onAuthorTap != null) {
+      authorRow = InkWell(
+        onTap: onAuthorTap,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        child: authorRow,
+      );
     }
 
     return Container(
@@ -109,40 +199,7 @@ class PostCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              AppAvatar(profile: author),
-              const SizedBox(width: AppSpacing.space3),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Flexible(
-                          child: Text(
-                            author.fullName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.nameMd.copyWith(
-                              color: colors.ink,
-                            ),
-                          ),
-                        ),
-                        if (author.isVerified) ...<Widget>[
-                          const SizedBox(width: AppSpacing.gap6),
-                          const VerifiedBadge(),
-                        ],
-                      ],
-                    ),
-                    Text(
-                      meta,
-                      style: AppTextStyles.caption.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: colors.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              Expanded(child: authorRow),
               if (onMore != null)
                 IconButton(
                   onPressed: onMore,
@@ -165,41 +222,12 @@ class PostCard extends StatelessWidget {
               ),
             ),
           content,
-          if (post.imageUrl != null || post.imagePath != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.space3),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.md),
-                child: Container(
-                  height: 150,
-                  color: colors.brand100,
-                  child: post.imageUrl != null
-                      ? Image.network(
-                          post.imageUrl!,
-                          fit: BoxFit.cover,
-                          semanticLabel: l10n.postPhotoLabel,
-                          errorBuilder: (_, _, _) => Center(
-                            child: AppIcon(
-                              AppIcon.image,
-                              color: colors.inkMuted,
-                            ),
-                          ),
-                        )
-                      // Sample data in tests.
-                      : SvgPicture.asset(
-                          post.imagePath!,
-                          fit: BoxFit.cover,
-                          alignment: Alignment.bottomCenter,
-                          semanticsLabel: l10n.postPhotoLabel,
-                        ),
-                ),
-              ),
-            ),
+          ?photo,
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.space2),
             child: Row(
               children: <Widget>[
-                TagChip(tag: post.tag),
+                TagChip(tag: post.tag, customTag: post.customTag),
                 const Spacer(),
                 Text(
                   l10n.postCounts(post.likeCount, post.commentCount),

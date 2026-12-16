@@ -567,6 +567,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagAchievement => 'Achievement';
 
   @override
+  String get tagNazra => 'Nazra';
+
+  @override
+  String get tagNooraniQaida => 'Noorani Qaida';
+
+  @override
+  String get tagTafsir => 'Tafsir';
+
+  @override
+  String get tagHadith => 'Hadith';
+
+  @override
+  String get tagArabic => 'Arabic';
+
+  @override
+  String get tagDua => 'Dua';
+
+  @override
+  String get tagTeachingTip => 'Teaching tip';
+
+  @override
+  String get tagStudyResource => 'Study resource';
+
+  @override
+  String get tagCustom => 'Custom';
+
+  @override
   String get reportReasonSpam => 'Spam';
 
   @override
@@ -2017,4 +2044,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifNewReview => 'left you a review';
+
+  @override
+  String get editPostTitle => 'Edit post';
+
+  @override
+  String get editPostAction => 'Edit post';
+
+  @override
+  String get deletePostAction => 'Delete post';
+
+  @override
+  String get reportPostAction => 'Report post';
+
+  @override
+  String get postEditedLabel => 'Edited';
+
+  @override
+  String get customTagAction => '+ Custom';
+
+  @override
+  String get customTagLabel => 'Your tag';
+
+  @override
+  String get customTagHelper => '2–24 letters or numbers';
+
+  @override
+  String get customTagInvalidError =>
+      'Use 2–24 letters or numbers, with single spaces.';
+
+  @override
+  String get postEmptyError => 'Write something or add a photo';
+
+  @override
+  String get dailyPostLimitError =>
+      'You\'ve reached today\'s limit of 10 posts. You can post more tomorrow.';
 }

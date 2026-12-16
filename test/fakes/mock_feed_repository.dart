@@ -129,7 +129,8 @@ class MockFeedRepository implements FeedRepository {
         .where(
           (p) =>
               p.body.toLowerCase().contains(q) ||
-              p.tag.name.toLowerCase().contains(q.replaceAll(' ', '')),
+              p.tag.name.toLowerCase().contains(q.replaceAll(' ', '')) ||
+              (p.customTag ?? '').toLowerCase().contains(q),
         )
         .map((p) => _view(p, viewerId))
         .toList()
@@ -272,6 +273,7 @@ class MockFeedRepository implements FeedRepository {
     required String body,
     required PostTag? tag,
     String? imagePath,
+    String? customTag,
   }) async {
     final today = DateTime.now();
     final postsToday = _posts.values
@@ -287,6 +289,8 @@ class MockFeedRepository implements FeedRepository {
       body: body,
       tag: tag,
       postsToday: postsToday,
+      hasPhoto: imagePath != null,
+      customTag: customTag,
     );
     if (broken != null) {
       throw ValidationFailure(broken);
@@ -297,6 +301,9 @@ class MockFeedRepository implements FeedRepository {
       authorId: authorId,
       body: body.trim(),
       tag: tag!,
+      customTag: tag == PostTag.custom
+          ? PostRules.normalizeCustomTag(customTag!)
+          : null,
       createdAt: today,
       imagePath: imagePath,
     );
@@ -305,5 +312,49 @@ class MockFeedRepository implements FeedRepository {
     _otherLikes[post.id] = 0;
     _changes.add(null);
     return _view(post, authorId);
+  }
+
+  @override
+  Future<Post> updatePost({
+    required String postId,
+    required String userId,
+    required String body,
+    required PostTag? tag,
+    String? imagePath,
+    String? customTag,
+  }) async {
+    final old = _posts[postId];
+    if (old == null || old.authorId != userId) {
+      throw const NotFoundFailure();
+    }
+    final broken = _rules.validate(
+      body: body,
+      tag: tag,
+      postsToday: 0,
+      hasPhoto: imagePath != null,
+      customTag: customTag,
+    );
+    if (broken != null) {
+      throw ValidationFailure(broken);
+    }
+    final post = Post(
+      id: old.id,
+      authorId: old.authorId,
+      body: body.trim(),
+      tag: tag!,
+      customTag: tag == PostTag.custom
+          ? PostRules.normalizeCustomTag(customTag!)
+          : null,
+      createdAt: old.createdAt,
+      editedAt: DateTime.now(),
+      arabicVerse: old.arabicVerse,
+      imagePath: imagePath,
+      isUnderReview: old.isUnderReview,
+      likeCount: old.likeCount,
+      commentCount: old.commentCount,
+    );
+    _posts[post.id] = post;
+    _changes.add(null);
+    return _view(post, userId);
   }
 }

@@ -12,12 +12,15 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_segmented_control.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/post_card.dart';
+import '../../../core/widgets/post_options_sheet.dart';
+import '../../../core/widgets/confirm_sheet.dart';
 import '../../../core/widgets/search_field.dart';
 import '../../../core/widgets/section_label.dart';
 import '../../../data/models/enums/fee_unit.dart';
 import '../../../data/models/enums/gender.dart';
 import '../../../data/models/enums/learner_age_group.dart';
 import '../../../data/models/enums/subject.dart';
+import '../../../data/models/post.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/discover_repository.dart';
 import '../../../data/repositories/feed_repository.dart';
@@ -186,6 +189,53 @@ class _SearchViewState extends State<_SearchView> {
     );
   }
 
+  /// Own post → My profile; someone else's → their profile.
+  void _openAuthor(Post post) => context.push(
+    post.authorId == widget.viewer.id
+        ? AppRoutes.myProfile
+        : AppRoutes.profile(post.authorId),
+  );
+
+  Future<void> _report(Post post, Profile author) => ReportSheet.show(
+    context,
+    post: post,
+    author: author,
+    reporterId: widget.viewer.id,
+  );
+
+  Future<void> _deleteOwn(Post post) async {
+    final l10n = AppLocalizations.of(context);
+    final cubit = context.read<SearchCubit>();
+    final confirmed = await ConfirmSheet.show(
+      context,
+      title: l10n.deletePostTitle,
+      message: l10n.deletePostMessage,
+      confirmLabel: l10n.deleteAction,
+      cancelLabel: l10n.cancelAction,
+      danger: true,
+    );
+    if (confirmed) {
+      await cubit.deletePost(post.id);
+    }
+  }
+
+  /// Opens Edit post, then searches again to show the new content.
+  Future<void> _edit(Post post) async {
+    final cubit = context.read<SearchCubit>();
+    await context.push(AppRoutes.editPost(post.id));
+    await cubit.refresh();
+  }
+
+  /// The ⋯ menu (PHASE_015).
+  Future<void> _options(Post post, Profile author) => PostOptionsSheet.show(
+    context,
+    isOwn: post.authorId == widget.viewer.id,
+    onEdit: () => _edit(post),
+    onDelete: () => _deleteOwn(post),
+    onViewProfile: () => _openAuthor(post),
+    onReport: () => _report(post, author),
+  );
+
   List<Widget> _results(
     BuildContext context,
     SearchState state,
@@ -269,12 +319,11 @@ class _SearchViewState extends State<_SearchView> {
             onLike: () => cubit.toggleLike(post.id),
             onComment: () => context.push(AppRoutes.post(post.id)),
             onOpen: () => context.push(AppRoutes.post(post.id)),
-            onReport: () => ReportSheet.show(
-              context,
-              post: post,
-              author: state.authors[post.authorId]!,
-              reporterId: widget.viewer.id,
-            ),
+            onReport: post.authorId == widget.viewer.id
+                ? null
+                : () => _report(post, state.authors[post.authorId]!),
+            onMore: () => _options(post, state.authors[post.authorId]!),
+            onAuthorTap: () => _openAuthor(post),
           ),
           const SizedBox(height: AppSpacing.space3),
         ],

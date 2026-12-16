@@ -1138,6 +1138,60 @@ abstract class AppLocalizations {
   /// **'Achievement'**
   String get tagAchievement;
 
+  /// No description provided for @tagNazra.
+  ///
+  /// In en, this message translates to:
+  /// **'Nazra'**
+  String get tagNazra;
+
+  /// No description provided for @tagNooraniQaida.
+  ///
+  /// In en, this message translates to:
+  /// **'Noorani Qaida'**
+  String get tagNooraniQaida;
+
+  /// No description provided for @tagTafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get tagTafsir;
+
+  /// No description provided for @tagHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get tagHadith;
+
+  /// No description provided for @tagArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get tagArabic;
+
+  /// No description provided for @tagDua.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua'**
+  String get tagDua;
+
+  /// No description provided for @tagTeachingTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching tip'**
+  String get tagTeachingTip;
+
+  /// No description provided for @tagStudyResource.
+  ///
+  /// In en, this message translates to:
+  /// **'Study resource'**
+  String get tagStudyResource;
+
+  /// No description provided for @tagCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get tagCustom;
+
   /// No description provided for @reportReasonSpam.
   ///
   /// In en, this message translates to:
@@ -3453,6 +3507,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'left you a review'**
   String get notifNewReview;
+
+  /// No description provided for @editPostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit post'**
+  String get editPostTitle;
+
+  /// No description provided for @editPostAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit post'**
+  String get editPostAction;
+
+  /// No description provided for @deletePostAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete post'**
+  String get deletePostAction;
+
+  /// No description provided for @reportPostAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report post'**
+  String get reportPostAction;
+
+  /// No description provided for @postEditedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get postEditedLabel;
+
+  /// No description provided for @customTagAction.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Custom'**
+  String get customTagAction;
+
+  /// No description provided for @customTagLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tag'**
+  String get customTagLabel;
+
+  /// No description provided for @customTagHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'2–24 letters or numbers'**
+  String get customTagHelper;
+
+  /// No description provided for @customTagInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 2–24 letters or numbers, with single spaces.'**
+  String get customTagInvalidError;
+
+  /// No description provided for @postEmptyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something or add a photo'**
+  String get postEmptyError;
+
+  /// No description provided for @dailyPostLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached today\'s limit of 10 posts. You can post more tomorrow.'**
+  String get dailyPostLimitError;
 }
 
 class _AppLocalizationsDelegate

@@ -490,6 +490,31 @@ void main() {
       await app.stop(tester);
     });
 
+    testWidgets(
+      'PHASE_015: no Connect / Message on a profile the viewer may never ask',
+      (tester) async {
+        final app = TestApp();
+        await app.startSignedIn(tester, teacher: true);
+        final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
+        // Qari Ahmed (teacher) and Sana (student): no connection, and
+        // requests only go to teachers.
+        router.push('/profile/${MockIds.sana}');
+        await tester.pumpAndSettle();
+        expect(find.byType(PublicProfileScreen), findsOneWidget);
+        expect(find.text('Sana Iqbal'), findsWidgets);
+        expect(find.text('Students connect first'), findsNothing);
+        expect(find.text('Message'), findsNothing);
+        expect(find.text('Connect first to send a message'), findsNothing);
+
+        // Omar asked Qari Ahmed: Accept and Message still show.
+        router.push('/profile/${MockIds.omar}');
+        await tester.pumpAndSettle();
+        expect(find.text('Accept'), findsOneWidget);
+        expect(find.text('Message'), findsOneWidget);
+        await app.stop(tester);
+      },
+    );
+
     testWidgets('Home search: teachers and posts', (tester) async {
       final app = TestApp();
       await app.startSignedIn(tester);

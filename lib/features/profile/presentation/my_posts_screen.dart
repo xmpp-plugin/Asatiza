@@ -13,6 +13,7 @@ import '../../../core/widgets/confirm_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/post_card.dart';
 import '../../../core/widgets/post_card_skeleton.dart';
+import '../../../core/widgets/post_options_sheet.dart';
 import '../../../data/models/post.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/feed_repository.dart';
@@ -118,7 +119,18 @@ class _MyPostsView extends StatelessWidget {
                         onOpen: () => context.push(AppRoutes.post(post.id)),
                         onLike: () => cubit.toggleLike(post.id),
                         onComment: () => context.push(AppRoutes.post(post.id)),
-                        onMore: () => _delete(context, post),
+                        // Own posts only: Edit / Delete (PHASE_015).
+                        onMore: () => PostOptionsSheet.show(
+                          context,
+                          isOwn: true,
+                          onEdit: () =>
+                              context.push(AppRoutes.editPost(post.id)),
+                          onDelete: () => _delete(context, post),
+                          onViewProfile: () =>
+                              context.push(AppRoutes.myProfile),
+                          onReport: () {},
+                        ),
+                        onAuthorTap: () => context.push(AppRoutes.myProfile),
                       );
                     },
                   );

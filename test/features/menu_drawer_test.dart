@@ -165,7 +165,7 @@ void main() {
       await app.stop(tester);
     });
 
-    testWidgets('My posts opens all own posts; delete asks first', (
+    testWidgets('My posts opens all own posts; menu → delete asks first', (
       tester,
     ) async {
       final app = TestApp();
@@ -184,6 +184,11 @@ void main() {
       );
 
       await tester.tap(find.byTooltip('Post options').first);
+      await tester.pumpAndSettle();
+      // PHASE_015: own post menu, then the confirm sheet.
+      expect(find.text('Edit post'), findsOneWidget);
+      expect(find.text('Report post'), findsNothing);
+      await tester.tap(find.text('Delete post'));
       await tester.pumpAndSettle();
       expect(find.byType(ConfirmSheet), findsOneWidget);
       await tester.tap(find.text('Delete').last);

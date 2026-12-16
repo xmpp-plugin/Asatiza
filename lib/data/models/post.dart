@@ -2,7 +2,8 @@ import 'package:equatable/equatable.dart';
 
 import 'enums/post_tag.dart';
 
-/// A feed post (plan table `posts`), as seen by one viewer.
+/// A feed post (plan table `posts`), as seen by one viewer. [body] may be
+/// empty when the post has a photo (PHASE_015).
 class Post extends Equatable {
   const Post({
     required this.id,
@@ -10,6 +11,8 @@ class Post extends Equatable {
     required this.body,
     required this.tag,
     required this.createdAt,
+    this.customTag,
+    this.editedAt,
     this.arabicVerse,
     this.imagePath,
     this.imageUrl,
@@ -24,6 +27,12 @@ class Post extends Equatable {
   final String body;
   final PostTag tag;
   final DateTime createdAt;
+
+  /// The author's own tag text when [tag] is `PostTag.custom` (PHASE_015).
+  final String? customTag;
+
+  /// When the author last edited the post; null = never (PHASE_015).
+  final DateTime? editedAt;
 
   /// Optional Quranic verse shown centred in Amiri, right-to-left.
   final String? arabicVerse;
@@ -49,6 +58,8 @@ class Post extends Equatable {
       body: body,
       tag: tag,
       createdAt: createdAt,
+      customTag: customTag,
+      editedAt: editedAt,
       arabicVerse: arabicVerse,
       imagePath: imagePath,
       imageUrl: imageUrl,
@@ -66,6 +77,8 @@ class Post extends Equatable {
     body,
     tag,
     createdAt,
+    customTag,
+    editedAt,
     arabicVerse,
     imagePath,
     imageUrl,

@@ -8,11 +8,15 @@ import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 
 /// 24 px post tag label: brand tint, or gold tint for achievements and
-/// class announcements.
+/// class announcements. A `PostTag.custom` tag shows [customTag]
+/// (PHASE_015).
 class TagChip extends StatelessWidget {
-  const TagChip({required this.tag, super.key});
+  const TagChip({required this.tag, super.key, this.customTag});
 
   final PostTag tag;
+
+  /// The post's own tag text, used when [tag] is `PostTag.custom`.
+  final String? customTag;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +33,9 @@ class TagChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.sm),
       ),
       child: Text(
-        tag.label(AppLocalizations.of(context)),
+        tag == PostTag.custom && customTag != null
+            ? customTag!
+            : tag.label(AppLocalizations.of(context)),
         style: AppTextStyles.caption.copyWith(
           fontWeight: FontWeight.w600,
           color: gold ? colors.gold700 : colors.brand700,

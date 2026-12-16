@@ -14,6 +14,7 @@ import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/main_tab_bar.dart';
 import '../../../core/widgets/post_card.dart';
 import '../../../core/widgets/post_card_skeleton.dart';
+import '../../../core/widgets/post_options_sheet.dart';
 import '../../../data/models/post.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/feed_repository.dart';
@@ -80,6 +81,29 @@ class _HomeView extends StatelessWidget {
     }
   }
 
+  /// Own post → My profile; someone else's → their profile.
+  void _openAuthor(BuildContext context, Post post, Profile user) =>
+      context.push(
+        post.authorId == user.id
+            ? AppRoutes.myProfile
+            : AppRoutes.profile(post.authorId),
+      );
+
+  /// The ⋯ menu (PHASE_015).
+  Future<void> _options(
+    BuildContext context,
+    Post post,
+    Profile author,
+    Profile user,
+  ) => PostOptionsSheet.show(
+    context,
+    isOwn: post.authorId == user.id,
+    onEdit: () => context.push(AppRoutes.editPost(post.id)),
+    onDelete: () => _deleteOwn(context, post),
+    onViewProfile: () => _openAuthor(context, post, user),
+    onReport: () => _report(context, post, author, user),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -136,14 +160,13 @@ class _HomeView extends StatelessWidget {
                                     state.authors[post.authorId]!,
                                     user,
                                   ),
-                            onMore: post.authorId == user.id
-                                ? () => _deleteOwn(context, post)
-                                : () => _report(
-                                    context,
-                                    post,
-                                    state.authors[post.authorId]!,
-                                    user,
-                                  ),
+                            onMore: () => _options(
+                              context,
+                              post,
+                              state.authors[post.authorId]!,
+                              user,
+                            ),
+                            onAuthorTap: () => _openAuthor(context, post, user),
                           ),
                     ];
                     if (state.canLoadMore && posts.isNotEmpty) {

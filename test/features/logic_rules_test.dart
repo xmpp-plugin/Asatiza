@@ -59,6 +59,71 @@ void main() {
         ValidationReason.dailyPostLimit,
       );
     });
+    test('text or photo: a photo alone is enough (PHASE_015)', () {
+      expect(
+        rules.validate(
+          body: '',
+          tag: PostTag.hifz,
+          postsToday: 0,
+          hasPhoto: true,
+        ),
+        isNull,
+      );
+      expect(rules.canPublish(body: ' ', tag: PostTag.hifz), isFalse);
+      expect(
+        rules.validate(
+          body: 'a' * 1501,
+          tag: PostTag.hifz,
+          postsToday: 0,
+          hasPhoto: true,
+        ),
+        ValidationReason.postTooLong,
+      );
+    });
+    test('custom tag: 2-24 letters / digits / single spaces, no links', () {
+      for (final ok in <String>[
+        'Hifz circle',
+        'تجوید کلاس',
+        'Qaida 2',
+        'Ab',
+        'Ça va',
+        '  Nazra   group  ',
+      ]) {
+        expect(rules.isValidCustomTag(ok), isTrue, reason: ok);
+      }
+      for (final bad in <String>[
+        'A',
+        'a' * 25,
+        'www.example.com',
+        'http://x',
+        'tag#1',
+        '😀😀',
+        '',
+      ]) {
+        expect(rules.isValidCustomTag(bad), isFalse, reason: bad);
+      }
+      expect(PostRules.normalizeCustomTag('  Nazra   group '), 'Nazra group');
+      expect(
+        rules.validate(
+          body: 'Salam',
+          tag: PostTag.custom,
+          postsToday: 0,
+          customTag: 'x',
+        ),
+        ValidationReason.customTagInvalid,
+      );
+      expect(
+        rules.validate(
+          body: 'Salam',
+          tag: PostTag.custom,
+          postsToday: 0,
+          customTag: 'Hifz circle',
+        ),
+        isNull,
+      );
+      expect(PostTag.presets, hasLength(14));
+      expect(PostTag.presets, isNot(contains(PostTag.custom)));
+    });
     test('1,500 characters with a tag is accepted', () {
       expect(
         rules.validate(body: 'a' * 1500, tag: PostTag.reminder, postsToday: 9),

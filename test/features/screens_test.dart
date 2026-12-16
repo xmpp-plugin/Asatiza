@@ -15,6 +15,8 @@ import 'package:asatiza/features/auth/presentation/new_password_screen.dart';
 import 'package:asatiza/features/auth/presentation/sign_up_screen.dart';
 import 'package:asatiza/features/feed/presentation/home_screen.dart';
 import 'package:asatiza/features/feed/presentation/post_detail_screen.dart';
+import 'package:asatiza/features/post/presentation/create_post_screen.dart';
+import 'package:asatiza/features/discover/presentation/public_profile_screen.dart';
 import 'package:asatiza/features/onboarding/presentation/welcome_screen.dart';
 import 'package:asatiza/features/profile_setup/presentation/student_setup_screen.dart';
 import 'package:asatiza/features/profile_setup/presentation/teacher_setup_screen.dart';
@@ -278,6 +280,109 @@ void main() {
     );
     expect(
       find.text('Which mushaf do you recommend for Hifz?'),
+      findsOneWidget,
+    );
+    await app.stop(tester);
+  });
+
+  testWidgets(
+    'Post card (PHASE_015): photo opens detail, author opens profile, menu '
+    'for someone else\'s post',
+    (tester) async {
+      final app = TestApp();
+      await app.startSignedIn(tester);
+
+      // Photo tap → Post detail.
+      final photo = find.bySemanticsLabel('Post photo').first;
+      await tester.ensureVisible(photo);
+      await tester.pumpAndSettle();
+      await tester.tap(photo);
+      await tester.pumpAndSettle();
+      expect(find.byType(PostDetailScreen), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Author tap → their profile (first card is someone else's).
+      final first = find.byType(PostCard).first;
+      await tester.ensureVisible(first);
+      await tester.pumpAndSettle();
+      final card = tester.widget<PostCard>(first);
+      expect(card.post.authorId, isNot(MockIds.ayesha));
+      await tester.tap(
+        find.descendant(of: first, matching: find.text(card.author.fullName)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(PublicProfileScreen), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // Menu: View profile / Report post / Cancel.
+      await tester.tap(
+        find.descendant(
+          of: find.byType(PostCard).first,
+          matching: find.byTooltip('Post options'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('View profile'), findsOneWidget);
+      expect(find.text('Report post'), findsOneWidget);
+      expect(find.text('Edit post'), findsNothing);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Report post'), findsNothing);
+      await app.stop(tester);
+    },
+  );
+
+  testWidgets('Edit post (PHASE_015): own post menu → edit → Save shows '
+      'Edited', (tester) async {
+    final app = TestApp();
+    await app.startSignedIn(tester);
+    await tester.tap(find.byTooltip('Create post'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Typo in my post');
+    await tester.pump();
+    await tapText(tester, 'Hifz');
+    await tester.tap(find.widgetWithText(InkWell, 'Post'));
+    await tester.pumpAndSettle();
+
+    final text = find.text('Typo in my post');
+    await tester.scrollUntilVisible(text, 300);
+    await tester.pumpAndSettle();
+    final mine = find.ancestor(of: text, matching: find.byType(PostCard));
+    final more = find.descendant(
+      of: mine,
+      matching: find.byTooltip('Post options'),
+    );
+    await tester.ensureVisible(more);
+    await tester.pumpAndSettle();
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+    expect(find.text('View profile'), findsNothing);
+    await tester.tap(find.text('Edit post'));
+    await tester.pump(const Duration(milliseconds: 400));
+    // The mock's stream lives outside the fake-async zone: let it deliver
+    // the post being edited.
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CreatePostScreen), findsOneWidget);
+    expect(find.text('Edit post'), findsOneWidget);
+    expect(find.text('Typo in my post'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Fixed my post');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(InkWell, 'Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HomeScreen), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Fixed my post'), 300);
+    expect(find.text('Typo in my post'), findsNothing);
+    final edited = find.ancestor(
+      of: find.text('Fixed my post'),
+      matching: find.byType(PostCard),
+    );
+    expect(
+      find.descendant(of: edited, matching: find.textContaining('Edited')),
       findsOneWidget,
     );
     await app.stop(tester);

@@ -32,6 +32,10 @@ enum ValidationReason {
   postEmpty,
   postTooLong,
   postTagMissing,
+
+  /// A custom post tag breaks the rules (2-24 letters, digits, single
+  /// spaces) (PHASE_015).
+  customTagInvalid,
   dailyPostLimit,
   commentEmpty,
   connectNoteTooLong,
