@@ -10,6 +10,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_avatar.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/main_tab_bar.dart';
 import '../../../data/models/app_notification.dart';
 import '../../../data/models/enums/notification_type.dart';
 import '../../../data/models/profile.dart';
@@ -23,7 +24,8 @@ import '../bloc/notifications_state.dart';
 import 'widgets/notification_tile.dart';
 import 'widgets/request_notification_tile.dart';
 
-/// 19 Notifications: New / Earlier, Accept / Decline, Mark all read.
+/// 19 Notifications: the main-tab bar (local search, Mark all read), New /
+/// Earlier, Accept / Decline.
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
@@ -181,62 +183,45 @@ class _NotificationsView extends StatelessWidget {
         final cubit = context.read<NotificationsCubit>();
         final unread = state.unread;
         final earlier = state.earlier;
-        Widget heading(String text, {double top = AppSpacing.space2}) =>
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                AppSpacing.space4,
-                top,
-                AppSpacing.space4,
-                AppSpacing.space2,
-              ),
-              child: Semantics(
-                header: true,
-                child: Text(
-                  text,
-                  style: AppTextStyles.helper.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colors.inkMuted,
+        Widget heading(
+          String text, {
+          double top = AppSpacing.space2,
+          Widget? trailing,
+        }) => Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.space4,
+            top,
+            trailing == null ? AppSpacing.space4 : AppSpacing.space2,
+            trailing == null ? AppSpacing.space2 : 0,
+          ),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    text,
+                    style: AppTextStyles.helper.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colors.inkMuted,
+                    ),
                   ),
                 ),
               ),
-            );
+              ?trailing,
+            ],
+          ),
+        );
         return SafeArea(
           bottom: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  AppSpacing.space4,
-                  AppSpacing.space3,
-                  AppSpacing.space4,
-                  AppSpacing.space3,
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.notificationsTitle,
-                          style: AppTextStyles.screenTitle.copyWith(
-                            color: colors.ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (unread.isNotEmpty)
-                      TextButton(
-                        onPressed: cubit.markAllRead,
-                        style: TextButton.styleFrom(
-                          foregroundColor: colors.brand700,
-                          textStyle: AppTextStyles.label,
-                        ),
-                        child: Text(l10n.markAllReadAction),
-                      ),
-                  ],
-                ),
+              MainTabBar(
+                placeholder: l10n.searchNotificationsLabel,
+                onSearchChanged: cubit.queryChanged,
               ),
+              const SizedBox(height: AppSpacing.space2),
               Expanded(
                 child: state.loading
                     ? const SizedBox.shrink()
@@ -245,17 +230,43 @@ class _NotificationsView extends StatelessWidget {
                         padding: const EdgeInsets.all(AppSpacing.space6),
                         child: Align(
                           alignment: const Alignment(0, -0.4),
-                          child: EmptyStateView(
-                            icon: AppIcon.bell,
-                            title: l10n.emptyNotificationsTitle,
-                            message: l10n.emptyNotificationsMessage,
-                          ),
+                          child: state.searching
+                              ? EmptyStateView(
+                                  icon: AppIcon.search,
+                                  title: l10n.noResultsTitle(
+                                    state.query.trim(),
+                                  ),
+                                  message: l10n.noChatResultsMessage,
+                                )
+                              : EmptyStateView(
+                                  icon: AppIcon.bell,
+                                  title: l10n.emptyNotificationsTitle,
+                                  message: l10n.emptyNotificationsMessage,
+                                ),
                         ),
                       )
                     : ListView(
                         children: <Widget>[
                           if (unread.isNotEmpty) ...<Widget>[
-                            heading(l10n.notificationsNew),
+                            heading(
+                              l10n.notificationsNew,
+                              // Text link instead of a bar icon (PHASE_014
+                              // adjustment); "New" only shows with unread.
+                              trailing: TextButton(
+                                onPressed: cubit.markAllRead,
+                                style: TextButton.styleFrom(
+                                  foregroundColor: colors.brand700,
+                                  visualDensity: VisualDensity.compact,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.space2,
+                                  ),
+                                  textStyle: AppTextStyles.helper.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                child: Text(l10n.markAllReadAction),
+                              ),
+                            ),
                             for (final n in unread)
                               _tile(context, state, n, l10n, colors),
                           ],

@@ -22,7 +22,9 @@ import '../../features/onboarding/presentation/welcome_screen.dart';
 import '../../features/post/presentation/create_post_screen.dart';
 import '../../features/profile/presentation/certificate_viewer_screen.dart';
 import '../../features/profile/presentation/edit_profile_screen.dart';
+import '../../features/profile/presentation/my_posts_screen.dart';
 import '../../features/profile/presentation/my_profile_screen.dart';
+import '../../features/profile/presentation/widgets/menu_drawer.dart';
 import '../../features/profile_setup/presentation/student_setup_screen.dart';
 import '../../features/profile_setup/presentation/teacher_setup_screen.dart';
 import '../../features/settings/presentation/blocked_users_screen.dart';
@@ -92,8 +94,10 @@ GoRouter createAppRouter(SessionCubit session) {
         builder: (_, _) => const StudentSetupScreen(),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) =>
-            MainShell(navigationShell: navigationShell),
+        builder: (context, state, navigationShell) => MainShell(
+          navigationShell: navigationShell,
+          drawer: const MenuDrawer(),
+        ),
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
             routes: <RouteBase>[
@@ -178,6 +182,7 @@ GoRouter createAppRouter(SessionCubit session) {
         builder: (_, _) => const MyProfileScreen(),
         routes: <RouteBase>[
           GoRoute(path: 'edit', builder: (_, _) => const EditProfileScreen()),
+          GoRoute(path: 'posts', builder: (_, _) => const MyPostsScreen()),
         ],
       ),
       GoRoute(

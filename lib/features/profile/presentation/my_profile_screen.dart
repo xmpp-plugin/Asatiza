@@ -19,7 +19,6 @@ import '../../../core/widgets/app_switch.dart';
 import '../../../core/widgets/back_header.dart';
 import '../../../core/widgets/info_row.dart';
 import '../../../core/widgets/section_label.dart';
-import '../../../core/widgets/tag_chip.dart';
 import '../../../core/widgets/verified_badge.dart';
 import '../../../data/models/enums/fee_unit.dart';
 import '../../../data/models/enums/learner_age_group.dart';
@@ -28,10 +27,8 @@ import '../../../data/models/enums/subject.dart';
 import '../../../data/models/enums/teacher_gender_preference.dart';
 import '../../../data/models/enums/teaching_language.dart';
 import '../../../data/models/enums/weekday.dart';
-import '../../../data/models/post.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/connection_repository.dart';
-import '../../../data/repositories/feed_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../reviews/presentation/widgets/rating_summary.dart';
@@ -51,7 +48,6 @@ class MyProfileScreen extends StatelessWidget {
     return BlocProvider<MyProfileCubit>(
       create: (context) => MyProfileCubit(
         context.read<ProfileRepository>(),
-        context.read<FeedRepository>(),
         context.read<ConnectionRepository>(),
         viewerId: user.id,
       ),
@@ -75,20 +71,7 @@ class _MyProfileView extends StatelessWidget {
             final p = state.profile;
             return Column(
               children: <Widget>[
-                BackHeader(
-                  title: l10n.myProfileTitle,
-                  trailing: <Widget>[
-                    IconButton(
-                      tooltip: l10n.settingsTitle,
-                      onPressed: () => context.push(AppRoutes.settings),
-                      icon: AppIcon(
-                        AppIcon.settings,
-                        size: 22,
-                        color: colors.ink,
-                      ),
-                    ),
-                  ],
-                ),
+                BackHeader(title: l10n.myProfileTitle),
                 Expanded(
                   child: p == null && state.loadError != null
                       ? Center(
@@ -316,22 +299,6 @@ class _MyProfileView extends StatelessWidget {
           ),
         ),
       ],
-      gap,
-      SectionLabel(l10n.myPostsLabel),
-      const SizedBox(height: AppSpacing.gap10),
-      if (state.posts.isEmpty)
-        Text(
-          l10n.noPostsYet,
-          style: AppTextStyles.body.copyWith(color: colors.inkMuted),
-        )
-      else
-        for (final post in state.posts.take(3)) ...<Widget>[
-          _PostSummary(
-            post: post,
-            onTap: () => context.push(AppRoutes.post(post.id)),
-          ),
-          const SizedBox(height: AppSpacing.gap10),
-        ],
     ];
   }
 
@@ -423,51 +390,6 @@ class _Card extends StatelessWidget {
         boxShadow: AppShadows.card(theme.brightness),
       ),
       child: child,
-    );
-  }
-}
-
-/// Own post in "My posts": text, tag and counts.
-class _PostSummary extends StatelessWidget {
-  const _PostSummary({required this.post, required this.onTap});
-
-  final Post post;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<AppColors>()!;
-    final l10n = AppLocalizations.of(context);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      child: _Card(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Text(
-              post.body,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.body.copyWith(color: colors.ink),
-            ),
-            const SizedBox(height: AppSpacing.gap10),
-            Row(
-              children: <Widget>[
-                TagChip(tag: post.tag),
-                const Spacer(),
-                Text(
-                  l10n.postCounts(post.likeCount, post.commentCount),
-                  style: AppTextStyles.caption.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: colors.inkMuted,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

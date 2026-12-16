@@ -2,7 +2,7 @@
 
 Every project-owned file under `lib/` and `test/`. Generated and tool files are not catalogued (`lib/l10n/app_localizations*.dart` come from `flutter gen-l10n`). Assets: `assets/fonts/` (PHASE_001), `assets/icons/` (42 design icons), `assets/illustrations/` (6), `assets/images/` (2 logos) — PHASE_002.
 
-Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows added 2026-11-23 (`PHASE_004`) and 2026-11-24 (`PHASE_005`). Outside `lib/` and `test/`: `supabase/migrations/*.sql`, `supabase/tests/profiles_rls_checks.sql`, `supabase/tests/storage_policies_checks.sql` (`PHASE_005`), `env/supabase.example.json` (`PHASE_004`; template for the git-ignored, bundled `env/supabase.json`). Rows updated 2026-11-26 (`PHASE_006` scope change: percentage removed, profile status). Rows updated 2026-11-26 (`PHASE_007`: blocks, mocks of real features moved to `test/fakes/`). Rows updated 2026-11-26 (`PHASE_008`: connections). Rows updated 2026-11-27 (`PHASE_009`: chat, mocks of chat / connections / profiles moved to `test/fakes/`). Rows updated 2026-11-27 (`PHASE_010`: feed, reports, mocks of feed / reports moved to `test/fakes/`). Rows updated 2026-12-02 (`PHASE_011`: notifications; notification mock and all sample data moved to `test/fakes/`). Rows updated 2026-12-03 (`PHASE_012`: push; outside `lib/`: `supabase/functions/send-push/index.ts`, `supabase/tests/push_rls_checks.sql`, Android notification icon / colour).
+Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows added 2026-11-23 (`PHASE_004`) and 2026-11-24 (`PHASE_005`). Outside `lib/` and `test/`: `supabase/migrations/*.sql`, `supabase/tests/profiles_rls_checks.sql`, `supabase/tests/storage_policies_checks.sql` (`PHASE_005`), `env/supabase.example.json` (`PHASE_004`; template for the git-ignored, bundled `env/supabase.json`). Rows updated 2026-11-26 (`PHASE_006` scope change: percentage removed, profile status). Rows updated 2026-11-26 (`PHASE_007`: blocks, mocks of real features moved to `test/fakes/`). Rows updated 2026-11-26 (`PHASE_008`: connections). Rows updated 2026-11-27 (`PHASE_009`: chat, mocks of chat / connections / profiles moved to `test/fakes/`). Rows updated 2026-11-27 (`PHASE_010`: feed, reports, mocks of feed / reports moved to `test/fakes/`). Rows updated 2026-12-02 (`PHASE_011`: notifications; notification mock and all sample data moved to `test/fakes/`). Rows updated 2026-12-03 (`PHASE_012`: push; outside `lib/`: `supabase/functions/send-push/index.ts`, `supabase/tests/push_rls_checks.sql`, Android notification icon / colour). Rows updated 2026-12-15 / 2026-12-16 (`PHASE_014`: menu drawer, certificate card, common main-tab bar, My posts screen; `HomeTopBar` removed).
 
 | Path | Purpose | Layer | Public types / functions |
 |---|---|---|---|
@@ -58,7 +58,8 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/core/widgets/count_badge.dart` | Small count bubble with a 2 px ring in the surface behind it. [gold] is the 20 px filter-count badge (gold fill); otherwise it is the 18… | Core widgets | `CountBadge` |
 | `lib/core/widgets/empty_state_view.dart` | Empty state: icon in a 52 px brand-100 circle, title, one line of text and an optional small action button (artboard "23 Empty states"). | Core widgets | `EmptyStateView` |
 | `lib/core/widgets/info_row.dart` | Detail line from the profile cards: 20 px muted icon, 14 px text and an optional bold gold value at the end (e.g. "Fee … $40 / month"). | Core widgets | `InfoRow` |
-| `lib/core/widgets/main_shell.dart` | App shell with the designed bottom bar: Home · Teachers · raised centre "+" · Chats · Alerts. Tab screens are the [navigationShell]… | Core widgets | `MainShell` |
+| `lib/core/widgets/main_shell.dart` | App shell with the designed bottom bar: Home · Teachers · raised centre "+" · Chats · Alerts. Tab screens are the [navigationShell]… Hosts the menu [drawer] of the 4 main tabs (PHASE_014). | Core widgets | `MainShell` |
+| `lib/core/widgets/main_tab_bar.dart` | Common 56 px app bar of the 4 main tabs (PHASE_014): avatar (opens the menu drawer), pill search (typing or tap-to-open), optional 44 px round action with optional gold count badge. | Core widgets | `MainTabBar` |
 | `lib/core/widgets/numbered_stepper.dart` | "① Email — ② Code — ③ New password": done and current steps are brand filled circles, later steps are outlined. | Core widgets | `NumberedStepper` |
 | `lib/core/widgets/otp_input.dart` | Six 48×58 digit boxes (10 px radius). One hidden text field takes the input, so paste and SMS/email autofill work; the next empty box… | Core widgets | `OtpInput` |
 | `lib/core/widgets/photo_source_sheet.dart` | "Profile photo" sheet: Take a photo / Choose from gallery. | Core widgets | `PhotoSourceSheet` |
@@ -143,7 +144,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/features/chat/bloc/chats_cubit.dart` | Lists the viewer's conversations and searches them by name. | Feature chat · bloc | `ChatsCubit` |
 | `lib/features/chat/bloc/chats_state.dart` | 17 Chats list. | Feature chat · bloc | `ChatsState` |
 | `lib/features/chat/presentation/chat_screen.dart` | 18 Chat with one connection ([otherId]). | Feature chat · presentation | `ChatScreen` |
-| `lib/features/chat/presentation/chats_screen.dart` | 17 Chats: search and the conversation list. | Feature chat · presentation | `ChatsScreen` |
+| `lib/features/chat/presentation/chats_screen.dart` | 17 Chats: main-tab bar (search, My connections) and the conversation list. | Feature chat · presentation | `ChatsScreen` |
 | `lib/features/chat/presentation/widgets/chat_bubble.dart` | Text bubble (artboard 18): own messages are brand with read ticks on the end side; received ones are white with a line border. Links… | Feature chat · presentation | `ChatBubble` |
 | `lib/features/chat/presentation/widgets/chat_header.dart` | Chat top bar (artboard 18): back, 40 px avatar with name and role line (opens the profile), and the options button. | Feature chat · presentation | `ChatHeader` |
 | `lib/features/chat/presentation/widgets/chat_image_bubble.dart` | Image message (artboard 18): 220 px bubble with a 130 px image, optional caption and the time (plus read ticks on own messages). | Feature chat · presentation | `ChatImageBubble` |
@@ -167,7 +168,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/features/discover/logic/daily_shuffle.dart` | Random list order, stable per viewer per day (PHASE_006). | Feature discover · logic | `DailyShuffle` |
 | `lib/features/discover/logic/student_filter.dart` | Search and filters for the Students tab (teacher view). Pure value: [apply] filters a list (no sort). | Feature discover · logic | `StudentFilter` |
 | `lib/features/discover/logic/teacher_filter.dart` | Search and filters for the Teachers tab (student view). Pure value: [apply] filters a list (no sort). | Feature discover · logic | `TeacherFilter` |
-| `lib/features/discover/presentation/discover_screen.dart` | 11 Teachers (student viewer) / 12 Students (teacher viewer): search, filter sheet, filter chips and the list. | Feature discover · presentation | `DiscoverScreen` |
+| `lib/features/discover/presentation/discover_screen.dart` | 11 Teachers (student viewer) / 12 Students (teacher viewer): main-tab bar (search, filters button), filter sheet, filter chips and the list. | Feature discover · presentation | `DiscoverScreen` |
 | `lib/features/discover/presentation/public_profile_screen.dart` | 14 Public profile (teacher) / 14b Public profile (student). | Feature discover · presentation | `PublicProfileScreen` |
 | `lib/features/discover/presentation/search_results_screen.dart` | 08b Home search results: All / Teachers (Students for teachers) / Posts. | Feature discover · presentation | `SearchResultsScreen` |
 | `lib/features/discover/presentation/student_filter_sheet.dart` | 13b Student filter sheet: subject wanted, student gender, language, country, level, learner age group and sort, with a live result count. | Feature discover · presentation | `StudentFilterSheet` |
@@ -182,14 +183,13 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/features/feed/bloc/post_detail_cubit.dart` | One post with its comments; like, comment and comment-like actions. | Feature feed · bloc | `PostDetailCubit` |
 | `lib/features/feed/bloc/post_detail_state.dart` | — | Feature feed · bloc | `PostDetailStatus`, `PostDetailState` |
 | `lib/features/feed/logic/feed_ordering.dart` | Feed order (plan section 9): posts from the viewer's connections first, newest first, then everyone else's posts, newest first. | Feature feed · logic | `FeedOrdering` |
-| `lib/features/feed/presentation/home_screen.dart` | 08 Home: top bar, profile-strength card, and the feed (connections first, then everyone, newest first). | Feature feed · presentation | `HomeScreen` |
+| `lib/features/feed/presentation/home_screen.dart` | 08 Home: main-tab bar (search pill → Search, My connections), profile-strength card, and the feed (connections first, then everyone, newest first). | Feature feed · presentation | `HomeScreen` |
 | `lib/features/feed/presentation/post_detail_screen.dart` | 09 Post detail: the full post, its comments and the comment composer. | Feature feed · presentation | `PostDetailScreen` |
 | `lib/features/feed/presentation/widgets/comment_composer.dart` | Bottom composer on post detail: user avatar, pill field "Write a comment…" and a 44 px brand send button. | Feature feed · presentation | `CommentComposer` |
 | `lib/features/feed/presentation/widgets/comment_tile.dart` | Comment: 36 px avatar, white bubble (4 px top-start corner, 14 px others) with name and text, then "1h · Like · Reply". | Feature feed · presentation | `CommentTile` |
-| `lib/features/feed/presentation/widgets/home_top_bar.dart` | Home's 64 px top bar: the user's 40 px avatar (→ My profile) and the pill search field "Search teachers, posts, subjects". | Feature feed · presentation | `HomeTopBar` |
-| `lib/features/notifications/bloc/notifications_cubit.dart` | Notifications with Accept / Decline on requests and Mark all read. | Feature notifications · bloc | `NotificationsCubit` |
-| `lib/features/notifications/bloc/notifications_state.dart` | 19 Notifications: New (unread) and Earlier (read). | Feature notifications · bloc | `NotificationsState` |
-| `lib/features/notifications/presentation/notifications_screen.dart` | 19 Notifications: New / Earlier, Accept / Decline, Mark all read. | Feature notifications · presentation | `NotificationsScreen` |
+| `lib/features/notifications/bloc/notifications_cubit.dart` | Notifications with Accept / Decline on requests, Mark all read and local search ([queryChanged]). | Feature notifications · bloc | `NotificationsCubit` |
+| `lib/features/notifications/bloc/notifications_state.dart` | 19 Notifications: New (unread) and Earlier (read), filtered by the local search (person name or text). | Feature notifications · bloc | `NotificationsState` |
+| `lib/features/notifications/presentation/notifications_screen.dart` | 19 Notifications: main-tab bar (search only), New (with Mark all read link) / Earlier, Accept / Decline. | Feature notifications · presentation | `NotificationsScreen` |
 | `lib/features/notifications/presentation/widgets/notification_tile.dart` | Notification row (artboard 19): 48 px [leading], rich [message], relative time and an optional [footer] (request note and buttons).… | Feature notifications · presentation | `NotificationTile` |
 | `lib/features/notifications/presentation/widgets/request_notification_tile.dart` | Footer of a connection-request notification: the quoted note in a white box, then Accept / Decline while the request is open. | Feature notifications · presentation | `RequestNotificationTile` |
 | `lib/features/onboarding/bloc/welcome_cubit.dart` | Tracks the visible Welcome slide. | Feature onboarding · bloc | `WelcomeCubit` |
@@ -206,11 +206,18 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/features/profile/bloc/certificate_viewer_state.dart` | Loading / loaded (bytes in memory) / failure. | Feature profile · bloc | `CertificateViewerStatus`, `CertificateViewerState` |
 | `lib/features/profile/bloc/edit_profile_cubit.dart` | Edits a draft of the user's profile; [save] writes it through [ProfileRepository] (role, verification and id are never changed). | Feature profile · bloc | `EditProfileCubit` |
 | `lib/features/profile/bloc/edit_profile_state.dart` | 20b / 20d Edit profile: a draft copy saved on "Save". | Feature profile · bloc | `EditProfileState` |
-| `lib/features/profile/bloc/my_profile_cubit.dart` | The signed-in user's own profile, posts and connection count; the "Looking for a teacher" switch saves straight away. | Feature profile · bloc | `MyProfileCubit` |
+| `lib/features/profile/bloc/my_posts_cubit.dart` | The signed-in user's own posts for My posts: live list, like, delete, retry. | Feature profile · bloc | `MyPostsCubit` |
+| `lib/features/profile/bloc/my_posts_state.dart` | My posts: loading / posts / load error. | Feature profile · bloc | `MyPostsState` |
+| `lib/features/profile/bloc/my_profile_cubit.dart` | The signed-in user's own profile and connection count (My profile, menu drawer); the "Looking for a teacher" switch saves straight away. | Feature profile · bloc | `MyProfileCubit` |
 | `lib/features/profile/bloc/my_profile_state.dart` | 20a / 20c My profile. | Feature profile · bloc | `MyProfileState` |
 | `lib/features/profile/presentation/certificate_viewer_screen.dart` | In-app PDF viewer for the own certificate (`pdfrx`), page indicator, error + Try again. | Feature profile · presentation | `CertificateViewerScreen` |
 | `lib/features/profile/presentation/edit_profile_screen.dart` | 20b Edit profile (student) / 20d Edit profile (teacher). | Feature profile · presentation | `EditProfileScreen` |
-| `lib/features/profile/presentation/my_profile_screen.dart` | 20a My profile (student) / 20c My profile (teacher). | Feature profile · presentation | `MyProfileScreen` |
+| `lib/features/profile/logic/certificate_status.dart` | Teacher certificate state for the menu card: none / in review / approved. | Feature profile · logic | `CertificateStatus` |
+| `lib/features/profile/logic/certificate_status_rules.dart` | Which certificate card a teacher sees: verified wins, else a stored file = in review. | Feature profile · logic | `CertificateStatusRules` |
+| `lib/features/profile/presentation/my_posts_screen.dart` | My posts (PHASE_014): all own posts with `PostCard`, delete with confirm; opened from the menu drawer. | Feature profile · presentation | `MyPostsScreen` |
+| `lib/features/profile/presentation/my_profile_screen.dart` | 20a My profile (student) / 20c My profile (teacher). Settings and own posts moved out (menu drawer, My posts) in PHASE_014. | Feature profile · presentation | `MyProfileScreen` |
+| `lib/features/profile/presentation/widgets/certificate_status_card.dart` | Menu drawer Verification card (artboard 25c): Get verified + Upload / In review + Open certificate / Verified teacher. | Feature profile · presentation | `CertificateStatusCard` |
+| `lib/features/profile/presentation/widgets/menu_drawer.dart` | Menu drawer of the main tabs (artboards 25a / 25b): header + View profile, My activity, Learning switch (student) or Verification (teacher), Settings, Privacy & safety, Log out, Delete account. | Feature profile · presentation | `MenuDrawer` |
 | `lib/features/profile/presentation/widgets/certificate_row.dart` | Uploaded certificate (Edit profile, teacher setup): document icon, original file name, remove; tap opens the viewer. | Feature profile · presentation | `CertificateRow` |
 | `lib/features/profile_setup/bloc/student_setup_cubit.dart` | Student setup (artboards 07e, 07d, 07f). Each step is saved when the user continues or skips. | Feature profile_setup · bloc | `StudentSetupCubit` |
 | `lib/features/profile_setup/bloc/student_setup_state.dart` | Three-step student setup over a draft copy of the user's profile. | Feature profile_setup · bloc | `StudentSetupState` |
@@ -237,7 +244,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/features/settings/presentation/delete_account_sheet.dart` | 21f Delete account sheet: what is deleted, the "I understand" box and Cancel / Delete account. | Feature settings · presentation | `DeleteAccountSheet` |
 | `lib/features/settings/presentation/log_out_sheet.dart` | — | Feature settings · presentation | `LogOutSheet` |
 | `lib/features/settings/presentation/policy_screen.dart` | The three policy pages (artboards 21c / 21d / 21e). | Feature settings · presentation | `PolicyPage`, `PolicyScreen` |
-| `lib/features/settings/presentation/settings_screen.dart` | 21 Settings: account, notification switches, privacy & safety, log out and delete account. | Feature settings · presentation | `SettingsScreen` |
+| `lib/features/settings/presentation/settings_screen.dart` | 21 Settings: account and notification switches (privacy & safety, log out, delete account and version are in the menu drawer since PHASE_014). | Feature settings · presentation | `SettingsScreen` |
 | `lib/main.dart` | Composition root: the only place concrete repositories are created; Auth + Profile real, other repositories mock until their phases; the only `Supabase.instance` read. | App | `main` |
 | `test/app_test.dart` | Tests | Test | `main` |
 | `test/core/config/app_config_test.dart` | Tests | Test | `main` |
@@ -246,6 +253,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `test/core/session/push_cubit_test.dart` | `PushTarget`, `PushCubit`, `SessionCubit` before-log-out tests. | Test | `settle`, `main` |
 | `test/core/theme/app_theme_test.dart` | Pins the theme to the Asatiza design-system tokens (tokens.json), so a drift between design and code shows up as a failing test. | Test | `main` |
 | `test/core/widgets/app_avatar_test.dart` | `AppAvatar` photo, fallback, `showPhoto`, preview. | Test | — |
+| `test/core/widgets/main_tab_bar_test.dart` | PHASE_014: `MainTabBar`, the bar on all 4 tabs, Home actions, Notifications local search. | Test | — |
 | `test/data/mock_data_test.dart` | Tests | Test | `main` |
 | `test/core/logic/profile_completeness_rules_test.dart` | Tests | Test | `main` |
 | `test/data/supabase/profile_row_mapper_test.dart` | Tests | Test | `main` |
@@ -300,6 +308,7 @@ Last audit: 2026-11-19 (`PHASE_002_UI_ADD_FULL_APP_DESIGN_MOCK_DATA`); rows adde
 | `lib/features/reviews/presentation/widgets/rating_summary.dart` | "★★★★★ 4.8 · 12 reviews" from 3 reviews on (compact on cards). | Feature reviews · presentation | `RatingSummary` |
 | `lib/features/reviews/presentation/widgets/star_rating_input.dart` | Five tappable stars. | Feature reviews · presentation | `StarRatingInput` |
 | `test/fakes/mock_review_repository.dart` | In-memory `ReviewRepository` with the review rules. | Test fake | `MockReviewRepository` |
+| `test/features/menu_drawer_test.dart` | PHASE_014: certificate rules and card, menu drawer for student / teacher, rows, Log out, close. | Test | — |
 | `test/features/community_phase013_test.dart` | PHASE_013 tests: request roles, review rules and cubits, chat block, person/review reports, push route. | Test | — |
 
 `supabase/` and `integration_test/` do not exist yet.

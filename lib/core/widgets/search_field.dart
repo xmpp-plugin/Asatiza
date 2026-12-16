@@ -12,6 +12,8 @@ import 'app_icon.dart';
 /// The list style ([pill] false) is a 12 px-radius white field with a 1 px
 /// line border (Teachers / Students tabs). The [pill] style has a 2 px brand
 /// border and a 32 px clear button while there is text (search results).
+/// The [bar] style (main-tab app bar, PHASE_014) is fully rounded with a
+/// 1 px line border and no clear button.
 class SearchField extends StatelessWidget {
   const SearchField({
     required this.controller,
@@ -19,6 +21,7 @@ class SearchField extends StatelessWidget {
     required this.onChanged,
     super.key,
     this.pill = false,
+    this.bar = false,
     this.autofocus = false,
     this.semanticLabel,
   });
@@ -27,6 +30,7 @@ class SearchField extends StatelessWidget {
   final String placeholder;
   final ValueChanged<String> onChanged;
   final bool pill;
+  final bool bar;
   final bool autofocus;
   final String? semanticLabel;
 
@@ -37,13 +41,15 @@ class SearchField extends StatelessWidget {
     return Container(
       height: 44,
       padding: EdgeInsetsDirectional.only(
-        start: pill ? 13 : AppSpacing.space3,
-        end: pill ? AppSpacing.gap6 : AppSpacing.space3,
+        start: bar ? AppSpacing.gap14 : (pill ? 13 : AppSpacing.space3),
+        end: bar
+            ? AppSpacing.gap14
+            : (pill ? AppSpacing.gap6 : AppSpacing.space3),
       ),
       decoration: BoxDecoration(
         color: colors.surface000,
         borderRadius: BorderRadius.circular(
-          pill ? AppRadius.pill : AppRadius.md,
+          pill || bar ? AppRadius.pill : AppRadius.md,
         ),
         border: Border.all(
           color: pill ? colors.brand600 : colors.line,
@@ -69,6 +75,7 @@ class SearchField extends StatelessWidget {
                   isCollapsed: true,
                   border: InputBorder.none,
                   hintText: placeholder,
+                  hintMaxLines: 1,
                   hintStyle: AppTextStyles.bodyMd.copyWith(
                     color: colors.inkMuted,
                   ),

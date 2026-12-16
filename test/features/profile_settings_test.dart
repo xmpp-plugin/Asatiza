@@ -19,6 +19,7 @@ import 'package:asatiza/features/profile/bloc/edit_profile_cubit.dart';
 import 'package:asatiza/features/profile/bloc/my_profile_cubit.dart';
 import 'package:asatiza/features/profile/presentation/edit_profile_screen.dart';
 import 'package:asatiza/features/profile/presentation/my_profile_screen.dart';
+import 'package:asatiza/features/profile/presentation/widgets/menu_drawer.dart';
 import 'package:asatiza/features/settings/bloc/change_password_cubit.dart';
 import 'package:asatiza/features/settings/bloc/delete_account_cubit.dart';
 import 'package:asatiza/features/settings/bloc/settings_cubit.dart';
@@ -223,7 +224,6 @@ void main() {
     test('my profile: looking switch saves', () async {
       final cubit = MyProfileCubit(
         profiles,
-        feed,
         connections,
         viewerId: MockIds.ayesha,
       );
@@ -257,14 +257,19 @@ void main() {
   });
 
   group('screens', () {
-    testWidgets('Home avatar → My profile → Edit profile saves', (
+    testWidgets('Home avatar → menu → View profile → Edit profile saves', (
       tester,
     ) async {
       final app = TestApp();
       await app.startSignedIn(tester);
-      await tester.tap(find.bySemanticsLabel('My profile and settings'));
+      await tester.tap(find.bySemanticsLabel('Open menu'));
       await tester.pumpAndSettle();
+      expect(find.byType(MenuDrawer), findsOneWidget);
+      await tapText(tester, 'View profile');
       expect(find.byType(MyProfileScreen), findsOneWidget);
+      expect(find.byType(MenuDrawer), findsNothing);
+      // The settings gear moved to the menu (PHASE_014).
+      expect(find.byTooltip('Settings'), findsNothing);
       expect(find.text('Connections (3)'), findsOneWidget);
       expect(find.text('Looking for a teacher'), findsOneWidget);
 
@@ -287,57 +292,63 @@ void main() {
       await app.stop(tester);
     });
 
-    testWidgets('Settings: blocked users, policies, log out sheet', (
-      tester,
-    ) async {
-      final app = TestApp();
-      await app.startSignedIn(tester);
-      await app.blocks.blockUser(
-        blockerId: MockIds.ayesha,
-        blockedId: MockIds.imran,
-      );
-      GoRouter.of(
-        tester.element(find.byType(Scaffold).first),
-      ).push('/settings');
-      await tester.pumpAndSettle();
-      expect(find.byType(SettingsScreen), findsOneWidget);
-      // Below the switches (PHASE_011 added "New posts from connections").
-      await tester.scrollUntilVisible(
-        find.text('Asatiza 1.0.0'),
-        200,
-        scrollable: find.byType(Scrollable).first,
-      );
-      expect(find.text('Asatiza 1.0.0'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('Blocked users'),
-        -200,
-        scrollable: find.byType(Scrollable).first,
-      );
+    testWidgets(
+      'Settings slim; menu: blocked users, policies, log out, delete',
+      (tester) async {
+        final app = TestApp();
+        await app.startSignedIn(tester);
+        await app.blocks.blockUser(
+          blockerId: MockIds.ayesha,
+          blockedId: MockIds.imran,
+        );
+        // Settings keeps only Account and Notifications (PHASE_014).
+        GoRouter.of(
+          tester.element(find.byType(Scaffold).first),
+        ).push('/settings');
+        await tester.pumpAndSettle();
+        expect(find.byType(SettingsScreen), findsOneWidget);
+        expect(find.text('Change password'), findsOneWidget);
+        expect(find.text('Blocked users'), findsNothing);
+        expect(find.text('Log out'), findsNothing);
+        expect(find.text('Delete account'), findsNothing);
+        expect(find.text('Asatiza 1.0.0'), findsNothing);
+        await tester.tap(find.byTooltip('Back'));
+        await tester.pumpAndSettle();
 
-      await tapText(tester, 'Blocked users');
-      expect(find.byType(BlockedUsersScreen), findsOneWidget);
-      expect(find.text('Maulana Imran Qureshi'), findsOneWidget);
-      await tapText(tester, 'Unblock');
-      expect(find.text('No blocked users'), findsOneWidget);
-      await tester.tap(find.byTooltip('Back'));
-      await tester.pumpAndSettle();
+        // They live in the menu drawer.
+        Future<void> openMenu() async {
+          await tester.tap(find.bySemanticsLabel('Open menu'));
+          await tester.pumpAndSettle();
+        }
 
-      await tapText(tester, 'Terms of use');
-      expect(find.byType(PolicyScreen), findsOneWidget);
-      expect(find.text('Who can join'), findsOneWidget);
-      await tester.tap(find.byTooltip('Back'));
-      await tester.pumpAndSettle();
+        await openMenu();
+        expect(find.text('Asatiza 1.0.0'), findsOneWidget);
+        await tapText(tester, 'Blocked users');
+        expect(find.byType(BlockedUsersScreen), findsOneWidget);
+        expect(find.text('Maulana Imran Qureshi'), findsOneWidget);
+        await tapText(tester, 'Unblock');
+        expect(find.text('No blocked users'), findsOneWidget);
+        await tester.tap(find.byTooltip('Back'));
+        await tester.pumpAndSettle();
 
-      await tapText(tester, 'Log out');
-      expect(find.text('Log out of Asatiza?'), findsOneWidget);
-      await tapText(tester, 'Cancel');
-      expect(find.byType(SettingsScreen), findsOneWidget);
+        await openMenu();
+        await tapText(tester, 'Terms of use');
+        expect(find.byType(PolicyScreen), findsOneWidget);
+        expect(find.text('Who can join'), findsOneWidget);
+        await tester.tap(find.byTooltip('Back'));
+        await tester.pumpAndSettle();
 
-      await tapText(tester, 'Delete account');
-      expect(find.text('Delete your account?'), findsOneWidget);
-      await tapText(tester, 'Cancel');
-      await app.stop(tester);
-    });
+        await openMenu();
+        await tapText(tester, 'Log out');
+        expect(find.text('Log out of Asatiza?'), findsOneWidget);
+        await tapText(tester, 'Cancel');
+
+        await tapText(tester, 'Delete account');
+        expect(find.text('Delete your account?'), findsOneWidget);
+        await tapText(tester, 'Cancel');
+        await app.stop(tester);
+      },
+    );
 
     testWidgets('sign-up Terms link opens the policy page', (tester) async {
       final app = TestApp();

@@ -12,7 +12,7 @@ VERIFIED 2026-11-24 (`PHASE_004` fix): `AppButton.loading` (spinner left of the 
 
 VERIFIED 2026-11-23 (`PHASE_003`) — new in `lib/core/widgets/`: `AppSegmentedControl`, `AppOptionTile`, `AppSwitch`, `AppInfoNote` (promoted from part 1 screens; `InfoNote` removed), `SearchField` (list and pill styles), `CountBadge` (gold filter count / red unread), `InfoRow`, `ProfileHeader`, `TeacherCardSkeleton`, `ChatRowSkeleton`, `SettingsTile`, `AppSwitchTile`, `ConfirmSheet`. Feature widgets: `TeacherCard`, `StudentCard`, `FilterChipsBar`, `FeeRangeSlider`, `PersonRow` (discover); `RequestTile` (connections); `ConversationTile`, `ChatBubble`, `ChatImageBubble`, `DayDivider`, `MessageComposer`, `ChatHeader` (chat); `NotificationTile`, `RequestNotificationTile` (notifications); `CertificateRow` (profile). A 24 px detail chip is still private in 4 screens (candidate for a shared widget, needs approval).
 
-VERIFIED 2026-11-19 (`PHASE_002`) — `lib/core/widgets/`: `AppIcon` (design SVG icons, stroke/fill variants), `AppButton` (primary/secondary/danger, 48 px / 36 px), `AppTextField`, `AppTextArea` (counter), `AppChip`, `TagChip`, `AppAvatar` (initials + verified), `VerifiedBadge`, `AppCheckbox`, `SectionLabel`, `BackHeader`, `AppBottomSheet`, `StepProgressHeader`, `NumberedStepper`, `OtpInput`, `ProfileStrengthCard`, `PostCard`, `EmptyStateView`, `SkeletonBox`, `PostCardSkeleton`. Feature widgets: `RoleCard`, `InfoNote` (auth); `WelcomeSlide`, `PageDots` (onboarding); `WeekdayPicker`, `PhotoPickerTile`, `UploadTile` (profile_setup); `HomeTopBar`, `CommentTile`, `CommentComposer` (feed). Private, screen-local for now (promote in part 2 with approval): segmented control, radio option tile, age-group card, design switch.
+VERIFIED 2026-11-19 (`PHASE_002`) — `lib/core/widgets/`: `AppIcon` (design SVG icons, stroke/fill variants), `AppButton` (primary/secondary/danger, 48 px / 36 px), `AppTextField`, `AppTextArea` (counter), `AppChip`, `TagChip`, `AppAvatar` (initials + verified), `VerifiedBadge`, `AppCheckbox`, `SectionLabel`, `BackHeader`, `AppBottomSheet`, `StepProgressHeader`, `NumberedStepper`, `OtpInput`, `ProfileStrengthCard`, `PostCard`, `EmptyStateView`, `SkeletonBox`, `PostCardSkeleton`. Feature widgets: `RoleCard`, `InfoNote` (auth); `WelcomeSlide`, `PageDots` (onboarding); `WeekdayPicker`, `PhotoPickerTile`, `UploadTile` (profile_setup); `HomeTopBar` (removed in PHASE_014; replaced by `MainTabBar`), `CommentTile`, `CommentComposer` (feed). Private, screen-local for now (promote in part 2 with approval): segmented control, radio option tile, age-group card, design switch.
 
 VERIFIED 2026-11-19 (`PHASE_001`):
 
@@ -20,7 +20,9 @@ VERIFIED 2026-11-19 (`PHASE_001`):
 |---|---|---|
 | Theme tokens: `AppColors` (light/dark, read via `Theme.of(context).extension<AppColors>()!`), `AppTextStyles`, `AppSpacing`, `AppRadius`, `AppShadows` | `lib/core/theme/` | All |
 | `AppTheme.light()` / `AppTheme.dark()` | `lib/core/theme/app_theme.dart` | `AsatizaApp` |
-| `MainShell` bottom bar with raised centre "+" | `lib/core/widgets/main_shell.dart` | Router shell |
+| `MainShell` bottom bar with raised centre "+"; hosts the menu drawer (PHASE_014) | `lib/core/widgets/main_shell.dart` | Router shell |
+| `MainTabBar` common 56 px main-tab app bar: avatar → menu, pill search, optional round action + badge (PHASE_014) | `lib/core/widgets/main_tab_bar.dart` | Home, Teachers/Students, Chats, Notifications |
+| `SearchField(bar: true)` fully rounded bordered look for `MainTabBar` (PHASE_014) | `lib/core/widgets/search_field.dart` | `MainTabBar` |
 
 ## Decided Shared Components (`lib/core/`)
 

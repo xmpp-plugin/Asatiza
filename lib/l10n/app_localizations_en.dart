@@ -57,25 +57,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skipAction => 'Skip';
 
   @override
-  String get welcomeTitle1 => 'Learn the Quran with the right teacher';
+  String get welcomeTitle1 => 'Find the right Quran teacher';
 
   @override
   String get welcomeMessage1 =>
-      'Find verified Tajweed, Hifz and Nazra teachers who match your language, time zone and goals.';
+      'Learn Tajweed, Hifz and Nazra online with experienced teachers who match your language, time zone and goals.';
 
   @override
-  String get welcomeTitle2 => 'Connect with verified teachers';
+  String get welcomeTitle2 => 'Connect and learn online';
 
   @override
   String get welcomeMessage2 =>
-      'Send a request with a short note. Once a teacher accepts, you can chat safely in a moderated community.';
+      'Send a request with a short note. Once a teacher accepts, chat and plan your classes in a safe, moderated community.';
 
   @override
   String get welcomeTitle3 => 'Share and grow together';
 
   @override
   String get welcomeMessage3 =>
-      'Post Islamic reminders, Tajweed tips and your Hifz achievements, and learn from teachers you follow.';
+      'Post Islamic reminders, Tajweed tips and Hifz achievements, and learn from the teachers you connect with.';
 
   @override
   String slideOf(int current, int total) {
@@ -585,7 +585,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchPlaceholder => 'Search teachers, posts, subjects';
 
   @override
-  String get myProfileAndSettings => 'My profile and settings';
+  String get openMenuLabel => 'Open menu';
+
+  @override
+  String get closeMenuLabel => 'Close menu';
+
+  @override
+  String get myActivityLabel => 'My activity';
+
+  @override
+  String get verificationLabel => 'Verification';
+
+  @override
+  String get certificateGetVerifiedTitle => 'Get the Verified badge';
+
+  @override
+  String get certificateGetVerifiedMessage =>
+      'Upload your ijazah, sanad or diploma (PDF, up to 3 MB). Only our review team can see it.';
+
+  @override
+  String get certificateInReviewChip => 'In review';
+
+  @override
+  String get certificateInReviewMessage =>
+      'We’re checking your certificate. You’ll get the Verified badge when it’s approved.';
+
+  @override
+  String get certificateApprovedMessage =>
+      'Your certificate is approved. Students can trust your profile.';
+
+  @override
+  String get searchNotificationsLabel => 'Search notifications';
 
   @override
   String get verifiedTeacher => 'Verified teacher';

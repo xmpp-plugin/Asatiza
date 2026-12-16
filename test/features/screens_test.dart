@@ -57,7 +57,7 @@ void main() {
     expect(find.byType(WelcomeScreen), findsOneWidget);
     await tester.drag(find.byType(PageView), const Offset(-390, 0));
     await tester.pumpAndSettle();
-    expect(find.text('Connect with verified teachers'), findsOneWidget);
+    expect(find.text('Connect and learn online'), findsOneWidget);
     await tapText(tester, 'Skip');
     expect(find.byType(SignUpScreen), findsOneWidget);
     await app.stop(tester);

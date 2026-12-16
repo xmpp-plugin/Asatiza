@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="342" height="330" viewBox="0 0 342 330"><rect x="0" y="0" width="342" height="330" fill="#0f5e4c"/> <path d="M20 330V170a56 56 0 0 1 112 0V330Z" fill="#dcefe8"/> <path d="M48 330V200a28 28 0 0 1 56 0V330Z" fill="#0b4a3c"/> <path d="M210 330V170a56 56 0 0 1 112 0V330Z" fill="#c8962e"/> <path d="M238 330V200a28 28 0 0 1 56 0V330Z" fill="#0f5e4c"/> <rect x="104" y="62" width="122" height="52" rx="18" fill="#f7f4ec"/><path d="M120 112 112 130 140 112Z" fill="#f7f4ec"/> <rect x="124" y="80" width="60" height="8" rx="4" fill="#0f5e4c"/><rect x="124" y="94" width="40" height="8" rx="4" fill="#c8962e"/> <rect x="132" y="128" width="104" height="44" rx="16" fill="#c8962e"/><path d="M220 170 232 186 206 170Z" fill="#c8962e"/> <rect x="148" y="144" width="56" height="8" rx="4" fill="#0b4a3c"/> <circle cx="171" cy="232" r="26" fill="#f7f4ec"/><path d="m159 232 8 8 16-16" fill="none" stroke="#0f5e4c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="330" viewBox="0 0 342 330">
+<defs><pattern id="wn2pat" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"><rect x="12" y="12" width="20" height="20"/><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"/><circle cx="22" cy="22" r="4"/></g></pattern></defs>
+<rect width="342" height="330" fill="#0f5e4c"/>
+<rect width="342" height="330" fill="url(#wn2pat)"/>
+<!-- laptop -->
+<rect x="41" y="150" width="260" height="150" rx="12" fill="#1c2421"/>
+<g transform="translate(49 158)">
+<rect width="244" height="134" rx="6" fill="#0b4a3c"/>
+<rect width="244" height="134" rx="6" fill="url(#wn2pat)"/>
+<path d="M50 134Q50 86 90 84Q130 86 130 134Z" fill="#f7f4ec"/>
+<circle cx="90" cy="58" r="20" fill="#f6ecd4"/>
+<path d="M70 52a20 20 0 0 1 40 0Z" fill="#fffffe"/>
+<path d="M70 52h40" stroke="#c8962e" stroke-width="3"/>
+<g transform="translate(62 108)"><path d="M0 4Q14 0 28 8V26Q14 20 0 22Z" fill="#c8962e"/><path d="M56 4Q42 0 28 8V26Q42 20 56 22Z" fill="#a87a20"/></g>
+<rect x="10" y="10" width="72" height="20" rx="10" fill="#1c2421" fill-opacity="0.55"/>
+<circle cx="22" cy="20" r="4" fill="#f04438"/>
+<text x="31" y="24" font-family="PlusJakartaSans" font-size="10" font-weight="700" fill="#fffffe">Live class</text>
+<rect x="166" y="76" width="70" height="50" rx="8" fill="#dcefe8" stroke="#f7f4ec" stroke-width="2"/>
+<path d="M181 126Q181 106 201 105Q221 106 221 126Z" fill="#0f5e4c"/>
+<circle cx="201" cy="94" r="10" fill="#f6ecd4"/>
+<path d="M191 91a10 10 0 0 1 20 0Z" fill="#c8962e"/>
+</g>
+<rect x="21" y="300" width="300" height="12" rx="6" fill="#2e3834"/>
+<rect x="146" y="300" width="50" height="5" rx="2.5" fill="#1c2421"/>
+<g fill="#c8962e"><rect x="300" y="250" width="12" height="12"/><rect x="300" y="250" width="12" height="12" transform="rotate(45 306 256)"/></g>
+<!-- request accepted card -->
+<rect x="18" y="28" width="266" height="64" rx="18" fill="#000000" fill-opacity="0.06"/>
+<rect x="20" y="26" width="262" height="60" rx="16" fill="#000000" fill-opacity="0.10"/>
+<rect x="20" y="20" width="262" height="60" rx="16" fill="#fffffe"/>
+<circle cx="52" cy="50" r="18" fill="#0f5e4c"/>
+<g transform="translate(43 41) scale(0.75)"><path d="m5 12 5 5 9-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="80" y="46" font-family="PlusJakartaSans" font-size="13" font-weight="700" fill="#1c2421">Request accepted</text>
+<text x="80" y="63" font-family="PlusJakartaSans" font-size="12" font-weight="400" fill="#5b6661">Qari Abdul Rahman · Chat now</text>
+<!-- chat bubble -->
+<path d="M170 97H308A16 16 0 0 1 324 113V145A4 4 0 0 1 320 149H170A16 16 0 0 1 154 133V113A16 16 0 0 1 170 97Z" fill="#000000" fill-opacity="0.12"/>
+<path d="M170 92H308A16 16 0 0 1 324 108V140A4 4 0 0 1 320 144H170A16 16 0 0 1 154 128V108A16 16 0 0 1 170 92Z" fill="#f6ecd4"/>
+<text x="166" y="114" font-family="PlusJakartaSans" font-size="12" font-weight="500" fill="#1c2421">Assalamu Alaikum!</text>
+<text x="166" y="130" font-family="PlusJakartaSans" font-size="12" font-weight="500" fill="#1c2421">Ready for today's class?</text>
+</svg>

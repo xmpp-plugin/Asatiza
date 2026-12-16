@@ -24,10 +24,15 @@ import 'count_badge.dart';
 /// "+" · Chats · Alerts. Tab screens are the [navigationShell] branches.
 ///
 /// Android back on a non-Home tab returns to Home; on Home it leaves the app.
+/// An open [drawer] closes first.
 class MainShell extends StatelessWidget {
-  const MainShell({required this.navigationShell, super.key});
+  const MainShell({required this.navigationShell, super.key, this.drawer});
 
   final StatefulNavigationShell navigationShell;
+
+  /// Menu drawer of the 4 main tabs (PHASE_014); opened by the avatar in
+  /// the main-tab app bar or an edge swipe.
+  final Widget? drawer;
 
   static const int _homeIndex = 0;
 
@@ -53,6 +58,7 @@ class MainShell extends StatelessWidget {
         }
       },
       child: Scaffold(
+        drawer: drawer,
         body: navigationShell,
         bottomNavigationBar: _BottomBar(
           children: <Widget>[

@@ -121,7 +121,7 @@ class _SearchViewState extends State<_SearchView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             SizedBox(
-              height: 64,
+              height: 56,
               child: Padding(
                 padding: const EdgeInsetsDirectional.only(
                   start: AppSpacing.gap6,

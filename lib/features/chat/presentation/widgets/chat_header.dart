@@ -49,7 +49,7 @@ class ChatHeader extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: SizedBox(
-          height: 64,
+          height: 56,
           child: Padding(
             padding: const EdgeInsetsDirectional.only(
               start: AppSpacing.gap6,

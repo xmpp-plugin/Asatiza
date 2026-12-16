@@ -4,13 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_routes.dart';
 import '../../../core/session/session_cubit.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/chat_row_skeleton.dart';
 import '../../../core/widgets/empty_state_view.dart';
-import '../../../core/widgets/search_field.dart';
+import '../../../core/widgets/main_tab_bar.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/chat_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
@@ -19,7 +17,8 @@ import '../bloc/chats_cubit.dart';
 import '../bloc/chats_state.dart';
 import 'widgets/conversation_tile.dart';
 
-/// 17 Chats: search and the conversation list.
+/// 17 Chats: the main-tab bar (chat search, My connections) and the
+/// conversation list.
 class ChatsScreen extends StatelessWidget {
   const ChatsScreen({super.key});
 
@@ -62,40 +61,18 @@ class _ChatsViewState extends State<_ChatsView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colors = Theme.of(context).extension<AppColors>()!;
     return SafeArea(
       bottom: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              AppSpacing.space4,
-              AppSpacing.space3,
-              AppSpacing.space4,
-              AppSpacing.space2,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.chatsTitle,
-                    style: AppTextStyles.screenTitle.copyWith(
-                      color: colors.ink,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.space3),
-                SearchField(
-                  controller: _search,
-                  placeholder: l10n.searchChatsLabel,
-                  semanticLabel: l10n.searchChatsLabel,
-                  onChanged: context.read<ChatsCubit>().queryChanged,
-                ),
-              ],
-            ),
+          MainTabBar(
+            placeholder: l10n.searchChatsLabel,
+            searchController: _search,
+            onSearchChanged: context.read<ChatsCubit>().queryChanged,
+            actionIcon: AppIcon.people,
+            actionLabel: l10n.connectionsTitle,
+            onAction: () => context.push(AppRoutes.connections),
           ),
           Expanded(
             child: BlocBuilder<ChatsCubit, ChatsState>(

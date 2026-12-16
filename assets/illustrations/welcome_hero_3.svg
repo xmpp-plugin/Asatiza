@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="342" height="330" viewBox="0 0 342 330"><rect x="0" y="0" width="342" height="330" fill="#0f5e4c"/> <rect x="46" y="88" width="210" height="250" rx="20" fill="#0b4a3c"/> <rect x="66" y="64" width="210" height="270" rx="20" fill="#dcefe8"/> <rect x="86" y="40" width="210" height="300" rx="20" fill="#f7f4ec"/> <circle cx="120" cy="76" r="16" fill="#c8962e"/><rect x="146" y="64" width="90" height="9" rx="4.5" fill="#0b4a3c"/><rect x="146" y="80" width="56" height="8" rx="4" fill="#c8962e"/> <rect x="104" y="112" width="174" height="9" rx="4.5" fill="#0f5e4c"/><rect x="104" y="130" width="140" height="9" rx="4.5" fill="#0f5e4c"/> <path d="M120 330V230a36 36 0 0 1 72 0V330Z" fill="#0f5e4c"/><path d="M200 330V250a28 28 0 0 1 56 0V330Z" fill="#c8962e"/> <rect x="144" y="178" width="24" height="24" fill="#c8962e"/><rect x="144" y="178" width="24" height="24" fill="#c8962e" transform="rotate(45 156 190)"/> <path d="M262 186s-14-8.6-14-18.7a8 8 0 0 1 14-4.9 8 8 0 0 1 14 4.9c0 10.1-14 18.7-14 18.7z" fill="#c8962e"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="330" viewBox="0 0 342 330">
+<defs><pattern id="wn3pat" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"><rect x="12" y="12" width="20" height="20"/><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"/><circle cx="22" cy="22" r="4"/></g></pattern></defs>
+<rect width="342" height="330" fill="#0f5e4c"/>
+<rect width="342" height="330" fill="url(#wn3pat)"/>
+<g fill="#c8962e"><rect x="296" y="296" width="14" height="14"/><rect x="296" y="296" width="14" height="14" transform="rotate(45 303 303)"/></g>
+<g fill="#c8962e" fill-opacity="0.6"><rect x="22" y="300" width="10" height="10"/><rect x="22" y="300" width="10" height="10" transform="rotate(45 27 305)"/></g>
+<!-- tilted back card -->
+<rect x="52" y="40" width="250" height="180" rx="16" fill="#dcefe8" transform="rotate(-6 177 130)"/>
+<!-- post card -->
+<rect x="34" y="32" width="274" height="185" rx="18" fill="#000000" fill-opacity="0.06"/>
+<rect x="36" y="30" width="270" height="181" rx="16" fill="#000000" fill-opacity="0.10"/>
+<rect x="36" y="24" width="270" height="181" rx="16" fill="#fffffe"/>
+<circle cx="68" cy="56" r="18" fill="#dcefe8"/>
+<text x="68" y="61" text-anchor="middle" font-family="PlusJakartaSans" font-size="14" font-weight="700" fill="#0b4a3c">F</text>
+<text x="96" y="53" font-family="PlusJakartaSans" font-size="13" font-weight="700" fill="#1c2421">Fatima</text>
+<text x="96" y="68" font-family="PlusJakartaSans" font-size="11" font-weight="400" fill="#5b6661">Student · 2h</text>
+<rect x="206" y="45" width="86" height="22" rx="11" fill="#f6ecd4"/>
+<text x="249" y="60" text-anchor="middle" font-family="PlusJakartaSans" font-size="11" font-weight="700" fill="#8a6212">Achievement</text>
+<text x="292" y="106" text-anchor="end" font-family="Amiri" font-size="24" font-weight="400" fill="#0b4a3c">الحمد لله</text>
+<text x="50" y="135" font-family="PlusJakartaSans" font-size="13" font-weight="400" fill="#1c2421">I completed my Hifz today with my</text>
+<text x="50" y="153" font-family="PlusJakartaSans" font-size="13" font-weight="400" fill="#1c2421">teacher. Please make dua for me.</text>
+<path d="M50 166.5H292" stroke="#e2dac8" stroke-width="1"/>
+<g transform="translate(50 174) scale(0.6667)"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20Z" fill="#b42318" stroke="#b42318" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="71" y="186" font-family="PlusJakartaSans" font-size="12" font-weight="600" fill="#5b6661">128</text>
+<g transform="translate(109 174) scale(0.6667)"><path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="#5b6661" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="130" y="186" font-family="PlusJakartaSans" font-size="12" font-weight="600" fill="#5b6661">24</text>
+<!-- reply bubble -->
+<path d="M36 245H230A16 16 0 0 1 246 261V277A16 16 0 0 1 230 293H24A4 4 0 0 1 20 289V261A16 16 0 0 1 36 245Z" fill="#000000" fill-opacity="0.12"/>
+<path d="M36 240H230A16 16 0 0 1 246 256V272A16 16 0 0 1 230 288H24A4 4 0 0 1 20 284V256A16 16 0 0 1 36 240Z" fill="#f6ecd4"/>
+<circle cx="42" cy="264" r="14" fill="#0f5e4c"/>
+<text x="42" y="268" text-anchor="middle" font-family="PlusJakartaSans" font-size="10" font-weight="700" fill="#fffffe">AR</text>
+<text x="64" y="260" font-family="PlusJakartaSans" font-size="12" font-weight="500" fill="#1c2421">MashaAllah! May Allah</text>
+<text x="64" y="276" font-family="PlusJakartaSans" font-size="12" font-weight="500" fill="#1c2421">accept it.</text>
+<!-- heart button -->
+<circle cx="284" cy="265" r="24" fill="#000000" fill-opacity="0.12"/>
+<circle cx="284" cy="260" r="24" fill="#fffffe"/>
+<path transform="translate(272 248)" d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20Z" fill="#b42318" stroke="#b42318" stroke-width="2" stroke-linejoin="round"/>
+</svg>

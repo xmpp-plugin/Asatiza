@@ -18,7 +18,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1300));
     await tester.pumpAndSettle();
     expect(find.byType(WelcomeScreen), findsOneWidget);
-    expect(find.text('Learn the Quran with the right teacher'), findsOneWidget);
+    expect(find.text('Find the right Quran teacher'), findsOneWidget);
     await app.stop(tester);
   });
 

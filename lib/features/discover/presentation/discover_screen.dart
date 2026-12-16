@@ -5,14 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/session/session_cubit.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../../../core/widgets/count_badge.dart';
 import '../../../core/widgets/empty_state_view.dart';
-import '../../../core/widgets/search_field.dart';
+import '../../../core/widgets/main_tab_bar.dart';
 import '../../../core/widgets/teacher_card_skeleton.dart';
 import '../../../data/models/connection.dart';
 import '../../../data/models/enums/connection_status.dart';
@@ -307,87 +305,18 @@ class _DiscoverViewState extends State<_DiscoverView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  AppSpacing.space4,
-                  AppSpacing.space3,
-                  AppSpacing.space4,
-                  AppSpacing.space3,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        teachers ? l10n.teachersTitle : l10n.studentsTitle,
-                        style: AppTextStyles.screenTitle.copyWith(
-                          color: colors.ink,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.space3),
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: SearchField(
-                            controller: _search,
-                            placeholder: l10n.discoverSearchPlaceholder,
-                            semanticLabel: teachers
-                                ? l10n.searchTeachersLabel
-                                : l10n.searchStudentsLabel,
-                            onChanged: context
-                                .read<DiscoverCubit>()
-                                .queryChanged,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.space2),
-                        Semantics(
-                          button: true,
-                          label: l10n.filtersButtonLabel(active),
-                          excludeSemantics: true,
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: <Widget>[
-                              Material(
-                                color: colors.brand600,
-                                borderRadius: BorderRadius.circular(
-                                  AppRadius.md,
-                                ),
-                                clipBehavior: Clip.antiAlias,
-                                child: InkWell(
-                                  onTap: () => _openFilters(state),
-                                  child: SizedBox(
-                                    width: 44,
-                                    height: 44,
-                                    child: Center(
-                                      child: AppIcon(
-                                        AppIcon.sliders,
-                                        size: 22,
-                                        color: colors.onBrand,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              if (active > 0)
-                                PositionedDirectional(
-                                  top: -6,
-                                  end: -6,
-                                  child: CountBadge(
-                                    count: active,
-                                    gold: true,
-                                    ringColor: colors.surface100,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              MainTabBar(
+                placeholder: teachers
+                    ? l10n.searchTeachersLabel
+                    : l10n.searchStudentsLabel,
+                searchController: _search,
+                onSearchChanged: context.read<DiscoverCubit>().queryChanged,
+                actionIcon: AppIcon.sliders,
+                actionLabel: l10n.filtersButtonLabel(active),
+                actionBadge: active,
+                onAction: () => _openFilters(state),
               ),
+              const SizedBox(height: AppSpacing.space3),
               FilterChipsBar(
                 items: teachers
                     ? _teacherChips(state, l10n)

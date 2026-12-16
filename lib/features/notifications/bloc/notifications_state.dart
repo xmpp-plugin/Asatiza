@@ -12,6 +12,7 @@ class NotificationsState extends Equatable {
     this.items = const <AppNotification>[],
     this.people = const <String, Profile>{},
     this.connections = const <String, Connection>{},
+    this.query = '',
   });
 
   final bool loading;
@@ -25,13 +26,33 @@ class NotificationsState extends Equatable {
   /// The viewer's pending / accepted connections, by id.
   final Map<String, Connection> connections;
 
+  /// Search text from the app bar (PHASE_014); filters loaded items only.
+  final String query;
+
   /// Items whose actor (if any) is still available.
-  List<AppNotification> get _shown => items
+  List<AppNotification> get _available => items
       .where((n) => n.actorId == null || people.containsKey(n.actorId))
       .toList();
 
+  /// [_available] items matching [query] by person name or text,
+  /// case-insensitive; all of them when the query is empty.
+  List<AppNotification> get _shown {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) {
+      return _available;
+    }
+    return _available.where((n) {
+      final name = n.actorId == null ? '' : people[n.actorId]!.fullName;
+      return name.toLowerCase().contains(q) ||
+          (n.text ?? '').toLowerCase().contains(q);
+    }).toList();
+  }
+
   List<AppNotification> get unread => _shown.where((n) => !n.read).toList();
   List<AppNotification> get earlier => _shown.where((n) => n.read).toList();
+
+  /// Whether [query] is set (empty results show "No results").
+  bool get searching => query.trim().isNotEmpty;
 
   /// True while the request behind [n] still waits for an answer.
   bool isOpenRequest(AppNotification n) {
@@ -46,15 +67,23 @@ class NotificationsState extends Equatable {
     List<AppNotification>? items,
     Map<String, Profile>? people,
     Map<String, Connection>? connections,
+    String? query,
   }) {
     return NotificationsState(
       loading: loading ?? this.loading,
       items: items ?? this.items,
       people: people ?? this.people,
       connections: connections ?? this.connections,
+      query: query ?? this.query,
     );
   }
 
   @override
-  List<Object?> get props => <Object?>[loading, items, people, connections];
+  List<Object?> get props => <Object?>[
+    loading,
+    items,
+    people,
+    connections,
+    query,
+  ];
 }

@@ -86,6 +86,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _emit(state.copyWith(loading: false, items: _latest, people: people));
   }
 
+  /// App bar search (PHASE_014): filters the loaded notifications.
+  void queryChanged(String query) => _emit(state.copyWith(query: query));
+
   Future<void> markAllRead() async {
     try {
       await _notifications.markAllRead(viewerId);

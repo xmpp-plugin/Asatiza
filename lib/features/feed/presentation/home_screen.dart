@@ -11,6 +11,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/confirm_sheet.dart';
 import '../../../core/widgets/empty_state_view.dart';
+import '../../../core/widgets/main_tab_bar.dart';
 import '../../../core/widgets/post_card.dart';
 import '../../../core/widgets/post_card_skeleton.dart';
 import '../../../data/models/post.dart';
@@ -22,10 +23,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../safety/presentation/report_sheet.dart';
 import '../bloc/feed_cubit.dart';
 import '../bloc/feed_state.dart';
-import 'widgets/home_top_bar.dart';
 
-/// 08 Home: top bar and the feed (connections
-/// first, then everyone, newest first).
+/// 08 Home: the main-tab bar (avatar → menu, search pill → search screen,
+/// My connections) and the feed (connections first, then everyone, newest
+/// first).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -88,10 +89,12 @@ class _HomeView extends StatelessWidget {
         return SafeArea(
           child: Column(
             children: <Widget>[
-              HomeTopBar(
-                user: user,
-                onAvatarTap: () => context.push(AppRoutes.myProfile),
+              MainTabBar(
+                placeholder: l10n.searchPlaceholder,
                 onSearchTap: () => context.push(AppRoutes.search),
+                actionIcon: AppIcon.people,
+                actionLabel: l10n.connectionsTitle,
+                onAction: () => context.push(AppRoutes.connections),
               ),
               Expanded(
                 child: BlocBuilder<FeedCubit, FeedState>(

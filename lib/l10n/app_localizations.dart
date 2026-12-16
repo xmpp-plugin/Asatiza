@@ -193,25 +193,25 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle1.
   ///
   /// In en, this message translates to:
-  /// **'Learn the Quran with the right teacher'**
+  /// **'Find the right Quran teacher'**
   String get welcomeTitle1;
 
   /// No description provided for @welcomeMessage1.
   ///
   /// In en, this message translates to:
-  /// **'Find verified Tajweed, Hifz and Nazra teachers who match your language, time zone and goals.'**
+  /// **'Learn Tajweed, Hifz and Nazra online with experienced teachers who match your language, time zone and goals.'**
   String get welcomeMessage1;
 
   /// No description provided for @welcomeTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Connect with verified teachers'**
+  /// **'Connect and learn online'**
   String get welcomeTitle2;
 
   /// No description provided for @welcomeMessage2.
   ///
   /// In en, this message translates to:
-  /// **'Send a request with a short note. Once a teacher accepts, you can chat safely in a moderated community.'**
+  /// **'Send a request with a short note. Once a teacher accepts, chat and plan your classes in a safe, moderated community.'**
   String get welcomeMessage2;
 
   /// No description provided for @welcomeTitle3.
@@ -223,7 +223,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeMessage3.
   ///
   /// In en, this message translates to:
-  /// **'Post Islamic reminders, Tajweed tips and your Hifz achievements, and learn from teachers you follow.'**
+  /// **'Post Islamic reminders, Tajweed tips and Hifz achievements, and learn from the teachers you connect with.'**
   String get welcomeMessage3;
 
   /// No description provided for @slideOf.
@@ -1174,11 +1174,65 @@ abstract class AppLocalizations {
   /// **'Search teachers, posts, subjects'**
   String get searchPlaceholder;
 
-  /// No description provided for @myProfileAndSettings.
+  /// No description provided for @openMenuLabel.
   ///
   /// In en, this message translates to:
-  /// **'My profile and settings'**
-  String get myProfileAndSettings;
+  /// **'Open menu'**
+  String get openMenuLabel;
+
+  /// No description provided for @closeMenuLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Close menu'**
+  String get closeMenuLabel;
+
+  /// No description provided for @myActivityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'My activity'**
+  String get myActivityLabel;
+
+  /// No description provided for @verificationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get verificationLabel;
+
+  /// No description provided for @certificateGetVerifiedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the Verified badge'**
+  String get certificateGetVerifiedTitle;
+
+  /// No description provided for @certificateGetVerifiedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload your ijazah, sanad or diploma (PDF, up to 3 MB). Only our review team can see it.'**
+  String get certificateGetVerifiedMessage;
+
+  /// No description provided for @certificateInReviewChip.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get certificateInReviewChip;
+
+  /// No description provided for @certificateInReviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We’re checking your certificate. You’ll get the Verified badge when it’s approved.'**
+  String get certificateInReviewMessage;
+
+  /// No description provided for @certificateApprovedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your certificate is approved. Students can trust your profile.'**
+  String get certificateApprovedMessage;
+
+  /// No description provided for @searchNotificationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notifications'**
+  String get searchNotificationsLabel;
 
   /// No description provided for @verifiedTeacher.
   ///

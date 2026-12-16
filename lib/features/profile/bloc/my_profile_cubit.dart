@@ -5,19 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/errors/failures.dart';
 import '../../../data/models/connection.dart';
 import '../../../data/models/enums/connection_status.dart';
-import '../../../data/models/post.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/connection_repository.dart';
-import '../../../data/repositories/feed_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
 import 'my_profile_state.dart';
 
-/// The signed-in user's own profile, posts and connection count; the
-/// "Looking for a teacher" switch saves straight away.
+/// The signed-in user's own profile and connection count (My profile and
+/// the menu drawer); the "Looking for a teacher" switch saves straight away.
+/// Own posts live in `MyPostsCubit` (PHASE_014).
 class MyProfileCubit extends Cubit<MyProfileState> {
   MyProfileCubit(
     this._profiles,
-    FeedRepository feed,
     ConnectionRepository connections, {
     required this.viewerId,
   }) : super(const MyProfileState()) {
@@ -32,12 +30,6 @@ class MyProfileCubit extends Cubit<MyProfileState> {
                   : ValidationReason.unexpected,
             ),
           ),
-        );
-    _postsSub = feed
-        .watchPostsBy(authorId: viewerId, viewerId: viewerId)
-        .listen(
-          (posts) => _emit(state.copyWith(posts: posts)),
-          onError: (Object _) {},
         );
     _connectionsSub = connections
         .watchConnections(viewerId)
@@ -56,7 +48,6 @@ class MyProfileCubit extends Cubit<MyProfileState> {
   final ProfileRepository _profiles;
   final String viewerId;
   StreamSubscription<Profile>? _profileSub;
-  StreamSubscription<List<Post>>? _postsSub;
   StreamSubscription<List<Connection>>? _connectionsSub;
 
   void _emit(MyProfileState next) {
@@ -79,7 +70,6 @@ class MyProfileCubit extends Cubit<MyProfileState> {
   @override
   Future<void> close() async {
     await _profileSub?.cancel();
-    await _postsSub?.cancel();
     await _connectionsSub?.cancel();
     return super.close();
   }

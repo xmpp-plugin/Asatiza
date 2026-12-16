@@ -36,6 +36,7 @@ abstract final class AppRoutes {
 
   static const String myProfile = '/me';
   static const String editProfile = '/me/edit';
+  static const String myPosts = '/me/posts';
   static const String settings = '/settings';
   static const String changePassword = '/settings/password';
 
